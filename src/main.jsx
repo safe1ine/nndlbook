@@ -45,4 +45,4 @@ function App(){
     <Container size={1440} component="main" id="main" mih="75vh" py="xl">{state.error?<Alert color="red" title="目录读取失败"><Button variant="light" onClick={()=>location.reload()}>重新加载</Button></Alert>:!state.data?<Group role="status"><Loader size="sm"/>正在读取全书目录…</Group>:ch?<Workspace key={ch.key} ch={ch} page={view}/>:<Home pages={state.data}/>}</Container>
     <Container size={1440} component="footer" pb={72}><Divider mb="md"/><Text size="sm" c="dimmed">神经网络与深度学习 · 中文学习站</Text></Container></>;
 }
-createRoot(document.getElementById('root')).render(<MantineProvider><App/></MantineProvider>);
+createRoot(document.getElementById('root')).render(<MantineProvider theme={{cursorType:'pointer'}}><App/></MantineProvider>);

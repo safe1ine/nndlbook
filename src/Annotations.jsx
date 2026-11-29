@@ -2,7 +2,7 @@ import React,{memo,useEffect,useMemo,useRef,useState} from 'react';
 import {Alert,Badge,Blockquote,Box,Button,ColorSwatch,Divider,Group,Paper,Stack,Text,Textarea,Title,Typography} from '@mantine/core';
 import {segments} from './noteRanges.mjs';
 import {resolveSelection} from '../shared/selection.mjs';
-import {highlightBookHtml} from './codeHighlight.mjs';
+import {prepareBookHtml} from './codeHighlight.mjs';
 
 const EMPTY=[];
 function authorInk(author){return 'hsl('+((Number.isSafeInteger(author)?author:1)*137.508+82)%360+' 72% 42%)'}
@@ -39,7 +39,7 @@ function decorate(block,notes,html){
   return tpl.innerHTML;
 }
 export const AnnotatedBlock=memo(function AnnotatedBlock({block,notes=EMPTY,title=false}){
-  const baseHtml=useMemo(()=>highlightBookHtml(block.html),[block]);
+  const baseHtml=useMemo(()=>prepareBookHtml(block.html),[block]);
   const html=useMemo(()=>notes.length||!baseHtml?decorate(block,notes,baseHtml):baseHtml,[block,notes,baseHtml]);
   const anchorProps={id:'anchor-'+block.id,'data-anchor':block.id,dangerouslySetInnerHTML:{__html:html}};
   if(title)return <Typography><h2 {...anchorProps}/></Typography>;

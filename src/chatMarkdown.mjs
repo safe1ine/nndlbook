@@ -23,6 +23,10 @@ for(const [name,grammar] of Object.entries({javascript,typescript,json,xml,css,s
 const md=new MarkdownIt({html:false,breaks:true,highlight:highlightCode}).use(katex,{
   delimiters:'all',output:'mathml',trust:false,throwOnError:false,maxExpand:400,maxSize:12,logger:()=>'ignore'
 });
+md.renderer.rules.link_open=(tokens,index,options,env,renderer)=>{
+  tokens[index].attrSet('target','_blank');tokens[index].attrSet('rel','noopener noreferrer');
+  return renderer.renderToken(tokens,index,options);
+};
 md.renderer.rules.image=(tokens,index,options,env,renderer)=>
   md.utils.escapeHtml(renderer.renderInlineAsText(tokens[index].children||[],options,env));
 md.renderer.rules.code_block=(tokens,index)=>{

@@ -15,9 +15,12 @@ export function highlightCode(code,hint=''){
   return guess.relevance>=2?guess.value:'';
 }
 
-export function highlightBookHtml(html){
-  if(!html?.includes('<code'))return html;
+export function prepareBookHtml(html){
+  if(!html||!/<(?:code|a)\b/i.test(html))return html;
   const tpl=document.createElement('template');tpl.innerHTML=html;
+  for(const link of tpl.content.querySelectorAll('a[href]')){
+    link.setAttribute('target','_blank');link.setAttribute('rel','noopener noreferrer');
+  }
   for(const node of tpl.content.querySelectorAll('code')){
     if(node.childElementCount)continue;
     const highlighted=highlightCode(node.textContent,node.closest('pre')?.dataset.language||'python');
