@@ -11,10 +11,19 @@ function Credits({page}){
  {page.key==='faq'?<p>本页据作者的英文常见问题补译，保留作者当时的答复。“没有 PDF 版”指作者本人的出版计划，并非指读者制作的非官方版本。</p>:<p>采用 Freeman Zhang 与 Xiaohu Zhu 等人翻译、整理的<Anchor href={source+'/blob/62a02f7dca3964c4afdc1506a75fa92f97228000/'+stem+'.tex'}>中文底本</Anchor>，本站转换为可批注的网页。{[3,4].includes(page.number)&&'本章按译本以静态图呈现原书中的交互演示。'}</p>}
  <p>书籍内容按 <Anchor href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</Anchor> 用于非商业学习，未做出版级审校。{page.number&&<>配套代码保留原书版本（<Anchor href="/book/ch1/code-license.txt">MIT 许可</Anchor>）；文中的软件环境和实验结果均属原书年代。</>}</p></Stack></Accordion.Panel></Accordion.Item></Accordion>;
 }
-export const ReadingBody=React.memo(function ReadingBody({page,grouped,activeAnchor,card}){
+export function useReadingContent(page){
  const [blocks,load]=useState(null),[error,setError]=useState(false),[attempt,retry]=useState(0);
  useEffect(()=>{let active=true;setError(false);fetch('/api/pages/'+page.key+'/content').then(r=>{if(!r.ok)throw Error();return r.json()}).then(v=>{if(active)load(v)}).catch(()=>{if(active)setError(true)});return()=>{active=false}},[page.key,attempt]);
+ return {blocks,error,retry};
+}
+export const ReadingOutline=React.memo(function ReadingOutline({page,blocks,error,compact}){
+ const label=page.number?'本章目录':'本页目录';
+ const sections=blocks?.filter(b=>b.kind==='section');
+ const links=<div className="outline-links">{error?<Text c="dimmed" size="sm">正文未能读取，暂时无法显示目录。</Text>:!sections?<Text c="dimmed" size="sm" role="status">正在读取目录…</Text>:sections.length?<List type="ordered" size="sm" spacing={4} withPadding>{sections.map(b=><List.Item key={b.id}><Anchor href={'#anchor-'+b.id}>{b.text}</Anchor></List.Item>)}</List>:<Anchor size="sm" href="#anchor-title">正文开头</Anchor>}</div>;
+ return <Paper component="nav" aria-label={label} withBorder p="sm" className="reading-outline">{compact?<details><summary>{label}</summary>{links}</details>:<><Text component="h2" fw={600} size="md">{label}</Text>{links}</>}</Paper>;
+});
+export const ReadingBody=React.memo(function ReadingBody({page,blocks,error,retry,grouped,activeAnchor,card}){
  useEffect(()=>{if(blocks&&location.hash){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}document.getElementById(id)?.scrollIntoView()}},[blocks]);
  if(error)return <Alert color="red" title="正文未能读取"><Button variant="light" onClick={()=>retry(attempt+1)}>重试</Button></Alert>;if(!blocks)return <Group role="status"><Loader size="sm"/>正在读取正文…</Group>;
- const sections=blocks.filter(b=>b.kind==='section');return <div><Credits page={page}/>{sections.length>0&&<Paper withBorder my="md" p="md"><nav aria-label="小节目录"><Text fw={600}>{page.number?'本章目录':'本页目录'}</Text><List type="ordered" spacing="xs" mt="sm" size="sm" withPadding>{sections.map(b=><List.Item key={b.id}><Anchor href={'#anchor-'+b.id}>{b.text}</Anchor></List.Item>)}</List></nav></Paper>}{blocks.map(b=><React.Fragment key={b.id}><AnnotatedBlock block={b} notes={grouped.get(b.id)}/>{activeAnchor===b.id&&card}</React.Fragment>)}</div>;
+ return <div><Credits page={page}/>{blocks.map(b=><React.Fragment key={b.id}><AnnotatedBlock block={b} notes={grouped.get(b.id)}/>{activeAnchor===b.id&&card}</React.Fragment>)}</div>;
 });

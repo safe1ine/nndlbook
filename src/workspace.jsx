@@ -2,12 +2,16 @@ import React,{useEffect,useLayoutEffect,useState,useRef,useMemo} from 'react';
 import {Alert,Anchor,Blockquote,Box,Button,Divider,Group,Loader,Modal,Paper,Popover,Stack,Tabs,Text,Title} from '@mantine/core';
 import {AnnotatedBlock,NoteByline,NoteCard,readSelection} from './Annotations';
 import {Icon} from './Art';
-import {ReadingBody} from './ReadingBody';
+import {ReadingBody,ReadingOutline,useReadingContent} from './ReadingBody';
+import {useMediaQuery} from '@mantine/hooks';
 import {Exam} from './Exam';
 import {ChatPanel,ChatLauncher} from './ChatPanel';
 import {wireSelection} from '../shared/selection.mjs';
 const tabs=[['chat','AI 对话'],['lab','Python 实验'],['note','笔记']];
 function Study({ch}){
+  const content=useReadingContent(ch);
+  const compact=useMediaQuery('(max-width: 760px)',undefined,{getInitialValueInEffect:false});
+  const outline=<ReadingOutline page={ch} blocks={content.blocks} error={content.error} compact={compact}/>;
   const [tab,setTab]=useState(ch.tools[0]),[chatRef,setChatRef]=useState(null),[sel,select]=useState(null),[panel,open]=useState(null);
   const [list,setList]=useState(null),[error,err]=useState(''),[revision,reload]=useState(0);
   const [target,setTarget]=useState(null),[deleting,setDeleting]=useState(false),[deleteError,setDeleteError]=useState('');
@@ -58,18 +62,18 @@ function Study({ch}){
     }catch(e){setDeleteError(e.message||'未能删除，请重试。')}finally{setDeleting(false)}
   }
   const card=panel?<NoteCard key={panel.mode+'-'+panel.anchor+'-'+(panel.ids||panel.ref?.start)} panel={panel} notes={list||[]} onClose={()=>open(null)} onAdd={compose} onSave={save} onDelete={askDelete}/>:null;
-  return <div className="study-layout"><article ref={paper} onClick={activate} onKeyDown={activate} onPointerDownCapture={e=>{
+  return <div className="study-layout">{compact&&outline}<article ref={paper} onClick={activate} onKeyDown={activate} onPointerDownCapture={e=>{
     if(e.pointerType==='mouse'&&e.button===0&&!picker.current?.contains(e.target)){selectingMouse.current=e.pointerId;select(null)}
   }}>
     <Paper withBorder p="lg"><Text size="sm" c="dimmed">{ch.number?'章节正文':ch.section}</Text><AnnotatedBlock block={titleBlock} notes={grouped.get('title')} title/>{panel?.anchor==='title'&&card}
-      <Divider my="sm"/><ReadingBody page={ch} grouped={grouped} activeAnchor={panel?.anchor} card={card}/>
+      <Divider my="sm"/><ReadingBody page={ch} {...content} grouped={grouped} activeAnchor={panel?.anchor} card={card}/>
       {error&&<Alert color="red" title={error}><Button variant="light" onClick={()=>reload(n=>n+1)}>重试</Button></Alert>}
     </Paper>
     {sel&&<Popover key={[sel.left,sel.top,sel.width,sel.height].join(':')} opened position="right" offset={6} withArrow shadow="sm" withRoles={false} withinPortal={false} hideDetached transitionProps={{duration:0}} onDismiss={()=>select(null)}>
       <Popover.Target><span aria-hidden="true" className="selection-anchor" style={{left:sel.left,top:sel.top,width:sel.width,height:sel.height}}/></Popover.Target>
       <Popover.Dropdown ref={picker} p={4} onMouseDown={e=>e.preventDefault()}><Group gap={4} wrap="nowrap" role="group" aria-label="所选原文操作"><Button leftSection={<Icon name="note"/>} onClick={()=>compose(sel.ref)}>写笔记</Button><Button variant="light" onClick={()=>{setChatRef(sel.ref);setTab('chat');resetSelection()}}>问 AI</Button></Group></Popover.Dropdown>
     </Popover>}
-  </article><aside ref={toolsRef} aria-label="学习工具" className="study-tools"><Paper withBorder h="100%" p="sm"><Tabs value={tab} onChange={setTab} keepMounted keepMountedMode="display-none" className="tool-tabs">
+  </article><aside ref={toolsRef} aria-label="学习工具" className="study-tools">{!compact&&outline}<Paper withBorder p="sm" className="tools-card"><Tabs value={tab} onChange={setTab} keepMounted keepMountedMode="display-none" className="tool-tabs">
     <Tabs.List aria-label="学习工具">{tabs.filter(([k])=>ch.tools.includes(k)).map(([k,v])=><Tabs.Tab key={k} value={k}>{v}</Tabs.Tab>)}</Tabs.List>
     <Tabs.Panel value="chat" pt="sm" className="tool-panel chat-tab"><ChatPanel page={ch} reference={chatRef} setReference={setChatRef}/></Tabs.Panel>
     {ch.tools.includes('lab')&&<Tabs.Panel value="lab" pt="md" className="tool-panel"><Title order={3} size="h5">本章实验台</Title><Text size="sm" c="dimmed">暂未开放 Python 实验。</Text></Tabs.Panel>}
