@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Alert,Anchor,Box,Button,Container,Divider,Group,Loader,MantineProvider,Menu,Paper,Stack,Text,Title} from '@mantine/core';
 import '@mantine/core/styles.css';
@@ -8,8 +8,15 @@ import {ChatLauncher} from './ChatPanel';
 import './style.css';
 
 function Header({pages=[],current,view}){
+  const header=useRef(null);
+  useLayoutEffect(()=>{
+    const el=header.current,root=document.documentElement;
+    const measure=()=>root.style.setProperty('--header-height',Math.ceil(el.getBoundingClientRect().height)+'px');
+    measure();const observer=new ResizeObserver(measure);observer.observe(el);
+    return()=>{observer.disconnect();root.style.removeProperty('--header-height')};
+  },[]);
   const groups=[...new Set(pages.map(p=>p.section))];
-  return <header><Container size={1440} py="md"><Group justify="space-between"><Anchor href="/" c="inherit" fw={600}><Group gap="xs"><Icon name="book" size={24}/>神经网络与深度学习课堂</Group></Anchor>
+  return <header ref={header} className="site-header"><Container size={1440} py="md"><Group justify="space-between"><Anchor href="/" c="inherit" fw={600}><Group gap="xs"><Icon name="book" size={24}/>神经网络与深度学习课堂</Group></Anchor>
     <Group component="nav" aria-label="全站导航"><Anchor href="/#chapters">全书目录</Anchor><Menu position="bottom-end" shadow="md" menuItemTabIndex={0}>
       <Menu.Target><Button variant="default" disabled={!pages.length} rightSection={<Icon name="chevron" size={14}/>}>切换章节</Button></Menu.Target>
       <Menu.Dropdown aria-label="选择篇目" className="chapter-menu">{groups.map(g=><React.Fragment key={g}><Menu.Label>{g}</Menu.Label>{pages.filter(p=>p.section===g).map(p=><Menu.Item key={p.key} component="a" href={view==='exam'&&p.exam?p.exam:p.path} aria-current={p.key===current?.key?'page':undefined}>{p.number?'第 '+p.number+' 章 · ':''}{p.title}{p.key===current?.key?'（当前）':''}</Menu.Item>)}</React.Fragment>)}</Menu.Dropdown>

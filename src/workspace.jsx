@@ -11,7 +11,8 @@ const tabs=[['chat','AI 对话'],['lab','Python 实验'],['note','笔记']];
 function Study({ch}){
   const content=useReadingContent(ch);
   const compact=useMediaQuery('(max-width: 760px)',undefined,{getInitialValueInEffect:false});
-  const outline=<ReadingOutline page={ch} blocks={content.blocks} error={content.error} compact={compact}/>;
+  const [includeChildren,setIncludeChildren]=useState(true);
+  const outline=<ReadingOutline page={ch} blocks={content.blocks} error={content.error} compact={compact} includeChildren={includeChildren} setIncludeChildren={setIncludeChildren}/>;
   const [tab,setTab]=useState(ch.tools[0]),[chatRef,setChatRef]=useState(null),[sel,select]=useState(null),[panel,open]=useState(null);
   const [list,setList]=useState(null),[error,err]=useState(''),[revision,reload]=useState(0);
   const [target,setTarget]=useState(null),[deleting,setDeleting]=useState(false),[deleteError,setDeleteError]=useState('');

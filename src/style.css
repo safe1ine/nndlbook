@@ -1,14 +1,31 @@
 /* Mantine owns all component styles. These rules only position the reading workspace and its annotated content. */
 .skip-link:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.skip-link:focus { position:fixed; top:.5rem; left:.5rem; z-index:11; background:var(--mantine-color-body); }
+html { scroll-padding-top:var(--header-height,0px); }
+.site-header { position:sticky; top:0; z-index:10; background:var(--mantine-color-body); }
 .chapter-menu { max-width:calc(100vw - 2rem); max-height:75dvh; overflow:auto; }
-.study-layout { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr); align-items:start; gap:1.25rem; }
+.study-layout { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr); align-items:start; gap:1.25rem; isolation:isolate; }
 .study-layout article { min-width:0; }
-.study-tools { position:sticky; top:1rem; height:calc(100dvh - max(1rem, var(--tools-start, 1rem)) - 1rem); min-width:0; display:grid; grid-template-rows:minmax(0,1fr) minmax(0,2fr); gap:var(--mantine-spacing-sm); }
+.study-tools { --tools-top:calc(var(--header-height,0px) + 1rem); position:sticky; top:var(--tools-top); height:calc(100dvh - max(var(--tools-top), var(--tools-start,0px)) - 1rem); min-width:0; display:grid; grid-template-rows:minmax(0,1fr) minmax(0,2fr); gap:var(--mantine-spacing-sm); }
 .tools-card,.reading-outline { min-height:0; min-width:0; }
-.reading-outline { display:flex; flex-direction:column; gap:var(--mantine-spacing-xs); }
+.reading-outline { display:flex; flex-direction:column; }
+.outline-header { display:flex; align-items:center; justify-content:space-between; gap:var(--mantine-spacing-xs); flex:none; }
+.outline-header[data-open] { padding-bottom:var(--mantine-spacing-xs); margin-bottom:var(--mantine-spacing-xs); border-bottom:1px solid var(--mantine-color-default-border); }
+.outline-title { min-width:0; overflow-wrap:anywhere; }
+.outline-header .mantine-Checkbox-root { flex:none; }
+.outline-title button { display:flex; align-items:center; gap:.3rem; padding:0; border:0; background:none; font:inherit; color:inherit; text-align:start; cursor:pointer; }
+.outline-title svg { flex:none; }
+.outline-title button[aria-expanded="true"] svg { transform:rotate(90deg); }
 .outline-links { overflow:auto; overscroll-behavior:contain; min-height:0; overflow-wrap:anywhere; }
-.reading-outline summary { font-weight:600; cursor:pointer; }
-.reading-outline details[open] .outline-links { margin-top:var(--mantine-spacing-xs); max-height:36dvh; }
+.outline-list,.outline-children { list-style:none; margin:0; padding:0; }
+.outline-list { font-size:var(--mantine-font-size-sm); line-height:1.45; }
+.outline-list > li + li { margin-block-start:.35rem; }
+.outline-list a { display:block; padding:.28rem .375rem; border-radius:var(--mantine-radius-sm); text-decoration:none; }
+.outline-list .outline-major { color:var(--mantine-color-text); font-weight:400; }
+.outline-children { margin-inline-start:.375rem; padding-inline-start:.55rem; border-inline-start:1px solid var(--mantine-color-default-border); }
+.outline-children a { color:light-dark(var(--mantine-color-gray-7),var(--mantine-color-dark-1)); font-size:.8125rem; }
+.outline-list a:is(:hover,:focus-visible) { background:var(--mantine-primary-color-light); color:var(--mantine-primary-color-light-color); }
+.outline-list a:focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
 .tool-tabs,.reading-chat { display:flex; flex-direction:column; height:100%; min-height:0; }
 .tool-panel { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; }
 .chat-tab { --chat-inset:var(--mantine-spacing-sm); overflow:hidden; margin-inline-end:calc(-1 * var(--chat-inset)); padding-inline-end:var(--chat-inset); }
@@ -45,8 +62,9 @@
 :is(.book-block,.chat-markdown) :is(.hljs-number,.hljs-literal,.hljs-symbol,.hljs-variable,.hljs-selector-id) { color:var(--syntax-literal); }
 :is(.book-block,.chat-markdown) :is(.hljs-comment,.hljs-quote) { color:var(--syntax-comment); font-style:italic; }
 @media(max-width:760px){
+  .reading-outline .outline-links { max-height:36dvh; }
   .study-layout { grid-template-columns:minmax(0,1fr); }
-  .study-tools { position:static; height:calc(100dvh - 2rem); grid-template-rows:minmax(0,1fr); }
+  .study-tools { position:static; height:calc(100dvh - var(--header-height,0px) - 2rem); grid-template-rows:minmax(0,1fr); }
 }
 
 .book-block { overflow-wrap:anywhere; scroll-margin-top:1.5rem; margin-block:1em; }
