@@ -7,11 +7,13 @@ import {useMediaQuery} from '@mantine/hooks';
 import {Exam} from './Exam';
 import {ChatPanel,ChatLauncher} from './ChatPanel';
 import {wireSelection} from '../shared/selection.mjs';
-const tabs=[['chat','AI 对话'],['lab','Python 实验'],['note','笔记']];
+const LabPanel=React.lazy(()=>import('./lab/LabPanel'));
+const tabs=[['chat','AI 对话'],['lab','实验'],['note','笔记']];
 function Study({ch}){
+  const [labOpened,setLabOpened]=useState(false);
   const content=useReadingContent(ch);
   const compact=useMediaQuery('(max-width: 760px)',undefined,{getInitialValueInEffect:false});
-  const [includeChildren,setIncludeChildren]=useState(true);
+  const [includeChildren,setIncludeChildren]=useState(false);
   const outline=<ReadingOutline page={ch} blocks={content.blocks} error={content.error} compact={compact} includeChildren={includeChildren} setIncludeChildren={setIncludeChildren}/>;
   const [tab,setTab]=useState(ch.tools[0]),[chatRef,setChatRef]=useState(null),[sel,select]=useState(null),[panel,open]=useState(null);
   const [list,setList]=useState(null),[error,err]=useState(''),[revision,reload]=useState(0);
@@ -74,10 +76,10 @@ function Study({ch}){
       <Popover.Target><span aria-hidden="true" className="selection-anchor" style={{left:sel.left,top:sel.top,width:sel.width,height:sel.height}}/></Popover.Target>
       <Popover.Dropdown ref={picker} p={4} onMouseDown={e=>e.preventDefault()}><Group gap={4} wrap="nowrap" role="group" aria-label="所选原文操作"><Button leftSection={<Icon name="note"/>} onClick={()=>compose(sel.ref)}>写笔记</Button><Button variant="light" onClick={()=>{setChatRef(sel.ref);setTab('chat');resetSelection()}}>问 AI</Button></Group></Popover.Dropdown>
     </Popover>}
-  </article><aside ref={toolsRef} aria-label="学习工具" className="study-tools">{!compact&&outline}<Paper withBorder p="sm" className="tools-card"><Tabs value={tab} onChange={setTab} keepMounted keepMountedMode="display-none" className="tool-tabs">
+  </article><aside ref={toolsRef} aria-label="学习工具" className="study-tools">{!compact&&outline}<Paper withBorder p="sm" className="tools-card"><Tabs value={tab} onChange={v=>{if(v==='lab')setLabOpened(true);setTab(v)}} keepMounted keepMountedMode="display-none" className="tool-tabs">
     <Tabs.List aria-label="学习工具">{tabs.filter(([k])=>ch.tools.includes(k)).map(([k,v])=><Tabs.Tab key={k} value={k}>{v}</Tabs.Tab>)}</Tabs.List>
     <Tabs.Panel value="chat" pt="sm" className="tool-panel chat-tab"><ChatPanel page={ch} reference={chatRef} setReference={setChatRef}/></Tabs.Panel>
-    {ch.tools.includes('lab')&&<Tabs.Panel value="lab" pt="md" className="tool-panel"><Title order={3} size="h5">本章实验台</Title><Text size="sm" c="dimmed">暂未开放 Python 实验。</Text></Tabs.Panel>}
+    {ch.tools.includes('lab')&&<Tabs.Panel value="lab" pt="sm" className="tool-panel">{labOpened&&<React.Suspense fallback={<Text role="status" size="sm">正在打开编辑器…</Text>}><LabPanel chapter={ch.number}/></React.Suspense>}</Tabs.Panel>}
     <Tabs.Panel value="note" pt="md" className="tool-panel"><Stack gap="sm"><Title order={3} size="h5">本页笔记</Title><Text size="sm" c="dimmed">选中正文后点「写笔记」，也可以跨段选择。笔记对本站读者公开，点任一处高亮即可查看。</Text>
       {error?<Alert color="red" title={error}><Button variant="light" onClick={()=>reload(n=>n+1)}>重新读取</Button></Alert>:list===null?<Group role="status"><Loader size="sm"/>正在读取笔记…</Group>:!list.length?<Text c="dimmed" size="sm">还没有可见笔记。</Text>:list.map(n=><Stack gap="xs" key={n.id}><Divider/><NoteByline note={n} onDelete={askDelete}/>{n.quote&&<><Blockquote>{n.quote}</Blockquote><Anchor href={'#anchor-'+n.anchor} onClick={()=>showNotes([n.id])}>查看原文</Anchor></>}<Text className="message-text">{n.body}</Text></Stack>)}
     </Stack></Tabs.Panel>

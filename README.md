@@ -33,7 +33,14 @@ AI 对话走服务端的 Anthropic Messages 接口。项目本机配置文件为
 ## 扩充位置
 
 - content/chapters.json 保留六章；content/extra-pages.json 收录两篇导读、一篇附录及两篇参考页。所有篇目支持带稳定 id 和 text 的段落。
-- src/main.jsx：首页、目录与导航。src/workspace.jsx：阅读和笔记；src/Exam.jsx 和 server/exam.mjs：考试与按章出题。Python 实验仍为预留入口。
+- 六章阅读页的「实验」上方为 Python 编辑器，下方显示输出或错误。点击「运行」或按 Ctrl/⌘ + Enter 执行；可随时停止。第一章预载书中完整的 network.py（Python 3 适配），按教材用完整 MNIST 训练 30 轮，每批 10 张，学习率 3.0；每轮输出在 10000 张测试图上答对的数量。各章共用浏览器本地的 CPython 3.13 和 NumPy 2.2.5，直接使用 import numpy as np 即可。切换学习工具保留代码和输出，刷新后恢复示例。
+- src/lab/mnist/ 包含 MNIST 原始的四个 IDX/gzip 文件，首次读取时才从本站加载。src/lab/mnist_loader.py 和 network.py 在各章实验均可直接导入。按教材调用 `from mnist_loader import load_data_wrapper`；training, validation, test = load_data_wrapper() 分别返回 50000、10000、10000 个样本。输入是归一化的 784×1 列向量，训练标签是 10×1 独热向量，验证和测试标签是整数。也可在本机将模块和同级 mnist/ 目录放在一起运行，或通过 data_dir 指定数据位置。
+- 多文件章节可在编辑器上方用文件名切换；同章各文件的代码、撤销历史与输出分开保留。运行入口会导入当前章里修改过的模块，而不是另一个只读副本。训练中先点「停止」再换文件。单文件章节直接显示文件名。
+- 第一章包括教材网络、MNIST 加载器、灰度和 SVM 基线；第二章复用完整网络，并配有对照数值梯度的课堂实现；第三章包括 network2、交叉熵、过拟合、正则化、初始化、数据量和调参等实验；第四章没有独立的教材 Python 清单，实验根据原文目标函数和 sigmoid 窗口整理；第五章包括一至四个隐藏层的对照及梯度测量；第六章包括从全连接到卷积、平移扩充、dropout 及五模型投票的入口。实验保留各自的样本数和参数；例如第三章的过拟合实验按原书取前 1,000 个样本训练 400 轮，并非快速模式。
+- 第六章可对照完整 Theano 原稿（只读），可运行的 network3 使用 NumPy 实现前向传播与梯度更新，不依赖 GPU。扩充数据按原书对每张训练图做四个方向的一像素平移，边缘补零；对 250,000 个样本索引打乱，取批次时再生成图像，验证集与测试集不扩充。
+- 作者的配套脚本依据 Michael Nielsen 的 neural-networks-and-deep-learning 仓库（提交 72db53d750f571bef8804de4a52224e44dcab3a1，MIT，见 public/book/ch1/code-license.txt）。除 Python 3、IDX 和运行后端适配外，绘图脚本使用本地实验输出面板，不写入教材网站。有些文件是从正文连续的交互命令整理出的独立入口，不是作者原有的文件名。
+- Pyodide 0.28.3 核心来自 npm 锁定依赖。NumPy、Matplotlib、scikit-learn 及其依赖随仓库保存在 vendor/pyodide/，按 pyodide-lock.json 的 SHA-256 校验。各文件按需从本站 /lab-runtime/0.28.3/ 加载所需库，不访问外部 CDN，不读取本机文件。每次运行使用新解释器；训练文件不设 10 秒限时，短实验限时 10 秒，均可手动停止。文本输出上限约 32 KiB，绘图文件的图像另行显示。
+- src/main.jsx：首页、目录与导航。src/workspace.jsx：阅读和笔记；src/lab/：实验编辑器和本地运行环境；src/Exam.jsx 和 server/exam.mjs：考试与按章出题。
 - server/index.mjs：全书入口为 GET /api/pages。每个页面以稳定 key 请求 /api/pages/:key/notes；数据库使用稳定数字 id 保存批注，不要修改或复用已分配的 id 与 key。原六章沿用旧 ID、阅读地址和笔记数据，无须迁移。笔记统一公开，发布前会提示读者。作者以稳定的读者编号与颜色区分。正文批注和侧栏均可删除自己的笔记；服务端按读者身份和篇目校验。
 - data/reading.sqlite：运行后生成；不要提交数据库。读者身份由浏览器的 HttpOnly Cookie 区分，不是正式账号。清除 Cookie 或更换浏览器后会被识别为新读者，仍可查看公开笔记，但不能以原作者身份删除。续读章节保存在当前浏览器本地。
 

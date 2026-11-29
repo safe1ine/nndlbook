@@ -1,6 +1,7 @@
 import http from 'node:http';
 import {handleChat} from './chat.mjs';
 import {handleExam} from './exam.mjs';
+import {labAsset} from './lab-assets.mjs';
 import {resolveSelection} from '../shared/selection.mjs';
 import { randomBytes, createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
@@ -48,6 +49,8 @@ const server=http.createServer(async(req,res)=>{
  try {
   const p=new URL(req.url,'http://localhost').pathname;
   res.setHeader('X-Content-Type-Options','nosniff');
+  const labPrefix='/lab-runtime/0.28.3/';
+  if(p.startsWith(labPrefix))return await labAsset(req,res,p.slice(labPrefix.length),json);
   const exam=p.match(new RegExp('^/api/pages/([a-z0-9-]+)/exam(?:/(submit))?$'));
   if(exam)return await handleExam(req,res,pages.find(item=>item.key===exam[1]),contents.get(exam[1]),exam[2],reader,json);
   const chatKey=p.match(new RegExp('^/api/pages/([a-z0-9-]+)/chat$'))?.[1];
