@@ -1,0 +1,7 @@
+[
+  {"id":101,"key":"about-the-book","section":"开始阅读前","title":"这本书讲什么","paragraphs":[]},
+  {"id":102,"key":"exercises-and-problems","section":"开始阅读前","title":"关于练习和问题","paragraphs":[]},
+  {"id":201,"key":"simple-algorithm-for-intelligence","section":"附录","title":"智能是否存在一个简单的算法？","paragraphs":[]},
+  {"id":301,"key":"acknowledgements","section":"关于本书","title":"致谢","paragraphs":[]},
+  {"id":302,"key":"faq","section":"关于本书","title":"常见问题","paragraphs":[]}
+]

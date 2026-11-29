@@ -1,0 +1,1160 @@
+[
+ {
+  "id": "chapter-4-707f0765a615",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-c9aede020465\"></span></p>"
+ },
+ {
+  "id": "chapter-4-898a93ec256b",
+  "kind": "p",
+  "text": "神经网络的一个最显著的事实就是它可以计算任何的函数。也就是说，假设某个人给你某种复杂而奇特的函数，f(x)：",
+  "html": "<p>神经网络的一个最显著的事实就是它可以计算任何的函数。也就是说，假设某个人给你某种复杂而奇特的函数，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>：</p>"
+ },
+ {
+  "id": "chapter-4-9a27812f52eb",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 1\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/function.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-93276fb7ba54",
+  "kind": "p",
+  "text": "不管这个函数是什么样的，总会确保有一个神经网络能够对任何可能的输入 x，其值 f(x) （或者某个足够准确的近似）是网络的输出，例如：",
+  "html": "<p><span id=\"ref-cb42049f226f\"></span>不管这个函数是什么样的，总会确保有一个神经网络能够对任何可能的输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>，其值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> （或者某个足够准确的近似）是网络的输出，例如：</p>"
+ },
+ {
+  "id": "chapter-4-e26e4e437d55",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 2\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/basic_network.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-bbbafd583081",
+  "kind": "p",
+  "text": "即使函数有很多输入和输出，f=f(x1,…,xm)，这个结果都是成立的。例如，这个网络计算一个具有 m=3 个输入和 n=2 个输出的函数：",
+  "html": "<p>即使函数有很多输入和输出，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo>=</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>m</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，这个结果都是成立的。例如，这个网络计算一个具有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>m</mi><mo>=</mo><mn>3</mn></mrow></math> 个输入和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow></math> 个输出的函数：</p>"
+ },
+ {
+  "id": "chapter-4-3906cea9f983",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 3\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/vector_valued_network.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-d05e04b61854",
+  "kind": "p",
+  "text": "结果表明神经网络拥有一种普遍性。不论我们想要计算什么样的函数，我们都确信存在一个神经网络可以计算它。",
+  "html": "<p>结果表明神经网络拥有一种<strong>普遍性</strong>。不论我们想要计算什么样的函数，我们都确信存在一个神经网络可以计算它。</p>"
+ },
+ {
+  "id": "chapter-4-0d367dd0e5ee",
+  "kind": "p",
+  "text": "而且，这个普遍性定理甚至在我们限制了神经网络只在输入层和输出层之间存在一个中间层的情况下成立。所以即使是很简单的网络架构都极其强大。",
+  "html": "<p>而且，这个普遍性定理甚至在我们限制了神经网络只在输入层和输出层之间存在一个中间层的情况下成立。所以即使是很简单的网络架构都极其强大。</p>"
+ },
+ {
+  "id": "chapter-4-0863b1444ac1",
+  "kind": "p",
+  "text": "普遍性定理在使用神经网络的人群中是众所周知的。但是它为何正确却不被广泛地理解。现有的大多数的解释都具有很强的技术性。例如，有一篇原始的论文1使用了哈恩－巴拿赫定理定理、里斯表示定理和一些傅里叶分析证明了这个结果。如果你是数学家，这个证明应该不大难理解，但对于大多数人还是很困难的。这不得不算是一种遗憾，因为这个普遍性背后的原理其实是简单而美妙的。",
+  "html": "<p>普遍性定理在使用神经网络的人群中是众所周知的。但是它为何正确却不被广泛地理解。现有的大多数的解释都具有很强的技术性。例如，有一篇原始的论文<a class=\"footnote-ref\" href=\"#fn1\" id=\"fnref1\" role=\"doc-noteref\"><sup>1</sup></a>使用了<a href=\"https://zh.wikipedia.org/wiki/哈恩－巴拿赫定理\">哈恩－巴拿赫定理定理</a>、<a href=\"https://zh.wikipedia.org/wiki/里斯表示定理\">里斯表示定理</a>和一些傅里叶分析证明了这个结果。如果你是数学家，这个证明应该不大难理解，但对于大多数人还是很困难的。这不得不算是一种遗憾，因为这个普遍性背后的原理其实是简单而美妙的。</p>"
+ },
+ {
+  "id": "chapter-4-2c020eaf5f7a",
+  "kind": "p",
+  "text": "在这一章，我给出这个普遍性定理的简单且大部分为可视化的解释。我们会一步步深入背后的思想。你会理解为何神经网络可以计算任何的函数。你会理解到这个结论的一些局限。并且你还会理解这些结论如何和深度神经网络关联的。",
+  "html": "<p>在这一章，我给出这个普遍性定理的简单且大部分为可视化的解释。我们会一步步深入背后的思想。你会理解为何神经网络可以计算任何的函数。你会理解到这个结论的一些局限。并且你还会理解这些结论如何和深度神经网络关联的。</p>"
+ },
+ {
+  "id": "chapter-4-e131b4eb8bab",
+  "kind": "p",
+  "text": "要跟随本章的内容，你不需要读过本书前面的章节。相反，本章其实可以当成独立的短文阅读。如果你已经对神经网络有了一点基本的了解，你应该能够弄清楚这些解释。然而，我偶尔也会给出一些联系到前面的章节的链接，帮助你填补一些知识结构的空白。",
+  "html": "<p>要跟随本章的内容，你不需要读过本书前面的章节。相反，本章其实可以当成独立的短文阅读。如果你已经对神经网络有了一点基本的了解，你应该能够弄清楚这些解释。然而，我偶尔也会给出一些联系到前面的章节的链接，帮助你填补一些知识结构的空白。</p>"
+ },
+ {
+  "id": "chapter-4-e043035f8814",
+  "kind": "p",
+  "text": "普遍性定理在计算机科学领域中常常会有，太多了以至于我们有时候都忘了这些定理的特别之处。但值得提醒自己的是：计算任意函数的能力真是太赞了。几乎你可以想象的任何过程都可以看做是函数的计算。考虑给一段音乐用短的音乐片段进行命名这个问题。这其实也能够看做是计算一个函数。或者考虑将中文文本翻译成英文。同样，这又可以看成是计算一个函数2。又或者根据一个 mp4 视频文件生成一个描述电影情节并讨论表演质量的问题。同样，这些也都可以看成是一种类型的函数计算3。普遍性是指，在原理上，神经网络可以做所有这些事情，或者更多。",
+  "html": "<p>普遍性定理在计算机科学领域中常常会有，太多了以至于我们有时候都忘了这些定理的特别之处。但值得提醒自己的是：计算任意函数的能力真是太赞了。几乎你可以想象的任何过程都可以看做是函数的计算。考虑给一段音乐用短的音乐片段进行命名这个问题。这其实也能够看做是计算一个函数。或者考虑将中文文本翻译成英文。同样，这又可以看成是计算一个函数<a class=\"footnote-ref\" href=\"#fn2\" id=\"fnref2\" role=\"doc-noteref\"><sup>2</sup></a>。又或者根据一个 mp4 视频文件生成一个描述电影情节并讨论表演质量的问题。同样，这些也都可以看成是一种类型的函数计算<a class=\"footnote-ref\" href=\"#fn3\" id=\"fnref3\" role=\"doc-noteref\"><sup>3</sup></a>。普遍性是指，在原理上，神经网络可以做所有这些事情，或者更多。</p>"
+ },
+ {
+  "id": "chapter-4-0d1fcee280b8",
+  "kind": "p",
+  "text": "当然，仅仅因为我们知道存在一个可以将中文翻译成英文的神经网络，这并不意味着我们有了一种构造甚至识别出这样的网络的很好的技术。这个局限同样可以应用在诸如布尔电路上的传统的普遍性定理上。但是，如同我们在前文看到的那样，神经网络拥有强大的算法来学习函数。学习算法和普遍性的结合是一种有趣的混合。直到现在，本书一直是着重谈学习算法。到了本章，我们来看看普遍性，看看它究竟意味着什么。",
+  "html": "<p>当然，仅仅因为我们知道存在一个可以将中文翻译成英文的神经网络，这并不意味着我们有了一种构造甚至识别出这样的网络的很好的技术。这个局限同样可以应用在诸如布尔电路上的传统的普遍性定理上。但是，如同我们在前文看到的那样，神经网络拥有强大的算法来学习函数。学习算法和普遍性的结合是一种有趣的混合。直到现在，本书一直是着重谈学习算法。到了本章，我们来看看普遍性，看看它究竟意味着什么。</p>"
+ },
+ {
+  "id": "chapter-4-a7dec7049716",
+  "kind": "section",
+  "text": "两个预先声明",
+  "html": "<h3 id=\"两个预先声明\">两个预先声明</h3>"
+ },
+ {
+  "id": "chapter-4-649347022f71",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-31d6faa2b123\"></span></p>"
+ },
+ {
+  "id": "chapter-4-e6e634ad8dcb",
+  "kind": "p",
+  "text": "在解释为何普遍性定理成立前，我想要提下关于非正式的表述“神经网络可以计算任何函数”的两个预先声明。",
+  "html": "<p>在解释为何普遍性定理成立前，我想要提下关于非正式的表述“神经网络可以计算任何函数”的两个预先声明。</p>"
+ },
+ {
+  "id": "chapter-4-7f3f033b2826",
+  "kind": "p",
+  "text": "第一点，这句话不是说一个网络可以被用来准确地计算任何函数。而是说，我们可以获得尽可能好的一个近似。通过增加隐藏元的数量，我们可以提升近似的精度。例如，前面我举例说明一个使用了三个隐藏元的网络来计算 f(x)。对于大多数函数使用三个隐藏元仅仅能得到一个低质量的近似。通过增加隐藏神经元的数量（比如说，五个），我们能够明显地得到更好的近似：",
+  "html": "<p>第一点，这句话不是说一个网络可以被用来<strong>准确地</strong>计算任何函数。而是说，我们可以获得尽可能好的一个<strong>近似</strong>。通过增加隐藏元的数量，我们可以提升近似的精度。例如，<a href=\"#ref-cb42049f226f\">前面</a>我举例说明一个使用了三个隐藏元的网络来计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。对于大多数函数使用三个隐藏元仅仅能得到一个低质量的近似。通过增加隐藏神经元的数量（比如说，五个），我们能够明显地得到更好的近似：</p>"
+ },
+ {
+  "id": "chapter-4-89cf7fc142ee",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 4\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/bigger_network.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-d1ce27dff99d",
+  "kind": "p",
+  "text": "并且我们可以继续增加隐藏神经元的数目。",
+  "html": "<p>并且我们可以继续增加隐藏神经元的数目。</p>"
+ },
+ {
+  "id": "chapter-4-f116fdc00b87",
+  "kind": "p",
+  "text": "为了让这个表述更加准确，假设我们给定一个需要按照目标精度 ϵ>0 的函数 f(x)。通过使用足够多的隐藏神经元使得神经网络的输出 g(x) 对所有的 x，满足 |g(x)−f(x)|<ϵ 从而实现近似计算。换言之，近似对每个可能的输入都是限制在目标准确度范围内的。",
+  "html": "<p>为了让这个表述更加准确，假设我们给定一个需要按照目标精度 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 的函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。通过使用足够多的隐藏神经元使得神经网络的输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>g</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 对所有的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>，满足 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>g</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>−</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>&lt;</mo><mi>ϵ</mi></mrow></math> 从而实现近似计算。换言之，近似对每个可能的输入都是限制在目标准确度范围内的。</p>"
+ },
+ {
+  "id": "chapter-4-91e120181b1b",
+  "kind": "p",
+  "text": "第二点，就是可以按照上面的方式近似的函数类其实是连续函数。如果函数不是连续的，也就是会有突然、极陡的跳跃，那么一般来说无法使用一个神经网络进行近似。这并不意外，因为神经网络计算的就是输入的连续函数。然而，即使那些我们真的想要计算的函数是不连续的，一般来说连续的近似其实也足够的好了。如果这样的话，我们就可以用神经网络来近似了。实践中，这通常不是一个严重的限制。",
+  "html": "<p>第二点，就是可以按照上面的方式近似的函数类其实是<strong>连续</strong>函数。如果函数不是连续的，也就是会有突然、极陡的跳跃，那么一般来说无法使用一个神经网络进行近似。这并不意外，因为神经网络计算的就是输入的连续函数。然而，即使那些我们真的想要计算的函数是不连续的，一般来说连续的近似其实也足够的好了。如果这样的话，我们就可以用神经网络来近似了。实践中，这通常不是一个严重的限制。</p>"
+ },
+ {
+  "id": "chapter-4-5349f0e3ad8f",
+  "kind": "p",
+  "text": "总结一下，更加准确的关于普遍性定理的表述是包含一个隐藏层的神经网络可以被用来按照任意给定的精度来近似任何连续函数。本章，我们会使用了两个隐藏层的网络来证明这个结果的弱化版本。在问题中我将简要介绍如何通过一些微调把这个解释适应于只使用一个隐藏层的网络的证明。",
+  "html": "<p>总结一下，更加准确的关于普遍性定理的表述是包含一个隐藏层的神经网络可以被用来按照任意给定的精度来近似任何连续函数。本章，我们会使用了两个隐藏层的网络来证明这个结果的弱化版本。在问题中我将简要介绍如何通过一些微调把这个解释适应于只使用一个隐藏层的网络的证明。</p>"
+ },
+ {
+  "id": "chapter-4-eab17c09c0bf",
+  "kind": "section",
+  "text": "一个输入和一个输出的普遍性",
+  "html": "<h3 id=\"一个输入和一个输出的普遍性\">一个输入和一个输出的普遍性</h3>"
+ },
+ {
+  "id": "chapter-4-040ba0cfd9e8",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-c88d239ec31c\"></span></p>"
+ },
+ {
+  "id": "chapter-4-ac5ca5c5da55",
+  "kind": "p",
+  "text": "为了理解为何普遍性定理成立，我们先从理解如何构造这样一个神经网络开始，它能够近似一个只有一个输入和一个输出的函数：",
+  "html": "<p>为了理解为何普遍性定理成立，我们先从理解如何构造这样一个神经网络开始，它能够近似一个只有一个输入和一个输出的函数：</p>"
+ },
+ {
+  "id": "chapter-4-dc72c6b94aa9",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 5\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/function.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-b3b045973bf4",
+  "kind": "p",
+  "text": "结果表明，这其实是普遍性问题的核心。一旦我们理解了这个特例，那么实际上就会很容易扩展到那些有多个输入输出的函数上。",
+  "html": "<p>结果表明，这其实是普遍性问题的核心。一旦我们理解了这个特例，那么实际上就会很容易扩展到那些有多个输入输出的函数上。</p>"
+ },
+ {
+  "id": "chapter-4-905e7a58afaf",
+  "kind": "p",
+  "text": "为了构建关于如何构造一个计算 f 的网络的理解，让我们从一个只包含一个隐藏层的网络开始，它有两个隐藏神经元，和单个输出神经元的输出层：",
+  "html": "<p>为了构建关于如何构造一个计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math> 的网络的理解，让我们从一个只包含一个隐藏层的网络开始，它有两个隐藏神经元，和单个输出神经元的输出层：</p>"
+ },
+ {
+  "id": "chapter-4-5807c31682d8",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 6\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/two_hidden_neurons.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-4011bcef395d",
+  "kind": "p",
+  "text": "为了感受一下网络的组成部分工作的机制，我们专注于最顶上的那个隐藏神经元。在下图例子中，展示了顶部隐藏神经元的权重 w，偏置 b 和输出曲线的关系。思考最上面的隐藏神经元变化如何计算函数：",
+  "html": "<p>为了感受一下网络的组成部分工作的机制，我们专注于最顶上的那个隐藏神经元。在下图例子中，展示了顶部隐藏神经元的权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math>，偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 和输出曲线的关系。思考最上面的隐藏神经元变化如何计算函数：</p>"
+ },
+ {
+  "id": "chapter-4-4d72277ff91e",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 7\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/basic_manipulation.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-e2095c32ac16",
+  "kind": "p",
+  "text": "正如我们在本书前面学到的，隐藏神经元在计算的是 σ(wx+b)，这里 σ(z)≡1/(1+e−z) 是 S 型函数。目前为止，我们已经频繁使用了这个代数形式。但是为了证明普遍性，我们会完全忽略其代数性质，取而代之的是在图形中调整和观察形状来获取更多的领悟。这不仅会给我们更好的感性认识，而且它也会给我们一个可应用于除了S型函数之外其它激活函数的普遍性的证明4。",
+  "html": "<p>正如我们在<a href=\"/chapters/1/study#anchor-ch1-sigmoid\">本书前面</a>学到的，隐藏神经元在计算的是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，这里 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>≡</mo><mn>1</mn><mi>/</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>z</mi></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 是 S 型函数。目前为止，我们已经频繁使用了这个代数形式。但是为了证明普遍性，我们会完全忽略其代数性质，取而代之的是在图形中调整和观察形状来获取更多的领悟。这不仅会给我们更好的感性认识，而且它也会给我们一个可应用于除了S型函数之外其它激活函数的普遍性的证明<a class=\"footnote-ref\" href=\"#fn4\" id=\"fnref4\" role=\"doc-noteref\"><sup>4</sup></a>。</p>"
+ },
+ {
+  "id": "chapter-4-9fa558d7bb47",
+  "kind": "p",
+  "text": "开始，增加偏置 b 的值。当偏置增加时，图形往左移动，但是形状不变。",
+  "html": "<p>开始，增加偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 的值。当偏置增加时，图形往左移动，但是形状不变。</p>"
+ },
+ {
+  "id": "chapter-4-ded83dd1fd7b",
+  "kind": "p",
+  "text": "接下来，减小偏置。当偏置减小时图形往右移动，但是再一次，它的形状没有变化。",
+  "html": "<p>接下来，减小偏置。当偏置减小时图形往右移动，但是再一次，它的形状没有变化。</p>"
+ },
+ {
+  "id": "chapter-4-80865cf50c43",
+  "kind": "p",
+  "text": "继续，将权重减小到大约 2 或 3。当你减小权重时，曲线往两边拉宽了。你可以同时改变偏置，让曲线保持在框内。",
+  "html": "<p>继续，将权重减小到大约 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn></math> 或 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>3</mn></math>。当你减小权重时，曲线往两边拉宽了。你可以同时改变偏置，让曲线保持在框内。</p>"
+ },
+ {
+  "id": "chapter-4-c47590c04d06",
+  "kind": "p",
+  "text": "最后，把权重增加到超过 w=100。当你这样做时，曲线变得越来越陡，直到最终看上去就像是一个阶跃函数。试着调整偏置，使得阶跃位置靠近 x=0.3。下面一个图示显示你应该看到的结果。",
+  "html": "<p>最后，把权重增加到超过 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>w</mi><mo>=</mo><mn>100</mn></mrow></math>。当你这样做时，曲线变得越来越陡，直到最终看上去就像是一个阶跃函数。试着调整偏置，使得阶跃位置靠近 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>0.3</mn></mrow></math>。下面一个图示显示你应该看到的结果。</p>"
+ },
+ {
+  "id": "chapter-4-4d478c71b321",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 8\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/create_step_function.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-9ac416d5071a",
+  "kind": "p",
+  "text": "你能给权重增加很大的值来简化我们的分析，使得输出实际上是个非常接近的阶跃函数。下面我画出了当权重为 w=999 时从顶部隐藏神经元的输出。",
+  "html": "<p>你能给权重增加很大的值来简化我们的分析，使得输出实际上是个非常接近的阶跃函数。下面我画出了当权重为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>w</mi><mo>=</mo><mn>999</mn></mrow></math> 时从顶部隐藏神经元的输出。</p>"
+ },
+ {
+  "id": "chapter-4-d54411997d8d",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 9\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/high_weight_function.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-42d4fd4a5c53",
+  "kind": "p",
+  "text": "实际上处理阶跃函数比一般的 S 型函数更加容易。原因是在输出层我们把所有隐藏神经元的贡献值加在一起。分析一串阶跃函数的和是容易的，相反，思考把一串 S 形状的曲线加起来是什么则要更困难些。所以假设我们的隐藏神经元输出阶跃函数会使事情更容易。更具体些，我们把权重 w 固定在一个大的值，然后通过修改偏置设置阶跃函数的位置。当然，把输出作为一个阶跃函数处理只是一个近似，但是它是一个非常好的近似，现在我们把它看作是精确的。稍后我会再讨论偏离这种近似的影响。",
+  "html": "<p>实际上处理阶跃函数比一般的 S 型函数更加容易。原因是在输出层我们把所有隐藏神经元的贡献值加在一起。分析一串阶跃函数的和是容易的，相反，思考把一串 S 形状的曲线加起来是什么则要更困难些。所以假设我们的隐藏神经元输出阶跃函数会使事情更容易。更具体些，我们把权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 固定在一个大的值，然后通过修改偏置设置阶跃函数的位置。当然，把输出作为一个阶跃函数处理只是一个近似，但是它是一个非常好的近似，现在我们把它看作是精确的。稍后我会再讨论偏离这种近似的影响。</p>"
+ },
+ {
+  "id": "chapter-4-8e63f554c2f0",
+  "kind": "p",
+  "text": "x 取何值时阶跃会发生呢？换种方式，阶跃的位置如何取决于权重和偏置？",
+  "html": "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 取何值时阶跃会发生呢？换种方式，阶跃的位置如何取决于权重和偏置？</p>"
+ },
+ {
+  "id": "chapter-4-71d70f852f9c",
+  "kind": "p",
+  "text": "为了回答这个问题，试着修改上面图中的权重和偏置（你可能需要向上滚动一点）。你能不能算出阶跃的位置如何取决于 w 和 b？做点工作你应该能够说服自己，阶跃的位置和 b 成正比，和 w 成反比。",
+  "html": "<p>为了回答这个问题，试着修改上面图中的权重和偏置（你可能需要向上滚动一点）。你能不能算出阶跃的位置如何取决于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math>？做点工作你应该能够说服自己，阶跃的位置和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> <strong>成正比</strong>，和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> <strong>成反比</strong>。</p>"
+ },
+ {
+  "id": "chapter-4-94f85fe92403",
+  "kind": "p",
+  "text": "实际上，阶跃发生在 s=−b/w 的位置，正如你能在下图中通过修改权重和偏置看到的：",
+  "html": "<p>实际上，阶跃发生在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo>=</mo><mi>−</mi><mi>b</mi><mi>/</mi><mi>w</mi></mrow></math> 的位置，正如你能在下图中通过修改权重和偏置看到的：</p>"
+ },
+ {
+  "id": "chapter-4-9ef652d08b22",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 10\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/step.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-02d1f47a47e6",
+  "kind": "p",
+  "text": "这将用仅仅一个参数 s 来极大简化我们描述隐藏神经元的方式，这就是阶跃位置，s=−b/w。试着修改下图中的 s，以便习惯这个新的参数设定：",
+  "html": "<p>这将用仅仅一个参数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>s</mi></math> 来极大简化我们描述隐藏神经元的方式，这就是阶跃位置，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo>=</mo><mi>−</mi><mi>b</mi><mi>/</mi><mi>w</mi></mrow></math>。试着修改下图中的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>s</mi></math>，以便习惯这个新的参数设定：</p>"
+ },
+ {
+  "id": "chapter-4-29dfd57df64f",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 11\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/step_parameterization.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-499351801ad7",
+  "kind": "p",
+  "text": "正如上面注意到的，我们隐式地设置输入上的权重 w 为一些大的值 —— 大到阶跃函数能够很好地近似。通过选择偏置 b=−ws，我们能很容易地将一个以这种方式参数化的神经元转换回常用的模型。",
+  "html": "<p>正如上面注意到的，我们隐式地设置输入上的权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 为一些大的值 —— 大到阶跃函数能够很好地近似。通过选择偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi><mo>=</mo><mi>−</mi><mi>w</mi><mi>s</mi></mrow></math>，我们能很容易地将一个以这种方式参数化的神经元转换回常用的模型。</p>"
+ },
+ {
+  "id": "chapter-4-9c3e7224c750",
+  "kind": "p",
+  "text": "目前为止我们专注于仅仅从顶部隐藏神经元输出。让我们看看整个网络的行为。尤其，我们假设隐藏神经元在计算以阶跃点 s1 （顶部神经元）和 s2 （底部神经元）参数化的阶跃函数。它们各自有输出权重 w1 和 w2。是这样的网络：",
+  "html": "<p>目前为止我们专注于仅仅从顶部隐藏神经元输出。让我们看看整个网络的行为。尤其，我们假设隐藏神经元在计算以阶跃点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>1</mn></msub></math> （顶部神经元）和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>2</mn></msub></math> （底部神经元）参数化的阶跃函数。它们各自有输出权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>1</mn></msub></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>2</mn></msub></math>。是这样的网络：</p>"
+ },
+ {
+  "id": "chapter-4-daabd0842c7d",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 12\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/two_hn_network.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-1a3af32caa47",
+  "kind": "p",
+  "text": "右边的绘图是隐藏层的加权输出 w1a1+w2a2。这里 a1 和 a2 各自是顶部和底部神经元的输出5。这些输出由 a 表示，是因为它们通常被称为神经元的激活值（activations）。",
+  "html": "<p>右边的绘图是隐藏层的<strong>加权输出</strong> <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>a</mi><mn>2</mn></msub></mrow></math>。这里 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>a</mi><mn>1</mn></msub></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>a</mi><mn>2</mn></msub></math> 各自是顶部和底部神经元的输出<a class=\"footnote-ref\" href=\"#fn5\" id=\"fnref5\" role=\"doc-noteref\"><sup>5</sup></a>。这些输出由 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi></math> 表示，是因为它们通常被称为神经元的<strong>激活值</strong>（<strong>activations</strong>）。</p>"
+ },
+ {
+  "id": "chapter-4-525558fd80d8",
+  "kind": "p",
+  "text": "试着增加和减小顶部隐藏神经元的阶跃点 s1。感受下这如何改变隐藏层的加权输出。尤其值得去理解当 s1 经过 s2 时发生了什么。你会看到这时图形发生了变化，因为我们从顶部隐藏神经元先被激活的情况变成了底部隐藏神经元先被激活的情况。",
+  "html": "<p>试着增加和减小顶部隐藏神经元的阶跃点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>1</mn></msub></math>。感受下这如何改变隐藏层的加权输出。尤其值得去理解当 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>1</mn></msub></math> 经过 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>2</mn></msub></math> 时发生了什么。你会看到这时图形发生了变化，因为我们从顶部隐藏神经元先被激活的情况变成了底部隐藏神经元先被激活的情况。</p>"
+ },
+ {
+  "id": "chapter-4-c0ce33a4186e",
+  "kind": "p",
+  "text": "类似地，试着操作底部隐藏神经元的阶跃点 s2，感受下这如何改变隐藏神经元混合后的输出。",
+  "html": "<p>类似地，试着操作底部隐藏神经元的阶跃点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>2</mn></msub></math>，感受下这如何改变隐藏神经元混合后的输出。</p>"
+ },
+ {
+  "id": "chapter-4-f2d088954bd3",
+  "kind": "p",
+  "text": "尝试增加和减少每一个输出权重。注意，这如何调整从各自的隐藏神经元的贡献值。当一个权重是 0 时会发生什么？",
+  "html": "<p>尝试增加和减少每一个输出权重。注意，这如何调整从各自的隐藏神经元的贡献值。当一个权重是 0 时会发生什么？</p>"
+ },
+ {
+  "id": "chapter-4-e185b8d819fe",
+  "kind": "p",
+  "text": "最后，试着设置 w1 为 0.8，w2 为 −0.8。你得到一个“凸起”的函数，它从点 s1 开始，到点 s2 结束，高为 0.8。例如，加权后的输出可能看起来像这样：",
+  "html": "<p>最后，试着设置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>1</mn></msub></math> 为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.8</mn></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>2</mn></msub></math> 为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>−</mi><mn>0.8</mn></mrow></math>。你得到一个“凸起”的函数，它从点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>1</mn></msub></math> 开始，到点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>2</mn></msub></math> 结束，高为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.8</mn></math>。例如，加权后的输出可能看起来像这样：</p>"
+ },
+ {
+  "id": "chapter-4-34c365319737",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 13\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/bump_function.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-6714bd1327fb",
+  "kind": "p",
+  "text": "当然，我们可以调整为任意的凸起高度。让我们用一个参数，h，来表示高度。为了减少混乱我也会移除“s1=…”和“w1=…”的标记。",
+  "html": "<p>当然，我们可以调整为任意的凸起高度。让我们用一个参数，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math>，来表示高度。为了减少混乱我也会移除“<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>=</mo><mi>…</mi></mrow></math>”和“<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mi>…</mi></mrow></math>”的标记。</p>"
+ },
+ {
+  "id": "chapter-4-7abd3c01998d",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 14\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/bump_fn.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-6d5461eb1d1b",
+  "kind": "p",
+  "text": "试着将 h 值改大或改小，看看凸起的高度如何改变。试着把高度值改为负数，观察发生了什么。并且试着改变阶跃点来看看如何改变凸起的形状。",
+  "html": "<p>试着将 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 值改大或改小，看看凸起的高度如何改变。试着把高度值改为负数，观察发生了什么。并且试着改变阶跃点来看看如何改变凸起的形状。</p>"
+ },
+ {
+  "id": "chapter-4-2ad0d4e33d7b",
+  "kind": "p",
+  "text": "顺便提一下，你会注意到，我们用神经元的方式，可以认为不只是在图形的角度，而且是更传统的编程形式，作为 if-then-else 的一种声明，即：",
+  "html": "<p>顺便提一下，你会注意到，我们用神经元的方式，可以认为不只是在图形的角度，而且是更传统的编程形式，作为 if-then-else 的一种声明，即：</p>"
+ },
+ {
+  "id": "chapter-4-e55783c4af9c",
+  "kind": "pre",
+  "text": "if input >= step point:\n        add 1 to the weighted output\n    else:\n        add 0 to the weighted output  ",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>if input &gt;= step point:\n        add 1 to the weighted output\n    else:\n        add 0 to the weighted output  </code></pre>"
+ },
+ {
+  "id": "chapter-4-fb378953c7f3",
+  "kind": "p",
+  "text": "对于大部分内容，我将坚持以图形的考虑角度。但在接下来的内容中，你有时可能会发现交换考虑角度是有帮助的，并且考虑 if-then-else 的形式。",
+  "html": "<p>对于大部分内容，我将坚持以图形的考虑角度。但在接下来的内容中，你有时可能会发现交换考虑角度是有帮助的，并且考虑 if-then-else 的形式。</p>"
+ },
+ {
+  "id": "chapter-4-735b6ed89d80",
+  "kind": "p",
+  "text": "我们可以用凸起制作的技巧来得到两个凸起，通过把两对隐藏神经元一起填充进同一个网络：",
+  "html": "<p>我们可以用凸起制作的技巧来得到两个凸起，通过把两对隐藏神经元一起填充进同一个网络：</p>"
+ },
+ {
+  "id": "chapter-4-f98652a67c1a",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 15\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/double_bump.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-64ffa0469e25",
+  "kind": "p",
+  "text": "这里我抑制了权重，只是简单地在每对隐藏神经元上写了 h 的值。试着增加和减少两个 h 值，观察它如何改变图形。通过修改节点来移动凸起。",
+  "html": "<p>这里我抑制了权重，只是简单地在每对隐藏神经元上写了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 的值。试着增加和减少两个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 值，观察它如何改变图形。通过修改节点来移动凸起。</p>"
+ },
+ {
+  "id": "chapter-4-bfe18547afec",
+  "kind": "p",
+  "text": "更普遍地，我们可以利用这个思想来取得我们想要的任何高度的峰值。尤其，我们可以把间隔 [0,1]分成大量的子区间，用 N 表示，并利用 N 对隐藏神经元来设置任意期望高度的峰值。让我们看看 N=5 这如何工作。那样确实有很多神经元，所以我打算弄得挤一些。抱歉这个图示有些复杂：我能通过更进一步的抽象来隐藏其复杂性，但是我想多些复杂是值得的，为了获得网络如何工作的更具体的感受。",
+  "html": "<p>更普遍地，我们可以利用这个思想来取得我们想要的任何高度的峰值。尤其，我们可以把间隔 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>分成大量的子区间，用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>N</mi></math> 表示，并利用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>N</mi></math> 对隐藏神经元来设置任意期望高度的峰值。让我们看看 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>N</mi><mo>=</mo><mn>5</mn></mrow></math> 这如何工作。那样确实有很多神经元，所以我打算弄得挤一些。抱歉这个图示有些复杂：我能通过更进一步的抽象来隐藏其复杂性，但是我想多些复杂是值得的，为了获得网络如何工作的更具体的感受。</p>"
+ },
+ {
+  "id": "chapter-4-c1b567007b60",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 16\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/five_bumps.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-3b3f21d9902d",
+  "kind": "p",
+  "text": "你能看到有五对隐藏神经元。每对神经元对应的连接点是 0,1/5，然后是 1/5,2/5等等，最后到 4/5,5/5。这些值是固定的 －－ 它们使得我们在图形上得到五个均匀分布的凸起。",
+  "html": "<p>你能看到有五对隐藏神经元。每对神经元对应的连接点是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>5</mn></mrow></math>，然后是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mi>/</mi><mn>5</mn><mo>,</mo><mn>2</mn><mi>/</mi><mn>5</mn></mrow></math>等等，最后到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>4</mn><mi>/</mi><mn>5</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>5</mn></mrow></math>。这些值是固定的 －－ 它们使得我们在图形上得到五个均匀分布的凸起。</p>"
+ },
+ {
+  "id": "chapter-4-dc95ce1ce5a7",
+  "kind": "p",
+  "text": "每对神经元有一个值 h 和它联系。记住，神经元输出的连接有权重 h 和 −h （未标记）。点击一个 h 值，左右拖动鼠标来改变其值。当你这么做的时候，观察函数的变化。通过改变输出权重我们实际上在设计这个函数。",
+  "html": "<p>每对神经元有一个值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 和它联系。记住，神经元输出的连接有权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>−</mi><mi>h</mi></mrow></math> （未标记）。点击一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 值，左右拖动鼠标来改变其值。当你这么做的时候，观察函数的变化。通过改变输出权重我们实际上在<strong>设计</strong>这个函数。</p>"
+ },
+ {
+  "id": "chapter-4-f976810ffd37",
+  "kind": "p",
+  "text": "相反地，试着在图形上点击，上下拖动来改变凸起函数的高度。当你改变高度，你能看到相应的 h 值的变化。而且，虽然没有显示，在对应的输出权重上也有一个变化，+h 和−h。",
+  "html": "<p>相反地，试着在图形上点击，上下拖动来改变凸起函数的高度。当你改变高度，你能看到相应的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 值的变化。而且，虽然没有显示，在对应的输出权重上也有一个变化，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>+</mi><mi>h</mi></mrow></math> 和<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>−</mi><mi>h</mi></mrow></math>。</p>"
+ },
+ {
+  "id": "chapter-4-87cbe9c6773b",
+  "kind": "p",
+  "text": "换句话说，我们可以直接操作右边图形里的函数，然后看看反映到左边的 h 值。一个有趣的事情是按住鼠标按键并从图形的一边拖动到另一边。这样做你拉出了一个函数，观察神经网络中为了适应这个函数调整的参数。",
+  "html": "<p>换句话说，我们可以直接操作右边图形里的函数，然后看看反映到左边的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 值。一个有趣的事情是按住鼠标按键并从图形的一边拖动到另一边。这样做你拉出了一个函数，观察神经网络中为了适应这个函数调整的参数。</p>"
+ },
+ {
+  "id": "chapter-4-5c0da44130d9",
+  "kind": "p",
+  "text": "是时候来个挑战了。",
+  "html": "<p>是时候来个挑战了。</p>"
+ },
+ {
+  "id": "chapter-4-9a906ecdb196",
+  "kind": "p",
+  "text": "让我们回想我在本章开始绘制出的函数：",
+  "html": "<p>让我们回想我在本章开始绘制出的函数：</p>"
+ },
+ {
+  "id": "chapter-4-684349608c02",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 17\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/function.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-1cc84db28232",
+  "kind": "p",
+  "text": "那时我没有说，但是我绘制的其实是函数",
+  "html": "<p>那时我没有说，但是我绘制的其实是函数</p>"
+ },
+ {
+  "id": "chapter-4-077df5f50e25",
+  "kind": "p",
+  "text": "f(x)=0.2+0.4x2+0.3xsin⁡(15x)+0.05cos⁡(50x)(113)",
+  "html": "<p><span id=\"ref-2aac6e6a7da4\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><mn>0.2</mn><mo>+</mo><mn>0.4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>0.3</mn><mi>x</mi><mrow><mi mathvariant=\"normal\">sin</mi><mo>⁡</mo></mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>15</mn><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>+</mo><mn>0.05</mn><mrow><mi mathvariant=\"normal\">cos</mi><mo>⁡</mo></mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>50</mn><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(113)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-4-787cb2cc052b",
+  "kind": "p",
+  "text": "x 取值范围从 0 到 1，y 轴取值为 0 到 1。",
+  "html": "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 取值范围从 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math> 到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1</mn></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 轴取值为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math> 到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1</mn></math>。</p>"
+ },
+ {
+  "id": "chapter-4-ba7895d7594d",
+  "kind": "p",
+  "text": "它明显不是一个微不足道的函数。",
+  "html": "<p>它明显不是一个微不足道的函数。</p>"
+ },
+ {
+  "id": "chapter-4-d5bc0e8985c8",
+  "kind": "p",
+  "text": "你将要解出如何使用一个神经网络来计算它。",
+  "html": "<p>你将要解出如何使用一个神经网络来计算它。</p>"
+ },
+ {
+  "id": "chapter-4-64a69997f46c",
+  "kind": "p",
+  "text": "在我们上面的网络中，我们已经分析了隐藏神经元输出的加权组合 ∑jwjaj。我们现在知道如何在这个量上获得大量的控制。但是，正如我前面所指出的，这个量不是网络的输出。网络输出的是 σ(∑jwjaj+b)，其中 b 是在输出神经元的偏置。有什么办法可以实现对网络的实际输出控制吗？",
+  "html": "<p>在我们上面的网络中，我们已经分析了隐藏神经元输出的加权组合 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>a</mi><mi>j</mi></msub></mrow></math>。我们现在知道如何在这个量上获得大量的控制。但是，正如我前面所指出的，这个量不是网络的输出。网络输出的是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>a</mi><mi>j</mi></msub><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 是在输出神经元的偏置。有什么办法可以实现对网络的实际输出控制吗？</p>"
+ },
+ {
+  "id": "chapter-4-22a8d90d5edf",
+  "kind": "p",
+  "text": "解决方案是设计一个神经网络，它的隐藏层有一个加权输出 σ−1∘f(x)，其中 σ−1是 σ 函数的反函数。也就是说，我们希望从隐藏层的加权输出是：",
+  "html": "<p>解决方案是设计一个神经网络，它的隐藏层有一个加权输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup></math>是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math> 函数的反函数。也就是说，我们希望从隐藏层的加权输出是：</p>"
+ },
+ {
+  "id": "chapter-4-9acb411664ec",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 18\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/inverted_function.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-032192dd7a43",
+  "kind": "p",
+  "text": "如果你能这样做，那么整体来看网络的输出会是 f(x) 的一个很好的近似6。",
+  "html": "<p>如果你能这样做，那么整体来看网络的输出会是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 的一个很好的近似<a class=\"footnote-ref\" href=\"#fn6\" id=\"fnref6\" role=\"doc-noteref\"><sup>6</sup></a>。</p>"
+ },
+ {
+  "id": "chapter-4-07104bb857d9",
+  "kind": "p",
+  "text": "那么你的挑战，是在 网页上设计一个神经网络可近似上面显示的目标函数。为了尽可能多地学习，我希望你能分两次解决这个问题。第一次，请在图形上点击，直接调整不同的凹凸函数的高度。你应该能发现找到一个很好的匹配的目标函数是很容易的。你做的有多好通过目标函数和网络实际计算函数的平均偏差来衡量。你的挑战是尽可能低的平均偏差。当你将平均偏差争取到 0.40 或以下时，你完成了挑战。",
+  "html": "<p>那么你的挑战，是在<a href=\"http://neuralnetworksanddeeplearning.com/chap4.html#universality_with_one_input_and_one_output\"> 网页</a>上设计一个神经网络可近似上面显示的目标函数。为了尽可能多地学习，我希望你能分两次解决这个问题。第一次，请在图形上点击，直接调整不同的凹凸函数的高度。你应该能发现找到一个很好的匹配的目标函数是很容易的。你做的有多好通过目标函数和网络实际计算函数的<strong>平均偏差</strong>来衡量。你的挑战是尽可能<strong>低</strong>的平均偏差。当你将平均偏差争取到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.40</mn></math> 或以下时，你完成了挑战。</p>"
+ },
+ {
+  "id": "chapter-4-023e01cdd5eb",
+  "kind": "p",
+  "text": "一旦你完成了，点击“重置”，随机重新初始化凹凸形状。你第二次解决问题时，忍住在图形上点击的冲动。相反，修改左边的 h 值，并再次尝试将平均偏差争取到 0.40 或以下。点击下面的图形可链接到网页并开始你的设计。",
+  "html": "<p>一旦你完成了，点击“重置”，随机重新初始化凹凸形状。你第二次解决问题时，忍住在图形上点击的冲动。相反，修改左边的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 值，并再次尝试将平均偏差争取到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.40</mn></math> 或以下。点击下面的图形可链接到网页并开始你的设计。</p>"
+ },
+ {
+  "id": "chapter-4-1236f06fc6d3",
+  "kind": "p",
+  "text": "",
+  "html": "<p><a href=\"http://neuralnetworksanddeeplearning.com/chap4.html#universality_with_one_input_and_one_output\"><img alt=\"第 4 章插图 19\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/design_function.png\"/></a></p>"
+ },
+ {
+  "id": "chapter-4-a45dccac2c6b",
+  "kind": "p",
+  "text": "一个完成的图形看起来像是这样：",
+  "html": "<p>一个完成的图形看起来像是这样：</p>"
+ },
+ {
+  "id": "chapter-4-38784df43721",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 20\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/design_function_success.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-6ca1bda919c4",
+  "kind": "p",
+  "text": "你现在已经解决了所有网络的必要元素来近似计算函数 f(x)！这只是一个粗略的近似，但我们可以很容易地做得更好，仅仅通过增加隐藏神经元对的数量，分配更多的凹凸形状。",
+  "html": "<p>你现在已经解决了所有网络的必要元素来近似计算函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>！这只是一个粗略的近似，但我们可以很容易地做得更好，仅仅通过增加隐藏神经元对的数量，分配更多的凹凸形状。</p>"
+ },
+ {
+  "id": "chapter-4-eb790b6e3e8b",
+  "kind": "p",
+  "text": "特别是，将我们已经找到的所有数据转换回神经网络使用的标准参数设定是很容易的。让我快速总结一下那是如何工作的。",
+  "html": "<p>特别是，将我们已经找到的所有数据转换回神经网络使用的标准参数设定是很容易的。让我快速总结一下那是如何工作的。</p>"
+ },
+ {
+  "id": "chapter-4-25d2fa581b82",
+  "kind": "p",
+  "text": "第一层的权重都有一些大的，恒定的值，比如：w=1000。",
+  "html": "<p>第一层的权重都有一些大的，恒定的值，比如：<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>w</mi><mo>=</mo><mn>1000</mn></mrow></math>。</p>"
+ },
+ {
+  "id": "chapter-4-0d67aacfe641",
+  "kind": "p",
+  "text": "隐藏神经元上的偏置只是 b=−ws。例如，对于第二个隐藏神经元 s=0.2 变成了 b=−1000×0.2=−200。",
+  "html": "<p>隐藏神经元上的偏置只是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi><mo>=</mo><mi>−</mi><mi>w</mi><mi>s</mi></mrow></math>。例如，对于第二个隐藏神经元 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo>=</mo><mn>0.2</mn></mrow></math> 变成了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi><mo>=</mo><mi>−</mi><mn>1000</mn><mo>×</mo><mn>0.2</mn><mo>=</mo><mi>−</mi><mn>200</mn></mrow></math>。</p>"
+ },
+ {
+  "id": "chapter-4-c3ec98bf8b02",
+  "kind": "p",
+  "text": "最后一层的权重由 h 值决定。例如，我们上面已经选择的第一个 h，h=−0.5，意味着顶部两个隐藏神经元的相应的输出权重是 −0.5 和 0.5。如此等等，确定整个层的输出权重。",
+  "html": "<p>最后一层的权重由 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 值决定。例如，我们上面已经选择的第一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mo>=</mo><mi>−</mi><mn>0.5</mn></mrow></math>，意味着顶部两个隐藏神经元的相应的输出权重是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>−</mi><mn>0.5</mn></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.5</mn></math>。如此等等，确定整个层的输出权重。</p>"
+ },
+ {
+  "id": "chapter-4-9bcdc510a609",
+  "kind": "p",
+  "text": "最后，输出神经元的偏置为 0。",
+  "html": "<p>最后，输出神经元的偏置为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>。</p>"
+ },
+ {
+  "id": "chapter-4-2a265528ec30",
+  "kind": "p",
+  "text": "这是所有要做的事情：现在我们有了一个可以很好计算我们原始目标函数的神经网络的完整的描述。而且我们理解如何通过提高隐层神经元的数目来提高近似的质量。",
+  "html": "<p>这是所有要做的事情：现在我们有了一个可以很好计算我们原始目标函数的神经网络的完整的描述。而且我们理解如何通过提高隐层神经元的数目来提高近似的质量。</p>"
+ },
+ {
+  "id": "chapter-4-be21e9b40b43",
+  "kind": "p",
+  "text": "更重要的是，关于我们的原始目标函数 f(x)=0.2+0.4x2+0.3sin⁡(15x)+0.05cos⁡(50x)，没有什么特别的。我们可以用这个程序计算任何定义域为 [0,1]，值域为 [0,1] 的连续函数。在本质上，我们使用我们的单层神经网络来建立一个函数的查找表。我们将能够建立这个思想，以提供普遍性的一般性证明。",
+  "html": "<p>更重要的是，关于我们的原始目标函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><mn>0.2</mn><mo>+</mo><mn>0.4</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>0.3</mn><mrow><mi mathvariant=\"normal\">sin</mi><mo>⁡</mo></mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>15</mn><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>+</mo><mn>0.05</mn><mrow><mi mathvariant=\"normal\">cos</mi><mo>⁡</mo></mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>50</mn><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，没有什么特别的。我们可以用这个程序计算任何定义域为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>，值域为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math> 的连续函数。在本质上，我们使用我们的单层神经网络来建立一个函数的查找表。我们将能够建立这个思想，以提供普遍性的一般性证明。</p>"
+ },
+ {
+  "id": "chapter-4-e93451cc667e",
+  "kind": "section",
+  "text": "多个输入变量",
+  "html": "<h3 id=\"多个输入变量\">多个输入变量</h3>"
+ },
+ {
+  "id": "chapter-4-cfdcc631092c",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-c3afb8e733ea\"></span></p>"
+ },
+ {
+  "id": "chapter-4-db52a679305e",
+  "kind": "p",
+  "text": "让我们把结果扩展到有很多个输入变量的情况下。这听上去挺复杂，但是所有我们需要的概念都可以在两个输入的情况下被理解。所以让我们处理两个输入的情况。",
+  "html": "<p>让我们把结果扩展到有很多个输入变量的情况下。这听上去挺复杂，但是所有我们需要的概念都可以在两个输入的情况下被理解。所以让我们处理两个输入的情况。</p>"
+ },
+ {
+  "id": "chapter-4-e5205c8c0734",
+  "kind": "p",
+  "text": "我们从考虑当一个神经元有两个输入会发生什么开始：",
+  "html": "<p>我们从考虑当一个神经元有两个输入会发生什么开始：</p>"
+ },
+ {
+  "id": "chapter-4-1f5024e46521",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 21\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/two_inputs.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-bbeb18c8bbde",
+  "kind": "p",
+  "text": "这里，我们有输入 x 和 y，分别对应于权重 w1 和 w2，以及一个神经元上的偏置 b。让我们把权重 w2 设置为 0，然后反复琢磨第一个权重 w1 和偏置 b，看看他们如何影响神经元的输出：",
+  "html": "<p>这里，我们有输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math>，分别对应于权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>1</mn></msub></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>2</mn></msub></math>，以及一个神经元上的偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math>。让我们把权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>2</mn></msub></math> 设置为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>，然后反复琢磨第一个权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>1</mn></msub></math> 和偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math>，看看他们如何影响神经元的输出：</p>"
+ },
+ {
+  "id": "chapter-4-685e543a1425",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 22\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/ti_graph.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-fb1a1e1a0f3d",
+  "kind": "p",
+  "text": "正如你能看到的，在 w2=0 时输入 y 对神经元的输出没有影响。它就像 x 是唯一的输入。",
+  "html": "<p>正如你能看到的，在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow></math> 时输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 对神经元的输出没有影响。它就像 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 是唯一的输入。</p>"
+ },
+ {
+  "id": "chapter-4-d454811c916b",
+  "kind": "p",
+  "text": "鉴于此，你认为当我们增加权重 w1 到 w1=100，同时 w2 保持 0 不变时会发生什么？如果你没有立即明白答案，思考一下问题，看看你能否知道会发生什么。然后尝试一下，看看你是否是对的。下面的图形序列展示了会发生什么：",
+  "html": "<p>鉴于此，你认为当我们增加权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>1</mn></msub></math> 到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>100</mn></mrow></math>，同时 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>2</mn></msub></math> 保持 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math> 不变时会发生什么？如果你没有立即明白答案，思考一下问题，看看你能否知道会发生什么。然后尝试一下，看看你是否是对的。下面的图形序列展示了会发生什么：</p>"
+ },
+ {
+  "id": "chapter-4-7083ea78714c",
+  "kind": "table",
+  "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+  "html": "<table>\n<tbody>\n<tr>\n<td><img alt=\"第 4 章插图 23\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/ti_graph-0.png\"/></td>\n<td><img alt=\"第 4 章插图 24\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/ti_graph-1.png\"/></td>\n</tr>\n<tr>\n<td><img alt=\"第 4 章插图 25\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/ti_graph-2.png\"/></td>\n<td><img alt=\"第 4 章插图 26\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/ti_graph-3.png\"/></td>\n</tr>\n<tr>\n<td><img alt=\"第 4 章插图 27\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/ti_graph-4.png\"/></td>\n<td></td>\n</tr>\n</tbody>\n</table>"
+ },
+ {
+  "id": "chapter-4-5c2e6f7a99bb",
+  "kind": "p",
+  "text": "正如我们前面讨论的那样，随着输入权重变大，输出接近一个阶跃函数。不同的是，现在的阶跃函数是在三个维度。也如以前一样，我们可以通过改变偏置的位置来移动阶跃点的位置。阶跃点的实际位置是 sx≡−b/w1。",
+  "html": "<p>正如我们前面讨论的那样，随着输入权重变大，输出接近一个阶跃函数。不同的是，现在的阶跃函数是在三个维度。也如以前一样，我们可以通过改变偏置的位置来移动阶跃点的位置。阶跃点的实际位置是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>s</mi><mi>x</mi></msub><mo>≡</mo><mi>−</mi><mi>b</mi><mi>/</mi><msub><mi>w</mi><mn>1</mn></msub></mrow></math>。</p>"
+ },
+ {
+  "id": "chapter-4-4fabd18f147c",
+  "kind": "p",
+  "text": "让我们用阶跃点位置作为参数重绘上面的阶跃函数：",
+  "html": "<p>让我们用阶跃点位置作为参数重绘上面的阶跃函数：</p>"
+ },
+ {
+  "id": "chapter-4-08530d7f8cf7",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 28\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/ti_graph_redux.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-7a10fb1c2d97",
+  "kind": "p",
+  "text": "这里，我们假设 x 输入上的权重有一个大的值 —— 我使用了 w1=1000 —— 而权重 w2=0。神经元上的数字是阶跃点，数字上面的小 x 提醒我们阶跃在 x 轴方向。当然，通过使得 y 输入上的权重取一个非常大的值（例如，w2=1000），x 上的权重等于 0，即 w1=0，来得到一个 y 轴方向的阶跃函数也是可行的，",
+  "html": "<p>这里，我们假设 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 输入上的权重有一个大的值 —— 我使用了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>w</mi><mn>1</mn><mo>=</mo><mn>1000</mn></mrow></math> —— 而权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow></math>。神经元上的数字是阶跃点，数字上面的小 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 提醒我们阶跃在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 轴方向。当然，通过使得 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 输入上的权重取一个非常大的值（例如，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>1000</mn></mrow></math>），<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 上的权重等于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>，即 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></math>，来得到一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 轴方向的阶跃函数也是可行的，</p>"
+ },
+ {
+  "id": "chapter-4-33cf4f19a349",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 29\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/y_step.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-a6c0ed3292b5",
+  "kind": "p",
+  "text": "再一次，神经元上的数字是阶跃点，在这个情况下数字上的小 y 提醒我们阶跃是在 y 轴方向。我本来可以明确把权重标记在 x 和 y 输入上，但是决定不这么做，因为这会把图示弄得有些杂乱。但是记住小 y 标记含蓄地告诉我们 y 权重是个大的值，x 权重为 0。",
+  "html": "<p>再一次，神经元上的数字是阶跃点，在这个情况下数字上的小 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 提醒我们阶跃是在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 轴方向。我本来可以明确把权重标记在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 输入上，但是决定不这么做，因为这会把图示弄得有些杂乱。但是记住小 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 标记含蓄地告诉我们 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 权重是个大的值，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 权重为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>。</p>"
+ },
+ {
+  "id": "chapter-4-c4eeec4efedb",
+  "kind": "p",
+  "text": "我们可以用我们刚刚构造的阶跃函数来计算一个三维的凹凸函数。为此，我们使用两个神经元，每个计算一个x 方向的阶跃函数。然后我们用相应的权重 h 和 −h 将这两个阶跃函数混合，这里 h 是凸起的期望高度。所有这些在下面图示中说明：",
+  "html": "<p>我们可以用我们刚刚构造的阶跃函数来计算一个三维的凹凸函数。为此，我们使用两个神经元，每个计算一个<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 方向的阶跃函数。然后我们用相应的权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>−</mi><mi>h</mi></mrow></math> 将这两个阶跃函数混合，这里 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 是凸起的期望高度。所有这些在下面图示中说明：</p>"
+ },
+ {
+  "id": "chapter-4-aa93c421094b",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 30\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/bump_3d.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-467d34df1901",
+  "kind": "p",
+  "text": "试着改变高度 h 的值。观察它如何和网络中的权重关联。并看看它如何改变右边凹凸函数的高度。",
+  "html": "<p>试着改变高度 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 的值。观察它如何和网络中的权重关联。并看看它如何改变右边凹凸函数的高度。</p>"
+ },
+ {
+  "id": "chapter-4-910008ae9b20",
+  "kind": "p",
+  "text": "另外，试着改变与顶部隐藏神经元相关的阶跃点 0.30。见证它如何改变凸起形状。当你移动它超过和底部隐藏神经元相关的阶跃点 0.70 时发生了什么？",
+  "html": "<p>另外，试着改变与顶部隐藏神经元相关的阶跃点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.30</mn></math>。见证它如何改变凸起形状。当你移动它超过和底部隐藏神经元相关的阶跃点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.70</mn></math> 时发生了什么？</p>"
+ },
+ {
+  "id": "chapter-4-e3671cec1597",
+  "kind": "p",
+  "text": "我们已经解决了如何制造一个 x 方向的凹凸函数。当然，我们可以很容易地制造一个 y 方向的凹凸函数，通过使用 y 方向的两个阶跃函数。回想一下，我们通过使 y输入的权重变大，x 输入的权重为 0 来这样做。这是结果：",
+  "html": "<p>我们已经解决了如何制造一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 方向的凹凸函数。当然，我们可以很容易地制造一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 方向的凹凸函数，通过使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 方向的两个阶跃函数。回想一下，我们通过使 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math>输入的权重变大，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 输入的权重为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math> 来这样做。这是结果：</p>"
+ },
+ {
+  "id": "chapter-4-fca0816ecb40",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 31\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/bump_3d_y.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-d4504bebeaa5",
+  "kind": "p",
+  "text": "这看上去和前面的网络一模一样！唯一的明显改变的是在我们的隐藏神经元上现在标记有一个小的 y。那提醒我们它们在产生 y 方向的阶跃函数，不是 x 方向的，并且 y上输入的权重变得非常大，x 上的输入为 0，而不是相反。正如前面，我决定不去明确显示它，以避免图形杂乱。",
+  "html": "<p>这看上去和前面的网络一模一样！唯一的明显改变的是在我们的隐藏神经元上现在标记有一个小的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math>。那提醒我们它们在产生 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 方向的阶跃函数，不是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 方向的，并且 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math>上输入的权重变得非常大，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 上的输入为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>，而不是相反。正如前面，我决定不去明确显示它，以避免图形杂乱。</p>"
+ },
+ {
+  "id": "chapter-4-3110a039645b",
+  "kind": "p",
+  "text": "让我们考虑当我们叠加两个凹凸函数时会发生什么，一个沿 x 方向，另一个沿 y 方向，两者都有高度 h：",
+  "html": "<p>让我们考虑当我们叠加两个凹凸函数时会发生什么，一个沿 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 方向，另一个沿 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 方向，两者都有高度 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math>：</p>"
+ },
+ {
+  "id": "chapter-4-cabae39230cf",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 32\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/xy_bump.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-0d90d7cd59a8",
+  "kind": "p",
+  "text": "为了简化图形，我丢掉了权重为 0 的连接。现在，我在隐藏神经元上留下了 x 和 y 的标记，来提醒你凹凸函数在哪个方向上被计算。后面我们甚至为丢掉这些标记，因为它们已经由输入变量说明了。",
+  "html": "<p>为了简化图形，我丢掉了权重为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math> 的连接。现在，我在隐藏神经元上留下了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 的标记，来提醒你凹凸函数在哪个方向上被计算。后面我们甚至为丢掉这些标记，因为它们已经由输入变量说明了。</p>"
+ },
+ {
+  "id": "chapter-4-47329443d668",
+  "kind": "p",
+  "text": "试着改变参数 h。正如你能看到，这引起输出权重的变化，以及 x 和 y 上凹凸函数的高度。",
+  "html": "<p>试着改变参数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math>。正如你能看到，这引起输出权重的变化，以及 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 上凹凸函数的高度。</p>"
+ },
+ {
+  "id": "chapter-4-0216f0edd6b9",
+  "kind": "p",
+  "text": "我们构建的有点像是一个塔型函数：",
+  "html": "<p>我们构建的有点像是一个<strong>塔型</strong>函数：</p>"
+ },
+ {
+  "id": "chapter-4-4e8a141f78da",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 33\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/tower.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-8498aa125fa1",
+  "kind": "p",
+  "text": "如果我们能构建这样的塔型函数，那么我们能使用它们来近似任意的函数，仅仅通过在不同位置累加许多不同高度的塔：",
+  "html": "<p>如果我们能构建这样的塔型函数，那么我们能使用它们来近似任意的函数，仅仅通过在不同位置累加许多不同高度的塔：</p>"
+ },
+ {
+  "id": "chapter-4-abd1b3f038fe",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 34\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/many_towers.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-854773f49ab0",
+  "kind": "p",
+  "text": "当然，我们还没有解决如何构建一个塔型函数。我们已经构建的看起来像一个中心塔，高度为 2h，周围由高原包围，高度为 h。",
+  "html": "<p>当然，我们还没有解决如何构建一个塔型函数。我们已经构建的看起来像一个中心塔，高度为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>2</mn><mi>h</mi></mrow></math>，周围由高原包围，高度为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math>。</p>"
+ },
+ {
+  "id": "chapter-4-b38aa95f5de8",
+  "kind": "p",
+  "text": "但是我们能制造一个塔型函数。记得前面我们看到神经元能被用来实现一个 if-then-else 的声明：",
+  "html": "<p>但是我们能制造一个塔型函数。记得前面我们看到神经元能被用来实现一个 if-then-else 的声明：</p>"
+ },
+ {
+  "id": "chapter-4-a2f61a8f3aa6",
+  "kind": "pre",
+  "text": "if input >= threshold: \n        output 1\n    else:\n        output 0",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>if input &gt;= threshold: \n        output 1\n    else:\n        output 0</code></pre>"
+ },
+ {
+  "id": "chapter-4-bf04af60a88c",
+  "kind": "p",
+  "text": "这是一个只有单个输入的神经元。我们想要的是将一个类似的想法应用到隐藏神经元的组合输出：",
+  "html": "<p>这是一个只有单个输入的神经元。我们想要的是将一个类似的想法应用到隐藏神经元的组合输出：</p>"
+ },
+ {
+  "id": "chapter-4-4c1b0670e0a0",
+  "kind": "pre",
+  "text": "if combined output from hidden neurons >= threshold:\n        output 1\n    else:\n        output 0",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>if combined output from hidden neurons &gt;= threshold:\n        output 1\n    else:\n        output 0</code></pre>"
+ },
+ {
+  "id": "chapter-4-c2efda7c5dd2",
+  "kind": "p",
+  "text": "如果我们选择适当的阈值 —— 比如，3h/2，这是高原的高度和中央塔的高度中间的值 —— 我们可以把高原下降到零，并且依旧矗立着塔。",
+  "html": "<p>如果我们选择适当的阈值 —— 比如，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>3</mn><mi>h</mi><mi>/</mi><mn>2</mn></mrow></math>，这是高原的高度和中央塔的高度中间的值 —— 我们可以把高原下降到零，并且依旧矗立着塔。</p>"
+ },
+ {
+  "id": "chapter-4-e42d345dd329",
+  "kind": "p",
+  "text": "你能明白怎么做吗？试着用下面的网络做实验来解决。请注意，我们现在正在绘制整个网络的输出，而不是只从隐藏层的加权输出。这意味着我们增加了一个偏置项到隐藏层的加权输出，并应用 S 型函数。你能找到 h 和 b 的值，能产生一个塔型吗？这有点难，所以如果你想了一会儿还是困住，这是有两个提示：（1）为了让输出神经元显示正确的if-then-else 行为，我们需要输入的权重（所有 h 或 −h）变得很大；（2）b 的值决定了 if-then-else 阈值的大小。",
+  "html": "<p>你能明白怎么做吗？试着用下面的网络做实验来解决。请注意，我们现在正在绘制整个网络的输出，而不是只从隐藏层的加权输出。这意味着我们增加了一个偏置项到隐藏层的加权输出，并应用 S 型函数。你能找到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 的值，能产生一个塔型吗？这有点难，所以如果你想了一会儿还是困住，这是有两个提示：（1）为了让输出神经元显示正确的if-then-else 行为，我们需要输入的权重（所有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 或 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>−</mi><mi>h</mi></mrow></math>）变得很大；（2）<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 的值决定了 if-then-else 阈值的大小。</p>"
+ },
+ {
+  "id": "chapter-4-8774b6e297bc",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 35\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/tower_construction.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-3ed88c29c2ed",
+  "kind": "p",
+  "text": "在初始参数时，输出看起来像一个前面图形在它的塔型和高原上的平坦的版本。为了得到期望的行为，我们增加参数 h 直到它变得很大。这就给出了 if-then-else 做阈值的行为。其次，为了得到正确的阈值，我们选择 b≈−3h/2。尝试一下，看看它是如何工作的！",
+  "html": "<p>在初始参数时，输出看起来像一个前面图形在它的塔型和高原上的平坦的版本。为了得到期望的行为，我们增加参数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 直到它变得很大。这就给出了 if-then-else 做阈值的行为。其次，为了得到正确的阈值，我们选择 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi><mo>≈</mo><mi>−</mi><mn>3</mn><mi>h</mi><mi>/</mi><mn>2</mn></mrow></math>。尝试一下，看看它是如何工作的！</p>"
+ },
+ {
+  "id": "chapter-4-775f60c16f14",
+  "kind": "p",
+  "text": "这是它看起来的样子，我们使用 h=10：",
+  "html": "<p>这是它看起来的样子，我们使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>h</mi><mo>=</mo><mn>10</mn></mrow></math>：</p>"
+ },
+ {
+  "id": "chapter-4-7f6f25c9b084",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 36\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/tower_construction_2.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-bdfe505dd939",
+  "kind": "p",
+  "text": "甚至对于这个相对适中的 h 值，我们得到了一个相当好的塔型函数。当然，我们可以通过更进一步增加 h 并保持偏置b=−3h/2 来使它如我们所希望的那样。",
+  "html": "<p>甚至对于这个相对适中的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 值，我们得到了一个相当好的塔型函数。当然，我们可以通过更进一步增加 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 并保持偏置<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>b</mi><mo>=</mo><mi>−</mi><mn>3</mn><mi>h</mi><mi>/</mi><mn>2</mn></mrow></math> 来使它如我们所希望的那样。</p>"
+ },
+ {
+  "id": "chapter-4-db4dbc997657",
+  "kind": "p",
+  "text": "让我们尝试将两个这样的网络组合在一起，来计算两个不同的塔型函数。为了使这两个子网络更清楚，我把它们放在如下所示的分开的方形区域：每个方块计算一个塔型函数，使用上面描述的技术。右边的图上显示了第二个隐藏层的加权输出，即，它是一个加权组合的塔型函数。",
+  "html": "<p>让我们尝试将两个这样的网络组合在一起，来计算两个不同的塔型函数。为了使这两个子网络更清楚，我把它们放在如下所示的分开的方形区域：每个方块计算一个塔型函数，使用上面描述的技术。右边的图上显示了<strong>第二个</strong>隐藏层的加权输出，即，它是一个加权组合的塔型函数。</p>"
+ },
+ {
+  "id": "chapter-4-4c7e03f6943f",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 37\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/the_two_towers.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-26abc87526d1",
+  "kind": "p",
+  "text": "尤其你能看到通过修改最终层的权重能改变输出塔型的高度。",
+  "html": "<p>尤其你能看到通过修改最终层的权重能改变输出塔型的高度。</p>"
+ },
+ {
+  "id": "chapter-4-2179149e5996",
+  "kind": "p",
+  "text": "同样的想法可以用在计算我们想要的任意多的塔型。我们也可以让它们变得任意细，任意高。结果，我们可以确保第二个隐藏层的加权输出近似与任意期望的二元函数：",
+  "html": "<p>同样的想法可以用在计算我们想要的任意多的塔型。我们也可以让它们变得任意细，任意高。结果，我们可以确保第二个隐藏层的加权输出近似与任意期望的二元函数：</p>"
+ },
+ {
+  "id": "chapter-4-7f892d9934ea",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 38\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/many_towers_2.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-e908789a0dc8",
+  "kind": "p",
+  "text": "尤其通过使第二个隐藏层的加权输出为 σ−1∘f 的近似，我们可以确保网络的输出可以是任意期望函数 f 的近似。",
+  "html": "<p>尤其通过使第二个隐藏层的加权输出为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi></mrow></math> 的近似，我们可以确保网络的输出可以是任意期望函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math> 的近似。</p>"
+ },
+ {
+  "id": "chapter-4-14cf9693b89b",
+  "kind": "p",
+  "text": "超过两个变量的函数会怎样？",
+  "html": "<p>超过两个变量的函数会怎样？</p>"
+ },
+ {
+  "id": "chapter-4-852a7b8e9bc8",
+  "kind": "p",
+  "text": "让我们试试三个变量 x1,x2,x3。下面的网络可以用来计算一个四维的塔型函数：",
+  "html": "<p>让我们试试三个变量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub></mrow></math>。下面的网络可以用来计算一个四维的塔型函数：</p>"
+ },
+ {
+  "id": "chapter-4-d5378d73cf14",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 39\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/tower_n_dim.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-ec1fcd501a50",
+  "kind": "p",
+  "text": "这里，x1,x2,x3 表示网络的输入。s1,t1 等等是神经元的阶跃点 —— 即，第一层中所有的权重是很大的，而偏置被设置为给出阶跃点 s1,t1,s2,…。第二层中的权重交替设置为 +h,−h，其中 h 是一个非常大的数。输出偏置为 −5h/2。",
+  "html": "<p>这里，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>3</mn></msub></mrow></math> 表示网络的输入。<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub></mrow></math> 等等是神经元的阶跃点 —— 即，第一层中所有的权重是很大的，而偏置被设置为给出阶跃点 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>s</mi><mn>1</mn></msub><mo>,</mo><msub><mi>t</mi><mn>1</mn></msub><mo>,</mo><msub><mi>s</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow></math>。第二层中的权重交替设置为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>+</mi><mi>h</mi><mo>,</mo><mi>−</mi><mi>h</mi></mrow></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>h</mi></math> 是一个非常大的数。输出偏置为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>−</mi><mn>5</mn><mi>h</mi><mi>/</mi><mn>2</mn></mrow></math>。</p>"
+ },
+ {
+  "id": "chapter-4-82207f4d2688",
+  "kind": "p",
+  "text": "这个网络计算这样一个函数，当三个条件满足时：x1 在 s1 和 t1 之间；x2 在s2 和 t2 之间；x3 在 s3 和 t3 之间，输出为 1。其它情况网络输出为 0。即，这个塔型在输入空间的一个小的区域输出为 1，其它情况输出 0。",
+  "html": "<p>这个网络计算这样一个函数，当三个条件满足时：<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>x</mi><mn>1</mn></msub></math> 在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>1</mn></msub></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>t</mi><mn>1</mn></msub></math> 之间；<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>x</mi><mn>2</mn></msub></math> 在<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>2</mn></msub></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>t</mi><mn>2</mn></msub></math> 之间；<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>x</mi><mn>3</mn></msub></math> 在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>s</mi><mn>3</mn></msub></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>t</mi><mn>3</mn></msub></math> 之间，输出为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1</mn></math>。其它情况网络输出为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>。即，这个塔型在输入空间的一个小的区域输出为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1</mn></math>，其它情况输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>。</p>"
+ },
+ {
+  "id": "chapter-4-dd3e68bd9ff4",
+  "kind": "p",
+  "text": "通过组合许多个这样的网络我们能得到任意多的塔型，如此可近似一个任意的三元函数。对于 m 维可用完全相同的思想。唯一需要改变的是将输出偏置设为 (−m+1/2)h，为了得到正确的夹在中间的行为来弄平高原。好了，所以现在我们知道如何用神经网络来近似一个多元的实值函数。对于 f(x1,…,xm)∈Rn 的向量函数怎么样？当然，这样一个函数可以被视为 n 个单独的实值函数： f1(x1,…,xm)， f2(x1,…,xm) 等等。所以我们创建一个网络来近似 f1，另一个来近似 f2，如此等等。然后简单地把这些网络都组合起来。 所以这也很容易应付。",
+  "html": "<p>通过组合许多个这样的网络我们能得到任意多的塔型，如此可近似一个任意的三元函数。对于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>m</mi></math> 维可用完全相同的思想。唯一需要改变的是将输出偏置设为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>−</mi><mi>m</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>h</mi></mrow></math>，为了得到正确的夹在中间的行为来弄平高原。好了，所以现在我们知道如何用神经网络来近似一个多元的实值函数。对于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>m</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>∈</mo><msup><mi>R</mi><mi>n</mi></msup></mrow></math> 的向量函数怎么样？当然，这样一个函数可以被视为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi></math> 个单独的实值函数： <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mn>1</mn></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>m</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>， <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mn>2</mn></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>x</mi><mi>m</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 等等。所以我们创建一个网络来近似 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>f</mi><mn>1</mn></msup></math>，另一个来近似 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>f</mi><mn>2</mn></msup></math>，如此等等。然后简单地把这些网络都组合起来。 所以这也很容易应付。</p>"
+ },
+ {
+  "id": "chapter-4-0a95d53e2311",
+  "kind": "h3",
+  "text": "问题",
+  "html": "<h4 class=\"unnumbered\" id=\"问题\">问题</h4>"
+ },
+ {
+  "id": "chapter-4-3d304cc4b62c",
+  "kind": "ul",
+  "text": "\n我们已经看到如何使用具有两个隐藏层的网络来近似一个任意函数。你能否找到一个证明，证明只有一个隐藏层是可行的？作为一个提示，试着在只有两个输入变量的情况下工作，并证明：（a）可以得到一个不仅仅在 x 和 y 方向，而是在一个任意方向上的阶跃函数；（b）可以通过累加许多的源自（a）的结构，近似出一个塔型的函数，其形状是圆的，而不是方的；（c）使用这些圆形塔，可以近似一个任意函数。对于（c）可以使用本章稍后的一些思想。\n",
+  "html": "<ul>\n<li><p>我们已经看到如何使用具有两个隐藏层的网络来近似一个任意函数。你能否找到一个证明，证明只有一个隐藏层是可行的？作为一个提示，试着在只有两个输入变量的情况下工作，并证明：（a）可以得到一个不仅仅在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 方向，而是在一个任意方向上的阶跃函数；（b）可以通过累加许多的源自（a）的结构，近似出一个塔型的函数，其形状是圆的，而不是方的；（c）使用这些圆形塔，可以近似一个任意函数。对于（c）可以使用<a href=\"#ref-594858249d00\">本章稍后</a>的一些思想。</p></li>\n</ul>"
+ },
+ {
+  "id": "chapter-4-a0cd0315ad4a",
+  "kind": "section",
+  "text": "S 型神经元的延伸",
+  "html": "<h3 id=\"s-型神经元的延伸\">S 型神经元的延伸</h3>"
+ },
+ {
+  "id": "chapter-4-5447fd2e3422",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-c7d9ca397a4b\"></span></p>"
+ },
+ {
+  "id": "chapter-4-15cb58f38015",
+  "kind": "p",
+  "text": "我们已经证明了由 S 型神经元构成的网络可以计算任何函数。回想下在一个 S 型神经元中，输入x1,x2,… 导致输出 σ(∑jwjxj+b)，这里 wj 是权重， b 是偏置，而 σ 是 S 型函数：",
+  "html": "<p>我们已经证明了由 S 型神经元构成的网络可以计算任何函数。回想下在一个 S 型神经元中，输入<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow></math> 导致输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，这里 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mi>j</mi></msub></math> 是权重， <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 是偏置，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math> 是 S 型函数：</p>"
+ },
+ {
+  "id": "chapter-4-24b000171dee",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 40\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/sigmoid.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-cb5966d24ccd",
+  "kind": "p",
+  "text": "如果我们考虑一个不同类型的神经元，它使用其它激活函数，比如如下的 s(z)，会怎样？",
+  "html": "<p>如果我们考虑一个不同类型的神经元，它使用其它激活函数，比如如下的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，会怎样？</p>"
+ },
+ {
+  "id": "chapter-4-129236dcafe0",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 41\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/sigmoid_like.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-da871392c2b2",
+  "kind": "p",
+  "text": "更确切地说，我们假定如果神经元有输入 x1,x2,…，权重 w1,w2,… 和偏置 b，那么输出为 s(∑jwjxj+b)。我们可以使用这个激活函数来得到一个阶跃函数，正如用 S 型函数做过的一样。",
+  "html": "<p>更确切地说，我们假定如果神经元有输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow></math>，权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>w</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow></math> 和偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math>，那么输出为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。我们可以使用这个激活函数来得到一个阶跃函数，正如用 S 型函数做过的一样。</p>"
+ },
+ {
+  "id": "chapter-4-5297d74ab9c8",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 42\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/ramping.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-11f7e6ae2e06",
+  "kind": "p",
+  "text": "试着加大上图中的权重，比如 w=100，你将得到：",
+  "html": "<p>试着加大上图中的权重，比如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>w</mi><mo>=</mo><mn>100</mn></mrow></math>，你将得到：</p>"
+ },
+ {
+  "id": "chapter-4-403addbc95a0",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 43\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/create_ramping.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-b146ce46ba88",
+  "kind": "p",
+  "text": "正如使用 S 型函数的时候，这导致激活函数收缩，并最终变成一个阶跃函数的很好的近似。试着改变偏置，然后你能看到我们可以设置我们想要的阶跃位置。所以我们能使用所有和前面相同的技巧来计算任何期望的函数。",
+  "html": "<p>正如使用 S 型函数的时候，这导致激活函数收缩，并最终变成一个阶跃函数的很好的近似。试着改变偏置，然后你能看到我们可以设置我们想要的阶跃位置。所以我们能使用所有和前面相同的技巧来计算任何期望的函数。</p>"
+ },
+ {
+  "id": "chapter-4-521af68d0ee4",
+  "kind": "p",
+  "text": "s(z) 需要什么样的性质来满足这样的结果呢？我们确实需要假定 s(z) 在 z→−∞ 和 z→∞ 时是定义明确的。这两个界限是在我们的阶跃函数上取的两个值。我们也需要假定这两个界限彼此不同。如果它们不是这样，就没有阶跃，只是一个简单的平坦图形！但是如果激活函数 s(z) 满足这些性质，基于这样一个激活函数的神经元可普遍用于计算。",
+  "html": "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 需要什么样的性质来满足这样的结果呢？我们确实需要假定 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>z</mi><mo>→</mo><mi>−</mi><mi>∞</mi></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>z</mi><mo>→</mo><mi>∞</mi></mrow></math> 时是定义明确的。这两个界限是在我们的阶跃函数上取的两个值。我们也需要假定这两个界限彼此不同。如果它们不是这样，就没有阶跃，只是一个简单的平坦图形！但是如果激活函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 满足这些性质，基于这样一个激活函数的神经元可普遍用于计算。</p>"
+ },
+ {
+  "id": "chapter-4-2ea7397d1805",
+  "kind": "h3",
+  "text": "问题",
+  "html": "<h4 class=\"unnumbered\" id=\"问题-1\">问题</h4>"
+ },
+ {
+  "id": "chapter-4-ab2226ecd7ea",
+  "kind": "ul",
+  "text": "\n在本书前面我们遇到过其它类型的称为 修正线性单元的神经元。解释为什么这样的神经元不满足刚刚给出的普遍性的条件。找到一个普遍性的证明，证明修正线性单元可普遍用于计算。\n假设我们考虑线性神经元，即具有激活函数 s(z)=z 的神经元。解释为什么线性神经元不满足刚刚给出的普遍性的条件。证明这样的神经元不能用于通用计算。\n",
+  "html": "<ul>\n<li><p>在本书前面我们遇到过其它类型的称为 <a href=\"/chapters/3/study#ref-32c5ba0870c6\">修正线性单元</a>的神经元。解释为什么这样的神经元不满足刚刚给出的普遍性的条件。找到一个普遍性的证明，证明修正线性单元可普遍用于计算。</p></li>\n<li><p>假设我们考虑线性神经元，即具有激活函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><mi>z</mi></mrow></math> 的神经元。解释为什么线性神经元不满足刚刚给出的普遍性的条件。证明这样的神经元不能用于通用计算。</p></li>\n</ul>"
+ },
+ {
+  "id": "chapter-4-4309077751a6",
+  "kind": "section",
+  "text": "修补阶跃函数",
+  "html": "<h3 id=\"修补阶跃函数\">修补阶跃函数</h3>"
+ },
+ {
+  "id": "chapter-4-2384c7c34b77",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-594858249d00\"></span></p>"
+ },
+ {
+  "id": "chapter-4-c1b4f19e5db3",
+  "kind": "p",
+  "text": "目前为止，我们假定神经元可以准确生成阶跃函数。这是一个非常好的近似，但也仅仅是近似。实际上，会有一个很窄的故障窗口，如下图说明，在这里函数会表现得和阶跃函数非常不同。",
+  "html": "<p>目前为止，我们假定神经元可以准确生成阶跃函数。这是一个非常好的近似，但也仅仅是近似。实际上，会有一个很窄的故障窗口，如下图说明，在这里函数会表现得和阶跃函数非常不同。</p>"
+ },
+ {
+  "id": "chapter-4-a7684909d416",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 44\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/failure.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-5f96d858a0bc",
+  "kind": "p",
+  "text": "在这些故障窗口中我给出的普遍性的解释会失败。",
+  "html": "<p>在这些故障窗口中我给出的普遍性的解释会失败。</p>"
+ },
+ {
+  "id": "chapter-4-b4535370c7e9",
+  "kind": "p",
+  "text": "现在，它不是一个很严重的故障。通过使得输入到神经元的权重为一个足够大的值，我们能把这些故障窗口变得任意小。当然，我们可以把故障窗口窄过我在上面显示的 —— 窄得我们的眼睛都看不到。所以也许我们可以不用过于担心这个问题。",
+  "html": "<p>现在，它不是一个很严重的故障。通过使得输入到神经元的权重为一个足够大的值，我们能把这些故障窗口变得任意小。当然，我们可以把故障窗口窄过我在上面显示的 —— 窄得我们的眼睛都看不到。所以也许我们可以不用过于担心这个问题。</p>"
+ },
+ {
+  "id": "chapter-4-a60b6e0b1c37",
+  "kind": "p",
+  "text": "尽管如此，有一些方法解决问题是很好的。",
+  "html": "<p>尽管如此，有一些方法解决问题是很好的。</p>"
+ },
+ {
+  "id": "chapter-4-d7b34819d3b2",
+  "kind": "p",
+  "text": "实际上，这个问题很容易解决。让我们看看只有一个输入和一个输出的神经网络如何修补其计算函数。同样的想法也可以解决有更多输入和输出的问题。",
+  "html": "<p>实际上，这个问题很容易解决。让我们看看只有一个输入和一个输出的神经网络如何修补其计算函数。同样的想法也可以解决有更多输入和输出的问题。</p>"
+ },
+ {
+  "id": "chapter-4-e992963eaa30",
+  "kind": "p",
+  "text": "特别地，假设我们想要我们的网络计算函数 f。和以前一样，我们试着设计我们的网络，使得隐藏神经元的加权输出是 σ−1∘f(x)：",
+  "html": "<p>特别地，假设我们想要我们的网络计算函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>。和以前一样，我们试着设计我们的网络，使得隐藏神经元的加权输出是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>：</p>"
+ },
+ {
+  "id": "chapter-4-6925a9a7026d",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 45\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/inverted_function_2.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-9fbd36443e04",
+  "kind": "p",
+  "text": "如果我们要使用前面描述的技术做到这一点，我们会使用隐藏神经元产生一系列的凹凸函数：",
+  "html": "<p>如果我们要使用前面描述的技术做到这一点，我们会使用隐藏神经元产生一系列的凹凸函数：</p>"
+ },
+ {
+  "id": "chapter-4-b37d4b721af5",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 46\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/series_of_bumps.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-5cde0f88542e",
+  "kind": "p",
+  "text": "再说一下，我夸大了图上的故障窗口大小，好让它们更容易看到。很明显如果我们把所有这些凹凸函数加起来，我们最终会得到一个合理的 σ−1∘f(x) 的近似，除了那些故障窗口。",
+  "html": "<p>再说一下，我夸大了图上的故障窗口大小，好让它们更容易看到。很明显如果我们把所有这些凹凸函数加起来，我们最终会得到一个合理的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 的近似，除了那些故障窗口。</p>"
+ },
+ {
+  "id": "chapter-4-4577090dd57a",
+  "kind": "p",
+  "text": "假设我们使用一系列隐藏神经元来计算我们最初的目标函数的一半，即 σ−1∘f(x)/2，而不是使用刚刚描述的近似。当然，这看上去就像上一个图像的缩小的版本：",
+  "html": "<p>假设我们使用一系列隐藏神经元来计算我们最初的目标函数的一半，即 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>/</mi><mn>2</mn></mrow></math>，而不是使用刚刚描述的近似。当然，这看上去就像上一个图像的缩小的版本：</p>"
+ },
+ {
+  "id": "chapter-4-cf036a388e53",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 47\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/half_bumps.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-96010546c99d",
+  "kind": "p",
+  "text": "并且假设我们使用另一系列隐藏神经元来计算一个 σ−1∘f(x)/2 的近似，但是用将凹凸图形偏移一半宽度：",
+  "html": "<p>并且假设我们使用另一系列隐藏神经元来计算一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>/</mi><mn>2</mn></mrow></math> 的近似，但是用将凹凸图形偏移一半宽度：</p>"
+ },
+ {
+  "id": "chapter-4-1d4c4904edd6",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 4 章插图 48\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch4/shifted_bumps.png\"/></p>"
+ },
+ {
+  "id": "chapter-4-a0e6c046fc98",
+  "kind": "p",
+  "text": "现在我们有两个不同的 σ−1∘f(x)/2 的近似。如果我们把这两个近似图形加起来，我们会得到一个 σ−1∘f(x) 的整体近似。这个整体的近似仍然在一些小窗口的地方有故障。但是问题比以前要小很多。原因是在一个近似中的故障窗口的点，不会在另一个的故障窗口中。所以在这些窗口中，近似会有 2 倍的因素更好。",
+  "html": "<p>现在我们有两个不同的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>/</mi><mn>2</mn></mrow></math> 的近似。如果我们把这两个近似图形加起来，我们会得到一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 的整体近似。这个整体的近似仍然在一些小窗口的地方有故障。但是问题比以前要小很多。原因是在一个近似中的故障窗口的点，不会在另一个的故障窗口中。所以在这些窗口中，近似会有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn></math> 倍的因素更好。</p>"
+ },
+ {
+  "id": "chapter-4-412825d89f48",
+  "kind": "p",
+  "text": "我们甚至能通过加入大量的，用 M 表示，重叠的近似 σ−1∘f(x)/M 来做得更好。假设故障窗口已经足够窄了，其中的点只会在一个故障窗口中。并且假设我们使用一个 M 足够大的重叠近似，结果会是一个非常好的整体近似。",
+  "html": "<p>我们甚至能通过加入大量的，用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>M</mi></math> 表示，重叠的近似 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∘</mo><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>/</mi><mi>M</mi></mrow></math> 来做得更好。假设故障窗口已经足够窄了，其中的点只会在一个故障窗口中。并且假设我们使用一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>M</mi></math> 足够大的重叠近似，结果会是一个非常好的整体近似。</p>"
+ },
+ {
+  "id": "chapter-4-cce19d017bfc",
+  "kind": "section",
+  "text": "结论",
+  "html": "<h3 id=\"结论\">结论</h3>"
+ },
+ {
+  "id": "chapter-4-d9927b948205",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-ce9e618a572b\"></span></p>"
+ },
+ {
+  "id": "chapter-4-113c8f2fd3cb",
+  "kind": "p",
+  "text": "我们已经讨论的对于普遍性的解释当然不是如何使用神经网络计算的切实可行的用法！其更像是 NAND 门或者其它类似的普遍性证明。因为这个原因，我主要专注于让解释更清晰和易于理解，而不是过于挖掘细节。然而，你可以发现如果你能改进这个解释是个很有趣和有教益的练习。",
+  "html": "<p>我们已经讨论的对于普遍性的解释当然不是如何使用神经网络计算的切实可行的用法！其更像是 NAND 门或者其它类似的普遍性证明。因为这个原因，我主要专注于让解释更清晰和易于理解，而不是过于挖掘细节。然而，你可以发现如果你能改进这个解释是个很有趣和有教益的练习。</p>"
+ },
+ {
+  "id": "chapter-4-1609a9e7c6fa",
+  "kind": "p",
+  "text": "尽管这个结果并不能直接用于解释网络，它还是是很重要的，因为它解开了是否使用一个神经网络可以计算任意特定函数的问题。对这个问题的答案总是“是”。所以需要问的正确问题，并不是是否任意函数可计算，而是计算函数的好的方法是什么。",
+  "html": "<p>尽管这个结果并不能直接用于解释网络，它还是是很重要的，因为它解开了是否使用一个神经网络可以计算任意特定函数的问题。对这个问题的答案总是“是”。所以需要问的正确问题，并不是是否任意函数可计算，而是计算函数的<strong>好的</strong>方法是什么。</p>"
+ },
+ {
+  "id": "chapter-4-3eca50d40c13",
+  "kind": "p",
+  "text": "我们建立的对于普遍性的解释只使用了两个隐藏层来计算一个任意的函数。而且，正如我们已经讨论过的，只使用单个的隐藏层来取得相同的结果是可能的。鉴于此，你可能想知道为什么我们会对深度网络感兴趣，即具有很多隐藏层的网络。我们不能简单地把这些网络用浅层的、单个隐藏层的网络替换吗？",
+  "html": "<p>我们建立的对于普遍性的解释只使用了两个隐藏层来计算一个任意的函数。而且，正如我们已经讨论过的，只使用单个的隐藏层来取得相同的结果是可能的。鉴于此，你可能想知道为什么我们会对深度网络感兴趣，即具有很多隐藏层的网络。我们不能简单地把这些网络用浅层的、单个隐藏层的网络替换吗？</p>"
+ },
+ {
+  "id": "chapter-4-fdf89a31a050",
+  "kind": "p",
+  "text": "尽管在原理上这是可能的，使用深度网络仍然有实际的原因。正如在第一章中表明过，深度网络有一个分级结构，使其尤其适用于学习分级的知识，这看上去可用于解决现实世界的问题。但是更具体地，当攻克诸如图像识别的问题，使用一个不仅能理解单独的像素，还能理解越来越复杂的概念的系统是有帮助的，这里说的复杂的概念，可以从图像的边缘信息到简单的几何形状，以及所有复杂的、多物体场景的方式。在后面的章节中，我们将看到在学习这样的分级知识时，深度网络要比浅层网络做得更好。总结一下：普遍性告诉我们神经网络能计算任何函数；而实际经验依据提示深度网络最能适用于学习能够解决许多现实世界问题的函数7。",
+  "html": "<p>尽管在原理上这是可能的，使用深度网络仍然有实际的原因。正如在<a href=\"/chapters/1/study#anchor-ch1-deep-learning\">第一章</a>中表明过，深度网络有一个分级结构，使其尤其适用于学习分级的知识，这看上去可用于解决现实世界的问题。但是更具体地，当攻克诸如图像识别的问题，使用一个不仅能理解单独的像素，还能理解越来越复杂的概念的系统是有帮助的，这里说的复杂的概念，可以从图像的边缘信息到简单的几何形状，以及所有复杂的、多物体场景的方式。在后面的章节中，我们将看到在学习这样的分级知识时，深度网络要比浅层网络做得更好。总结一下：普遍性告诉我们神经网络能计算任何函数；而实际经验依据提示深度网络最能适用于学习能够解决许多现实世界问题的函数<a class=\"footnote-ref\" href=\"#fn7\" id=\"fnref7\" role=\"doc-noteref\"><sup>7</sup></a>。</p>"
+ },
+ {
+  "id": "chapter-4-25c0837e6507",
+  "kind": "endnotes",
+  "text": "\n\n\nApproximation by superpositions of a sigmoidal function，作者为 George Cybenko (1989)。其结论在当时非常流行，并且几个研究小组证明了密切相关的结果。Cybenko 的论文包含了很多关于那些成果非常有用的讨论。另一篇重要的早期论文是 Multilayer feedforward networks are universal approximators，作者为 Kurt Hornik， Maxwell Stinchcombe，和 Halbert White (1989)。这篇论文采用了 Stone-Weierstrass 定理来取得相似的结果。↩︎\n实际上可以看成是计算很多的函数，因为对于一段文本来说有很多种翻译。↩︎\n同上，关于翻译和有多种可能的函数的注释。↩︎\n严格地说，我所采取的可视化方式传统上并不被认为是一个证明。但我相信可视化的方法比一个传统的证明能给出更深入的了解。当然，这种了解是证明背后的真正目的。偶尔，在我呈现的推理中会有小的差距：那些有可视化参数的地方，看上去合理，但不是很严谨。如果这让你烦恼，那就把它视为一个挑战，来填补这些缺失的步骤。但不要忽视了真正的目的：了解为什么普遍性定理是正确的。↩︎\n顺便提一下，注意整个网络的输出是 σ(w1a1+w2a2+b)，其中 b 是隐藏层的偏置。很明显，这不同于隐藏层加权后的输出，也就是我们这里的绘图。我们现在打算专注于隐藏层的加权输出，不一会就会考虑如何把它关联到整个网络的输出。↩︎\n注意我已经将输出神经元上的偏置设置为 0。↩︎\n本章致谢： 感谢 Jen Dodd 和 Chris Olah 对很多神经网络中关于普遍性的讨论。尤其非常感谢 Chris 建议使用一个查询表来证明普遍性。本章可交互的可视化形式灵感来源于很多人的工作成果，例如 Mike Bostock，Amit Patel，Bret Victor 和 Steven Wittens。↩︎\n\n",
+  "html": "<section class=\"footnotes footnotes-end-of-document\" id=\"footnotes\" role=\"doc-endnotes\">\n<hr/>\n<ol>\n<li id=\"fn1\"><p><a href=\"http://www.dartmouth.edu/~gvc/Cybenko_MCSS.pdf\">Approximation by superpositions of a sigmoidal function</a>，作者为 George Cybenko (1989)。其结论在当时非常流行，并且几个研究小组证明了密切相关的结果。Cybenko 的论文包含了很多关于那些成果非常有用的讨论。另一篇重要的早期论文是 <a href=\"http://www.sciencedirect.com/science/article/pii/0893608089900208\">Multilayer feedforward networks are universal approximators</a>，作者为 Kurt Hornik， Maxwell Stinchcombe，和 Halbert White (1989)。这篇论文采用了 Stone-Weierstrass 定理来取得相似的结果。<a class=\"footnote-back\" href=\"#fnref1\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn2\"><p>实际上可以看成是计算很多的函数，因为对于一段文本来说有很多种翻译。<a class=\"footnote-back\" href=\"#fnref2\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn3\"><p>同上，关于翻译和有多种可能的函数的注释。<a class=\"footnote-back\" href=\"#fnref3\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn4\"><p>严格地说，我所采取的可视化方式传统上并不被认为是一个证明。但我相信可视化的方法比一个传统的证明能给出更深入的了解。当然，这种了解是证明背后的真正目的。偶尔，在我呈现的推理中会有小的差距：那些有可视化参数的地方，看上去合理，但不是很严谨。如果这让你烦恼，那就把它视为一个挑战，来填补这些缺失的步骤。但不要忽视了真正的目的：了解为什么普遍性定理是正确的。<a class=\"footnote-back\" href=\"#fnref4\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn5\"><p>顺便提一下，注意整个网络的输出是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 是隐藏层的偏置。很明显，这不同于隐藏层加权后的输出，也就是我们这里的绘图。我们现在打算专注于隐藏层的加权输出，不一会就会考虑如何把它关联到整个网络的输出。<a class=\"footnote-back\" href=\"#fnref5\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn6\"><p>注意我已经将输出神经元上的偏置设置为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>。<a class=\"footnote-back\" href=\"#fnref6\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn7\"><p><strong>本章致谢：</strong> 感谢 Jen Dodd 和 Chris Olah 对很多神经网络中关于普遍性的讨论。尤其非常感谢 Chris 建议使用一个查询表来证明普遍性。本章可交互的可视化形式灵感来源于很多人的工作成果，例如 Mike Bostock，Amit Patel，Bret Victor 和 Steven Wittens。<a class=\"footnote-back\" href=\"#fnref7\" role=\"doc-backlink\">↩︎</a></p></li>\n</ol>\n</section>"
+ }
+]

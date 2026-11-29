@@ -1,0 +1,57 @@
+/* Mantine owns all component styles. These rules only position the reading workspace and its annotated content. */
+.skip-link:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.chapter-menu { max-width:calc(100vw - 2rem); max-height:75dvh; overflow:auto; }
+.study-layout { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr); align-items:start; gap:1.25rem; }
+.study-layout article { min-width:0; }
+.study-tools { position:sticky; top:1rem; height:calc(100dvh - max(1rem, var(--tools-start, 1rem)) - 1rem); min-width:0; }
+.tool-tabs,.reading-chat { display:flex; flex-direction:column; height:100%; min-height:0; }
+.tool-panel { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.chat-tab { --chat-inset:var(--mantine-spacing-sm); overflow:hidden; margin-inline-end:calc(-1 * var(--chat-inset)); padding-inline-end:var(--chat-inset); }
+.study-layout > article { position:relative; }
+.selection-anchor { position:absolute; pointer-events:none; }
+.reading-chat { gap:var(--mantine-spacing-xs); }
+.chat-history { min-height:0; overflow:auto; overscroll-behavior:contain; margin-inline-end:calc(-1 * var(--chat-inset)); padding-inline-end:var(--chat-inset); }
+.reading-chat .chat-history { flex:1; }
+.reading-chat form { max-height:72%; overflow-y:auto; flex-shrink:0; }
+.floating-chat { --chat-inset:var(--mantine-spacing-md); padding-inline-end:var(--chat-inset); max-height:calc(100dvh - 6rem); overflow:auto; }
+.floating-chat .chat-history { max-height:40dvh; }
+.message-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.chat-markdown { min-width:0; max-width:100%; overflow-wrap:anywhere; font-size:var(--mantine-font-size-sm); }
+.chat-markdown > :first-child { margin-top:0; }
+.chat-markdown > :last-child { margin-bottom:0; }
+.chat-markdown :is(pre, table, .katex-block) { max-width:100%; overflow-x:auto; }
+.chat-markdown table { display:block; }
+.chat-markdown .katex-block { padding-block:.25em; }
+:is(.book-block,.chat-markdown) {
+  --syntax-key:light-dark(#713b88,#d8adf0);
+  --syntax-name:light-dark(#20558a,#9ecaff);
+  --syntax-string:light-dark(#226346,#9bd6b7);
+  --syntax-literal:light-dark(#88481c,#f5bc8f);
+  --syntax-comment:light-dark(#526170,#acbac7);
+}
+:is(.book-block,.chat-markdown) pre {
+  max-width:100%; overflow-x:auto; white-space:pre; overflow-wrap:normal;
+  background:light-dark(#f4f6f8,#20252c); color:light-dark(#253341,#e2e8ee);
+}
+:is(.book-block,.chat-markdown) pre code { padding:0; color:inherit; background:transparent; }
+:is(.book-block,.chat-markdown) :is(.hljs-keyword,.hljs-selector-tag,.hljs-doctag,.hljs-meta) { color:var(--syntax-key); }
+:is(.book-block,.chat-markdown) :is(.hljs-title,.hljs-built_in,.hljs-name,.hljs-type,.hljs-attr,.hljs-attribute,.hljs-property,.hljs-selector-class) { color:var(--syntax-name); }
+:is(.book-block,.chat-markdown) :is(.hljs-string,.hljs-regexp,.hljs-template-tag) { color:var(--syntax-string); }
+:is(.book-block,.chat-markdown) :is(.hljs-number,.hljs-literal,.hljs-symbol,.hljs-variable,.hljs-selector-id) { color:var(--syntax-literal); }
+:is(.book-block,.chat-markdown) :is(.hljs-comment,.hljs-quote) { color:var(--syntax-comment); font-style:italic; }
+@media(max-width:760px){
+  .study-layout { grid-template-columns:minmax(0,1fr); }
+  .study-tools { position:static; height:calc(100dvh - 2rem); }
+}
+
+.book-block { overflow-wrap:anywhere; scroll-margin-top:1.5rem; margin-block:1em; }
+.book-block table, .book-block .equation { display:block; max-width:100%; overflow-x:auto; }
+.book-block img { display:inline-block; max-width:100%; height:auto; max-height:360px; vertical-align:middle; object-fit:contain; }
+.book-block p:has(>img), .book-block .equation { text-align:center; }
+.book-block img[src*="/digits.png"], .book-block img[src*=digits_separate], .book-block img[src*=mnist_top_left], .book-block img[src*=mnist_other], .book-block img[src*=mnist_complete] { max-height:80px; }
+.book-block img.photograph { max-width:31%; max-height:120px; }
+.book-block img[src$=".svg"] { width:min(320px,100%); }
+.eqno { display:block; text-align:end; color:var(--mantine-color-dimmed); font-size:.85rem; }
+.book-block section[role=doc-endnotes]::before { content:'注释'; }
+.ink-note { color:inherit; background:color-mix(in srgb, var(--ink, var(--mantine-color-yellow-6)) 20%, transparent); background-image:var(--ink-stripe,none); background-position:bottom; background-size:100% 2px; background-repeat:no-repeat; cursor:pointer; text-decoration:underline dotted; text-underline-offset:.18em; }
+.ink-note:is(:hover,:focus-visible) { background:color-mix(in srgb, var(--ink, var(--mantine-color-yellow-6)) 32%, transparent); }

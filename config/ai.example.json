@@ -1,0 +1,5 @@
+{
+  "baseurl": "https://api.anthropic.com",
+  "key": "",
+  "modelname": "claude-opus-5-5"
+}

@@ -1,0 +1,692 @@
+[
+ {
+  "id": "chapter-5-4246632b43fc",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-2a82f248906e\"></span></p>"
+ },
+ {
+  "id": "chapter-5-2817df321747",
+  "kind": "p",
+  "text": "假设你是一名工程师，接到一项从头开始设计计算机的任务。某天，你在工作室工作，设计逻辑电路，构建AND门，OR门等等时，老板带着坏消息进来：客户刚刚添加了一个奇特的设计需求：整个计算机的线路的深度必须只有两层：",
+  "html": "<p>假设你是一名工程师，接到一项从头开始设计计算机的任务。某天，你在工作室工作，设计逻辑电路，构建AND门，OR门等等时，老板带着坏消息进来：客户刚刚添加了一个奇特的设计需求：整个计算机的线路的深度必须只有两层：</p>"
+ },
+ {
+  "id": "chapter-5-ed9748ad7d5b",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 1\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/shallow_circuit.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-a7af795225d0",
+  "kind": "p",
+  "text": "你惊呆了，跟老板说道：“这货疯掉了吧！”",
+  "html": "<p>你惊呆了，跟老板说道：“这货疯掉了吧！”</p>"
+ },
+ {
+  "id": "chapter-5-b298c468ccae",
+  "kind": "p",
+  "text": "老板说：“我也认为他们疯了，但是客户的需求比天大，我们要满足它。”",
+  "html": "<p>老板说：“我也认为他们疯了，但是客户的需求比天大，我们要满足它。”</p>"
+ },
+ {
+  "id": "chapter-5-d6fbc158b324",
+  "kind": "p",
+  "text": "实际上，在某种程度上看，他们的客户并没有太疯狂。假设你可以使用某种特殊的逻辑门，它让你对任意多的输入做AND运算。同样也能使用多输入的NAND门 —— 可以对多个输入做AND运算并取负的门。有了这类特殊的门，构建出来的两层深度的电路可以计算任何函数。",
+  "html": "<p>实际上，在某种程度上看，他们的客户并没有太疯狂。假设你可以使用某种特殊的逻辑门，它让你对任意多的输入做AND运算。同样也能使用多输入的NAND门 —— 可以对多个输入做AND运算并取负的门。有了这类特殊的门，构建出来的两层深度的电路可以计算任何函数。</p>"
+ },
+ {
+  "id": "chapter-5-335ce1819d13",
+  "kind": "p",
+  "text": "但是仅仅因为某件事是理论上可能的，并不代表这是一个好的想法。在实践中，在解决线路设计问题（或者大多数的其他算法问题）时，我们通常考虑如何解决子问题，然后逐步地集成这些子问题的解。换句话说，我们通过多层的抽象来获得最终的解答。",
+  "html": "<p>但是仅仅因为某件事是理论上可能的，并不代表这是一个好的想法。在实践中，在解决线路设计问题（或者大多数的其他算法问题）时，我们通常考虑如何解决子问题，然后逐步地集成这些子问题的解。换句话说，我们通过多层的抽象来获得最终的解答。</p>"
+ },
+ {
+  "id": "chapter-5-7b182bdbbdd8",
+  "kind": "p",
+  "text": "例如，假设我们来设计一个逻辑线路来做两个数的乘法。我们希望在已经有了计算两个数加法的子线路基础上创建这个逻辑线路。计算两个数和的子线路也是构建在用于两个比特相加的子子线路上的。粗略地讲我们的线路看起来像这个样子：",
+  "html": "<p>例如，假设我们来设计一个逻辑线路来做两个数的乘法。我们希望在已经有了计算两个数加法的子线路基础上创建这个逻辑线路。计算两个数和的子线路也是构建在用于两个比特相加的子子线路上的。粗略地讲我们的线路看起来像这个样子：</p>"
+ },
+ {
+  "id": "chapter-5-8ded0b7d3e6e",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 2\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/circuit_multiplication.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-93c705458dc5",
+  "kind": "p",
+  "text": "最终的线路包含至少三层线路的基本部分。实际上，这个线路很可能会超过三层，因为我们可以将子任务分解成比上述更小的单元。但是基本思想就是这样。",
+  "html": "<p>最终的线路包含至少三层线路的基本部分。实际上，这个线路很可能会超过三层，因为我们可以将子任务分解成比上述更小的单元。但是基本思想就是这样。</p>"
+ },
+ {
+  "id": "chapter-5-cc5bea0972fa",
+  "kind": "p",
+  "text": "因此深度线路让这样的设计过程变得更加简单。但是这对于设计本身帮助并不大。其实，数学证明对于某些函数设计的非常浅的线路可能需要指数级的线路单元来计算。例如，在1980年代早期的一系列著名的论文1已经给出了计算比特的集合的奇偶性通过浅的线路来计算需要指数级的门。另一方面，如果你使用更深的线路，那么可以使用规模很小的线路来计算奇偶性：仅仅需要计算比特的对的奇偶性，然后使用这些结果来计算比特对的对的奇偶性，以此类推，构建出总共的奇偶性。深度线路这样就能从本质上获得超过浅线路的更强的能力。",
+  "html": "<p>因此深度线路让这样的设计过程变得更加简单。但是这对于设计本身帮助并不大。其实，数学证明对于某些函数设计的非常浅的线路可能需要指数级的线路单元来计算。例如，在1980年代早期的一系列著名的论文<a class=\"footnote-ref\" href=\"#fn1\" id=\"fnref1\" role=\"doc-noteref\"><sup>1</sup></a>已经给出了计算比特的集合的奇偶性通过浅的线路来计算需要指数级的门。另一方面，如果你使用更深的线路，那么可以使用规模很小的线路来计算奇偶性：仅仅需要计算比特的对的奇偶性，然后使用这些结果来计算比特对的对的奇偶性，以此类推，构建出总共的奇偶性。深度线路这样就能从本质上获得超过浅线路的更强的能力。</p>"
+ },
+ {
+  "id": "chapter-5-0c0e4c33c174",
+  "kind": "p",
+  "text": "到现在为止，本书将神经网络看作是那个疯狂的客户。几乎我们遇到的所有的网络就只包括一层隐藏神经元（另外还有输入输出层）：",
+  "html": "<p>到现在为止，本书将神经网络看作是那个疯狂的客户。几乎我们遇到的所有的网络就只包括一层隐藏神经元（另外还有输入输出层）：</p>"
+ },
+ {
+  "id": "chapter-5-688b3072ade7",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 3\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/tikz35.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-b0382dd55785",
+  "kind": "p",
+  "text": "这些简单的网络已经非常有用了：在前面的章节中，我们使用这样的网络可以进行准确率高达 98% 的手写数字的识别！而且，凭直觉地看，我们期望拥有更多隐藏层的神经网络能够变的更加强大：",
+  "html": "<p>这些简单的网络已经非常有用了：在前面的章节中，我们使用这样的网络可以进行准确率高达 98% 的手写数字的识别！而且，凭直觉地看，我们期望拥有更多隐藏层的神经网络能够变的更加强大：</p>"
+ },
+ {
+  "id": "chapter-5-2406ad5421db",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 4\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/tikz36.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-66cd26c7d394",
+  "kind": "p",
+  "text": "这样的网络可以使用中间层构建出多层的抽象，正如我们在布尔线路中做的那样。例如，如果我们在进行视觉模式识别，那么在第一层的神经元可能学会识别边，在第二层的神经元可以在边的基础上学会识别出更加复杂的形状，例如三角形或者矩形。第三层将能够识别更加复杂的形状。依此类推。这些多层的抽象看起来能够赋予深度网络一种学习解决复杂模式识别问题的能力。然后，正如线路的示例中看到的那样，存在着理论上的研究结果告诉我们深度网络在本质上比浅层网络更加强大2。",
+  "html": "<p>这样的网络可以使用中间层构建出多层的抽象，正如我们在布尔线路中做的那样。例如，如果我们在进行视觉模式识别，那么在第一层的神经元可能学会识别边，在第二层的神经元可以在边的基础上学会识别出更加复杂的形状，例如三角形或者矩形。第三层将能够识别更加复杂的形状。依此类推。这些多层的抽象看起来能够赋予深度网络一种学习解决复杂模式识别问题的能力。然后，正如线路的示例中看到的那样，存在着理论上的研究结果告诉我们深度网络在本质上比浅层网络更加强大<a class=\"footnote-ref\" href=\"#fn2\" id=\"fnref2\" role=\"doc-noteref\"><sup>2</sup></a>。</p>"
+ },
+ {
+  "id": "chapter-5-d742ec3625ef",
+  "kind": "p",
+  "text": "那我们如何训练这样的深度神经网络呢？在本章中，我们尝试使用我们犹如苦力般的学习算法 —— 基于反向传播的随机梯度下降 —— 来训练深度网络。但是这会产生问题，因为我们的深度神经网络并不能比浅层网络性能好太多。",
+  "html": "<p>那我们如何训练这样的深度神经网络呢？在本章中，我们尝试使用我们犹如苦力般的学习算法 —— 基于<a href=\"/chapters/2/study\">反向传播</a>的<a href=\"/chapters/1/study#anchor-ch1-gradient-descent\">随机梯度下降</a> —— 来训练深度网络。但是这会产生问题，因为我们的深度神经网络并不能比浅层网络性能好太多。</p>"
+ },
+ {
+  "id": "chapter-5-23ceb4797db5",
+  "kind": "p",
+  "text": "这个失败的结果好像与上面的讨论相悖。这就能让我们退缩么，不，我们要深入进去试着理解使得深度网络训练困难的原因。仔细研究一下，就会发现，在深度网络中，不同的层学习的速度差异很大。尤其是，在网络中后面的层学习的情况很好的时候，先前的层次常常会在训练时停滞不变，基本上学不到东西。这种停滞并不是因为运气不好。而是，有着更加根本的原因是的学习的速度下降了，这些原因和基于梯度的学习技术相关。",
+  "html": "<p>这个失败的结果好像与上面的讨论相悖。这就能让我们退缩么，不，我们要深入进去试着理解使得深度网络训练困难的原因。仔细研究一下，就会发现，在深度网络中，不同的层学习的速度差异很大。尤其是，在网络中后面的层学习的情况很好的时候，先前的层次常常会在训练时停滞不变，基本上学不到东西。这种停滞并不是因为运气不好。而是，有着更加根本的原因是的学习的速度下降了，这些原因和基于梯度的学习技术相关。</p>"
+ },
+ {
+  "id": "chapter-5-844638d5d161",
+  "kind": "p",
+  "text": "当我们更加深入地理解这个问题时，发现相反的情形同样会出现：先前的层可能学习的比较好，但是后面的层却停滞不变。实际上，我们发现在深度神经网络中使用基于梯度下降的学习方法本身存在着内在不稳定性。这种不稳定性使得先前或者后面的层的学习过程阻滞。",
+  "html": "<p>当我们更加深入地理解这个问题时，发现相反的情形同样会出现：先前的层可能学习的比较好，但是后面的层却停滞不变。实际上，我们发现在深度神经网络中使用基于梯度下降的学习方法本身存在着内在不稳定性。这种不稳定性使得先前或者后面的层的学习过程阻滞。</p>"
+ },
+ {
+  "id": "chapter-5-b5b1873dc26f",
+  "kind": "p",
+  "text": "这个的确是坏消息。但是真正理解了这些难点后，我们就能够获得高效训练深度网络的更深洞察力。而且这些发现也是下一章的准备知识，我们到时会介绍如何使用深度学习解决图像识别问题。",
+  "html": "<p>这个的确是坏消息。但是真正理解了这些难点后，我们就能够获得高效训练深度网络的更深洞察力。而且这些发现也是下一章的准备知识，我们到时会介绍如何使用深度学习解决图像识别问题。</p>"
+ },
+ {
+  "id": "chapter-5-005e3d3317a9",
+  "kind": "section",
+  "text": "消失的梯度问题",
+  "html": "<h3 id=\"消失的梯度问题\">消失的梯度问题</h3>"
+ },
+ {
+  "id": "chapter-5-f6a4d2614bc6",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-b66f6fe17332\"></span></p>"
+ },
+ {
+  "id": "chapter-5-b98e998dbee5",
+  "kind": "p",
+  "text": "那么，在我们训练深度网络时究竟哪里出了问题？",
+  "html": "<p>那么，在我们训练深度网络时究竟哪里出了问题？</p>"
+ },
+ {
+  "id": "chapter-5-2bba2dc6d85f",
+  "kind": "p",
+  "text": "为了回答这个问题，让我们重新看看使用单一隐藏层的神经网络示例。这里我们也是用 MNIST 数字分类问题作为研究和实验的对象3。",
+  "html": "<p>为了回答这个问题，让我们重新看看使用单一隐藏层的神经网络示例。这里我们也是用 MNIST 数字分类问题作为研究和实验的对象<a class=\"footnote-ref\" href=\"#fn3\" id=\"fnref3\" role=\"doc-noteref\"><sup>3</sup></a>。</p>"
+ },
+ {
+  "id": "chapter-5-c199525fe17e",
+  "kind": "p",
+  "text": "这里你也可以在自己的电脑上训练神经网络。或者就直接读下去。如果希望实际跟随这些步骤，那就需要在电脑上安装 Python 2.7，Numpy 和代码，可以通过下面的命令复制所需要的代码：",
+  "html": "<p>这里你也可以在自己的电脑上训练神经网络。或者就直接读下去。如果希望实际跟随这些步骤，那就需要在电脑上安装 Python 2.7，Numpy 和代码，可以通过下面的命令复制所需要的代码：</p>"
+ },
+ {
+  "id": "chapter-5-b23e0ca9ca49",
+  "kind": "pre",
+  "text": "git clone https://github.com/mnielsen/neural-networks-and-deep-learning.git  ",
+  "html": "<pre class=\"sh\" data-language=\"sh\"><code>git clone https://github.com/mnielsen/neural-networks-and-deep-learning.git  </code></pre>"
+ },
+ {
+  "id": "chapter-5-e8cb5b2c70b2",
+  "kind": "p",
+  "text": "如果你不使用 git，那么就直接从 这里下载数据和代码。然后需要转入 src 子目录。",
+  "html": "<p>如果你不使用 <code>git</code>，那么就直接从<a href=\"https://github.com/mnielsen/neural-networks-and-deep-learning/archive/master.zip\"> 这里</a>下载数据和代码。然后需要转入 <code>src</code> 子目录。</p>"
+ },
+ {
+  "id": "chapter-5-8b7deb937939",
+  "kind": "p",
+  "text": "然后，在 Python 命令提示符中我们加载 MNIST 数据：",
+  "html": "<p>然后，在 Python 命令提示符中我们加载 MNIST 数据：</p>"
+ },
+ {
+  "id": "chapter-5-24c069443b27",
+  "kind": "pre",
+  "text": ">>> import mnist_loader\n>>> training_data, validation_data, test_data = \\\n... mnist_loader.load_data_wrapper()  ",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>&gt;&gt;&gt; import mnist_loader\n&gt;&gt;&gt; training_data, validation_data, test_data = \\\n... mnist_loader.load_data_wrapper()  </code></pre>"
+ },
+ {
+  "id": "chapter-5-0f44f7d45cc4",
+  "kind": "p",
+  "text": "设置我们的网络：",
+  "html": "<p>设置我们的网络：</p>"
+ },
+ {
+  "id": "chapter-5-46c76d705d85",
+  "kind": "pre",
+  "text": ">>> import network2 \n>>> net = network2.Network([784, 30, 10]) ",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>&gt;&gt;&gt; import network2 \n&gt;&gt;&gt; net = network2.Network([784, 30, 10]) </code></pre>"
+ },
+ {
+  "id": "chapter-5-ed7308f2c325",
+  "kind": "p",
+  "text": "这个网络拥有 784 个输入层神经元，对应于输入图片的 28×28=784 个像素点。我们设置隐藏层神经元为 30 个，输出层为 10 个神经元，对应于 10 个 MNIST 数字 (’0’, ’1’, ’2’, ..., 9)。",
+  "html": "<p>这个网络拥有 784 个输入层神经元，对应于输入图片的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>28</mn><mo>×</mo><mn>28</mn><mo>=</mo><mn>784</mn></mrow></math> 个像素点。我们设置隐藏层神经元为 30 个，输出层为 10 个神经元，对应于 10 个 MNIST 数字 (’0’, ’1’, ’2’, ..., 9)。</p>"
+ },
+ {
+  "id": "chapter-5-4414ed46d1c7",
+  "kind": "p",
+  "text": "让我们训练 30 个完整的迭代期，使用小批量数据大小为 10， 学习率 η=0.1，正则化参数 λ=5.0。在训练时，我们也会在 validation_data 上监控分类的准确度4：",
+  "html": "<p>让我们训练 30 个完整的迭代期，使用小批量数据大小为 10， 学习率 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>η</mi><mo>=</mo><mn>0.1</mn></mrow></math>，正则化参数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>λ</mi><mo>=</mo><mn>5.0</mn></mrow></math>。在训练时，我们也会在 <code>validation_data</code> 上监控分类的准确度<a class=\"footnote-ref\" href=\"#fn4\" id=\"fnref4\" role=\"doc-noteref\"><sup>4</sup></a>：</p>"
+ },
+ {
+  "id": "chapter-5-1d00a3f77626",
+  "kind": "pre",
+  "text": ">>> net.SGD(training_data, 30, 10, 0.1, lmbda=5.0,  \n... evaluation_data=validation_data, monitor_evaluation_accuracy=True) ",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>&gt;&gt;&gt; net.SGD(training_data, 30, 10, 0.1, lmbda=5.0,  \n... evaluation_data=validation_data, monitor_evaluation_accuracy=True) </code></pre>"
+ },
+ {
+  "id": "chapter-5-ea8d4975705b",
+  "kind": "p",
+  "text": "最终我们得到了分类的准确率为 96.48%（也可能不同，每次运行实际上会有一点点的偏差）这和我们前面的结果相似。",
+  "html": "<p>最终我们得到了分类的准确率为 96.48%（也可能不同，每次运行实际上会有一点点的偏差）这和我们前面的结果相似。</p>"
+ },
+ {
+  "id": "chapter-5-f5e69fa856dd",
+  "kind": "p",
+  "text": "现在，我们增加另外一层隐藏层，同样地是 30 个神经元，试着使用相同的超参数进行训练：",
+  "html": "<p>现在，我们增加另外一层隐藏层，同样地是 30 个神经元，试着使用相同的超参数进行训练：</p>"
+ },
+ {
+  "id": "chapter-5-00ae17dffb12",
+  "kind": "pre",
+  "text": ">>> net = network2.Network([784, 30, 30, 10]) \n>>> net.SGD(training_data, 30, 10, 0.1, lmbda=5.0,  \n... evaluation_data=validation_data, monitor_evaluation_accuracy=True) ",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>&gt;&gt;&gt; net = network2.Network([784, 30, 30, 10]) \n&gt;&gt;&gt; net.SGD(training_data, 30, 10, 0.1, lmbda=5.0,  \n... evaluation_data=validation_data, monitor_evaluation_accuracy=True) </code></pre>"
+ },
+ {
+  "id": "chapter-5-7f26be550aa1",
+  "kind": "p",
+  "text": "最终的结果分类准确度提升了一点，96.90%。这点令人兴奋：一点点的深度带来了效果。那么就再增加一层同样的隐藏层：",
+  "html": "<p>最终的结果分类准确度提升了一点，96.90%。这点令人兴奋：一点点的深度带来了效果。那么就再增加一层同样的隐藏层：</p>"
+ },
+ {
+  "id": "chapter-5-d5db506362c9",
+  "kind": "pre",
+  "text": ">>> net = network2.Network([784, 30, 30, 30, 10]) \n>>> net.SGD(training_data, 30, 10, 0.1, lmbda=5.0,  \n... evaluation_data=validation_data, monitor_evaluation_accuracy=True) ",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>&gt;&gt;&gt; net = network2.Network([784, 30, 30, 30, 10]) \n&gt;&gt;&gt; net.SGD(training_data, 30, 10, 0.1, lmbda=5.0,  \n... evaluation_data=validation_data, monitor_evaluation_accuracy=True) </code></pre>"
+ },
+ {
+  "id": "chapter-5-f15ed26f711f",
+  "kind": "p",
+  "text": "哦，这里并没有什么提升，反而下降到了 96.57%，这与最初的浅层网络相差无几。再增加一层：",
+  "html": "<p>哦，这里并没有什么提升，反而下降到了 96.57%，这与最初的浅层网络相差无几。再增加一层：</p>"
+ },
+ {
+  "id": "chapter-5-aa8f17974515",
+  "kind": "pre",
+  "text": ">>> net = network2.Network([784, 30, 30, 30, 30, 10]) \n>>> net.SGD(training_data, 30, 10, 0.1, lmbda=5.0,  \n... evaluation_data=validation_data, monitor_evaluation_accuracy=True) ",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>&gt;&gt;&gt; net = network2.Network([784, 30, 30, 30, 30, 10]) \n&gt;&gt;&gt; net.SGD(training_data, 30, 10, 0.1, lmbda=5.0,  \n... evaluation_data=validation_data, monitor_evaluation_accuracy=True) </code></pre>"
+ },
+ {
+  "id": "chapter-5-3dc4f7585e95",
+  "kind": "p",
+  "text": "分类准确度又下降了，96.53%。这可能不是一个统计显著地下降，但是会让人们觉得沮丧。",
+  "html": "<p>分类准确度又下降了，96.53%。这可能不是一个统计显著地下降，但是会让人们觉得沮丧。</p>"
+ },
+ {
+  "id": "chapter-5-55737530599b",
+  "kind": "p",
+  "text": "这里表现出来的现象看起非常奇怪。直觉地，额外的隐藏层应当让网络能够学到更加复杂的分类函数，然后可以在分类时表现得更好吧。可以肯定的是，事情并没有变差，至少新的层次增加上，在最坏的情形下也就是没有影响5。事情并不是这样子的。",
+  "html": "<p>这里表现出来的现象看起非常奇怪。直觉地，额外的隐藏层应当让网络能够学到更加复杂的分类函数，然后可以在分类时表现得更好吧。可以肯定的是，事情并没有变差，至少新的层次增加上，在最坏的情形下也就是没有影响<a class=\"footnote-ref\" href=\"#fn5\" id=\"fnref5\" role=\"doc-noteref\"><sup>5</sup></a>。事情并不是这样子的。</p>"
+ },
+ {
+  "id": "chapter-5-679e5cc79095",
+  "kind": "p",
+  "text": "那么，应该是怎样的呢？假设额外的隐藏层的确能够在原理上起到作用，问题是我们的学习算法没有发现正确地权值和偏置。那么现在就要好好看看学习算法本身有哪里出了问题，并搞清楚如何改进了。",
+  "html": "<p>那么，应该是怎样的呢？假设额外的隐藏层的确能够在原理上起到作用，问题是我们的学习算法没有发现正确地权值和偏置。那么现在就要好好看看学习算法本身有哪里出了问题，并搞清楚如何改进了。</p>"
+ },
+ {
+  "id": "chapter-5-396d75d46dc1",
+  "kind": "p",
+  "text": "为了获得一些关于这个问题直觉上的洞察，我们可以将网络学到的东西进行可视化。下面，我画出了一部分 [784,30,30,10] 的网络，也就是包含两层各有 30 个隐藏神经元的隐藏层。图中的每个神经元有一个条形统计图，表示这个神经元在网络进行学习时改变的速度。更大的条意味着更快的速度，而小的条则表示变化缓慢。更加准确地说，这些条表示了 每个神经元上的∂C∂b，也就是代价函数关于神经元的偏置更变的速率。回顾第二章，我们看到了这个梯度的数值不仅仅是在学习过程中偏置改变的速度，而且也控制了输入到神经元权重的变量速度。如果没有回想起这些细节也不要担心：目前要记住的就是这些条表示了每个神经元权重和偏置在神经网络学习时的变化速率。",
+  "html": "<p>为了获得一些关于这个问题直觉上的洞察，我们可以将网络学到的东西进行可视化。下面，我画出了一部分 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">[</mo><mn>784</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>10</mn><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math> 的网络，也就是包含两层各有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>30</mn></math> 个隐藏神经元的隐藏层。图中的每个神经元有一个条形统计图，表示这个神经元在网络进行学习时改变的速度。更大的条意味着更快的速度，而小的条则表示变化缓慢。更加准确地说，这些条表示了 每个神经元上的<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><mi>b</mi></mrow></mfrac></math>，也就是代价函数关于神经元的偏置更变的速率。回顾<a href=\"/chapters/2/study#ref-36e3a35fde3d\">第二章</a>，我们看到了这个梯度的数值不仅仅是在学习过程中偏置改变的速度，而且也控制了输入到神经元权重的变量速度。如果没有回想起这些细节也不要担心：目前要记住的就是这些条表示了每个神经元权重和偏置在神经网络学习时的变化速率。</p>"
+ },
+ {
+  "id": "chapter-5-3c224c8960aa",
+  "kind": "p",
+  "text": "为了让图里简单，我只展示出来最上方隐藏层上的 6 个神经元。这里忽略了输入层神经元，因为他们并不包含需要学习的权重或者偏置。同样输出层神经元也忽略了，因为这里我们做的是层层之间的比较，所以比较相同数量的两层更加合理啦。在网络初始化后立即得到训练前期的结果如下6：",
+  "html": "<p>为了让图里简单，我只展示出来最上方隐藏层上的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>6</mn></math> 个神经元。这里忽略了输入层神经元，因为他们并不包含需要学习的权重或者偏置。同样输出层神经元也忽略了，因为这里我们做的是层层之间的比较，所以比较相同数量的两层更加合理啦。在网络初始化后立即得到训练前期的结果如下<a class=\"footnote-ref\" href=\"#fn6\" id=\"fnref6\" role=\"doc-noteref\"><sup>6</sup></a>：</p>"
+ },
+ {
+  "id": "chapter-5-ecf90a8004b9",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 5\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/initial_gradient.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-f30089a3c679",
+  "kind": "p",
+  "text": "该网络是随机初始化的，因此看到了神经元学习的速度差异其实很大。而且，我们可以发现，第二个隐藏层上的条基本上都要比第一个隐藏层上的条要大。所以，在第二个隐藏层的神经元将学习得更加快速。这仅仅是一个巧合么，或者第二个隐藏层的神经元一般情况下都要比第一个隐藏层的神经元学习得更快？ 为了确定我们的猜测，拥有一种全局的方式来比较学习速度会比较有效。我们这里将梯度表示为 δjl=∂C/∂bjl 在第 l 层的第 j 个神经元的梯度。我们可以将 δ1 看做是一个向量其中元素表示第一层隐藏层的学习速度，δ2 则是第二层隐藏层的学习速度。接着使用这些向量的长度作为全局衡量这些隐藏层的学习速度的度量。因此，||δ1|| 就代表第一层隐藏层学习速度，而 ||δ2|| 就代表第二层隐藏层学习速度。 借助这些定义，在和上图同样的配置下，||δ1||=0.07 而 ||δ2||=0.31，所以这就确认了之前的疑惑：在第二层隐藏层的神经元学习速度确实比第一层要快。",
+  "html": "<p>该网络是随机初始化的，因此看到了神经元学习的速度差异其实很大。而且，我们可以发现，第二个隐藏层上的条基本上都要比第一个隐藏层上的条要大。所以，在第二个隐藏层的神经元将学习得更加快速。这仅仅是一个巧合么，或者第二个隐藏层的神经元一般情况下都要比第一个隐藏层的神经元学习得更快？ 为了确定我们的猜测，拥有一种全局的方式来比较学习速度会比较有效。我们这里将梯度表示为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup><mo>=</mo><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 在第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层的第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>j</mi></math> 个神经元的梯度。我们可以将 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mn>1</mn></msup></math> 看做是一个向量其中元素表示第一层隐藏层的学习速度，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mn>2</mn></msup></math> 则是第二层隐藏层的学习速度。接着使用这些向量的长度作为全局衡量这些隐藏层的学习速度的度量。因此，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><msup><mi>δ</mi><mn>1</mn></msup><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo></mrow></math> 就代表第一层隐藏层学习速度，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><msup><mi>δ</mi><mn>2</mn></msup><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo></mrow></math> 就代表第二层隐藏层学习速度。 借助这些定义，在和上图同样的配置下，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><msup><mi>δ</mi><mn>1</mn></msup><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>=</mo><mn>0.07</mn></mrow></math> 而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><msup><mi>δ</mi><mn>2</mn></msup><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>=</mo><mn>0.31</mn></mrow></math>，所以这就确认了之前的疑惑：在第二层隐藏层的神经元学习速度确实比第一层要快。</p>"
+ },
+ {
+  "id": "chapter-5-99d48f507078",
+  "kind": "p",
+  "text": "如果我们添加更多的隐藏层呢？如果我们有三个隐藏层，比如说在一个 [784,30,30,10] 的网络中，那么对应的学习速度就是 0.012,0.060,0.283。这里前面的隐藏层学习速度还是要低于最后的隐藏层。假设我们增加另一个包含 30 个隐藏神经元的隐藏层。那么，对应的学习速度就是：0.003,0.017,0.070,0.285。还是一样的模式：前面的层学习速度低于后面的层。",
+  "html": "<p>如果我们添加更多的隐藏层呢？如果我们有三个隐藏层，比如说在一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">[</mo><mn>784</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>10</mn><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math> 的网络中，那么对应的学习速度就是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>0.012</mn><mo>,</mo><mn>0.060</mn><mo>,</mo><mn>0.283</mn></mrow></math>。这里前面的隐藏层学习速度还是要低于最后的隐藏层。假设我们增加另一个包含 30 个隐藏神经元的隐藏层。那么，对应的学习速度就是：<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>0.003</mn><mo>,</mo><mn>0.017</mn><mo>,</mo><mn>0.070</mn><mo>,</mo><mn>0.285</mn></mrow></math>。还是一样的模式：前面的层学习速度低于后面的层。</p>"
+ },
+ {
+  "id": "chapter-5-ee33258c738c",
+  "kind": "p",
+  "text": "现在我们已经看到了训练开始时的学习速度，这是刚刚初始化之后的情况。那么这个速度会随着训练的推移发生什么样的变化呢？让我们看看只有两个隐藏层。学习速度变化如下：",
+  "html": "<p>现在我们已经看到了训练开始时的学习速度，这是刚刚初始化之后的情况。那么这个速度会随着训练的推移发生什么样的变化呢？让我们看看只有两个隐藏层。学习速度变化如下：</p>"
+ },
+ {
+  "id": "chapter-5-d29b61f04638",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 6\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/training_speed_2_layers.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-6e7e7d2beb90",
+  "kind": "p",
+  "text": "为了产生这些结果，我在 1000 个训练图像上进行了 500 轮 batch 梯度下降。这和我们通常训练方式还是不同的 —— 我没有使用 minibatch，仅仅使用了 1000 个训练图像，而不是全部的 50,000 幅图。我并不是想做点新鲜的尝试，或者蒙蔽你们的双眼，但因为使用 minibatch 随机梯度下降会在结果中带来更多的噪声（尽管在平均噪声的时候结果很相似）。使用我已经确定的参数可以对结果进行平滑，这样我们可以看清楚真正的情况是怎样的。 如图所示，两层在开始时就有着不同的速度。然后两层的学习速度在触底前迅速下落。在最后，我们发现第一层的学习速度变得比第二层更慢了。",
+  "html": "<p>为了产生这些结果，我在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1000</mn></math> 个训练图像上进行了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>500</mn></math> 轮 batch 梯度下降。这和我们通常训练方式还是不同的 —— 我没有使用 minibatch，仅仅使用了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1000</mn></math> 个训练图像，而不是全部的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>50</mn><mo>,</mo><mn>000</mn></mrow></math> 幅图。我并不是想做点新鲜的尝试，或者蒙蔽你们的双眼，但因为使用 minibatch 随机梯度下降会在结果中带来更多的噪声（尽管在平均噪声的时候结果很相似）。使用我已经确定的参数可以对结果进行平滑，这样我们可以看清楚真正的情况是怎样的。 如图所示，两层在开始时就有着不同的速度。然后两层的学习速度在触底前迅速下落。在最后，我们发现第一层的学习速度变得比第二层更慢了。</p>"
+ },
+ {
+  "id": "chapter-5-47f3c66bbd21",
+  "kind": "p",
+  "text": "那么更加复杂的网络是什么情况呢？这里是一个类似的实验，但是这次有三个隐藏层（[784,30,30,30,10]）：",
+  "html": "<p>那么更加复杂的网络是什么情况呢？这里是一个类似的实验，但是这次有三个隐藏层（<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">[</mo><mn>784</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>10</mn><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>）：</p>"
+ },
+ {
+  "id": "chapter-5-4fd35ab70980",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 7\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/training_speed_3_layers.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-8e9c5ca6b434",
+  "kind": "p",
+  "text": "同样，前面的隐藏层要比后面的隐藏层学习的更慢。最后一个实验，就是增加第四个隐藏层（[784,30,30,30,30,10]），看看这里会发生什么：",
+  "html": "<p>同样，前面的隐藏层要比后面的隐藏层学习的更慢。最后一个实验，就是增加第四个隐藏层（<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">[</mo><mn>784</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>10</mn><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>），看看这里会发生什么：</p>"
+ },
+ {
+  "id": "chapter-5-58dbe3bc8322",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 8\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/training_speed_4_layers.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-1fcd1bfbaaa0",
+  "kind": "p",
+  "text": "同样的情况出现了，前面的隐藏层的学习速度要低于后面的隐藏层。这里，第一层的学习速度和最后一层要差了两个数量级，也就是比第四层慢了 100 倍。难怪我们之前在训练这些网络的时候遇到了大麻烦！",
+  "html": "<p>同样的情况出现了，前面的隐藏层的学习速度要低于后面的隐藏层。这里，第一层的学习速度和最后一层要差了两个数量级，也就是比第四层慢了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>100</mn></math> 倍。难怪我们之前在训练这些网络的时候遇到了大麻烦！</p>"
+ },
+ {
+  "id": "chapter-5-704a6c240058",
+  "kind": "p",
+  "text": "现在我们已经有了一项重要的观察结果：至少在某些深度神经网络中，在我们在隐藏层反向传播的时候梯度倾向于变小。这意味着在前面的隐藏层中的神经元学习速度要慢于后面的隐藏层。这儿我们只在一个网络中发现了这个现象，其实在多数的神经网络中存在着更加根本的导致这个现象出现的原因。这个现象也被称作是消失的梯度问题7。",
+  "html": "<p>现在我们已经有了一项重要的观察结果：至少在某些深度神经网络中，在我们在隐藏层反向传播的时候梯度倾向于变小。这意味着在前面的隐藏层中的神经元学习速度要慢于后面的隐藏层。这儿我们只在一个网络中发现了这个现象，其实在多数的神经网络中存在着更加根本的导致这个现象出现的原因。这个现象也被称作是<strong>消失的梯度问题</strong><a class=\"footnote-ref\" href=\"#fn7\" id=\"fnref7\" role=\"doc-noteref\"><sup>7</sup></a>。</p>"
+ },
+ {
+  "id": "chapter-5-6cd53fc820fa",
+  "kind": "p",
+  "text": "为何消失的梯度问题会出现呢？我们可以通过什么方式避免它？还有在训练深度神经网络时如何处理好这个问题？实际上，这个问题是可以避免的，尽管替代方法并不是那么有效，同样会产生问题 —— 在前面的层中的梯度会变得非常大！这也叫做激增的梯度问题，这也没比消失的梯度问题更好处理。更加一般地说，在深度神经网络中的梯度是不稳定的，在前面的层中或会消失，或会激增。这种不稳定性才是深度神经网络中基于梯度学习的根本问题。这就是我们需要理解的东西，如果可能的话，采取合理的步骤措施解决问题。",
+  "html": "<p>为何消失的梯度问题会出现呢？我们可以通过什么方式避免它？还有在训练深度神经网络时如何处理好这个问题？实际上，这个问题是可以避免的，尽管替代方法并不是那么有效，同样会产生问题 —— 在前面的层中的梯度会变得非常大！这也叫做<strong>激增的梯度问题</strong>，这也没比消失的梯度问题更好处理。更加一般地说，在深度神经网络中的梯度是<strong>不稳定</strong>的，在前面的层中或会消失，或会激增。这种不稳定性才是深度神经网络中基于梯度学习的根本问题。这就是我们需要理解的东西，如果可能的话，采取合理的步骤措施解决问题。</p>"
+ },
+ {
+  "id": "chapter-5-709565aeaa4c",
+  "kind": "p",
+  "text": "一种有关消失的（不稳定的）梯度的看法是确定这是否确实是一个问题。此刻我们暂时转换到另一个话题，假设我们正要数值优化一个一元的函数 f(x)。如果其导数 f′(x) 很小，这难道不是一个好消息么？是不是意味着我们已经接近极值点了？同样的方式，在深度神经网络中前面隐藏层的小的梯度是不是表示我们不需要对权重和偏置做太多调整了？",
+  "html": "<p>一种有关消失的（不稳定的）梯度的看法是确定这是否确实是一个问题。此刻我们暂时转换到另一个话题，假设我们正要数值优化一个一元的函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。如果其导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>f</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 很小，这难道不是一个好消息么？是不是意味着我们已经接近极值点了？同样的方式，在深度神经网络中前面隐藏层的小的梯度是不是表示我们不需要对权重和偏置做太多调整了？</p>"
+ },
+ {
+  "id": "chapter-5-f70e2ae5ede7",
+  "kind": "p",
+  "text": "当然，实际情况并不是这样的。想想我们随机初始网络中的权重和偏置。在面对任意的一种任务，单单使用随机初始的值就能够获得一个较好的结果是太天真了。具体讲，看看 MNIST 问题的网络中第一层的权重。随机初始化意味着第一层丢失了输入图像的几乎所有信息。即使后面的层能够获得充分的训练，这些层也会因为没有充分的信息而很难识别出输入的图像。因此，在第一层不进行学习的尝试是不可能的。如果我们接着去训练深度神经网络，我们需要弄清楚如何解决消失的梯度问题。",
+  "html": "<p>当然，实际情况并不是这样的。想想我们随机初始网络中的权重和偏置。在面对任意的一种任务，单单使用随机初始的值就能够获得一个较好的结果是太天真了。具体讲，看看 MNIST 问题的网络中第一层的权重。随机初始化意味着第一层丢失了输入图像的几乎所有信息。即使后面的层能够获得充分的训练，这些层也会因为没有充分的信息而很难识别出输入的图像。因此，在第一层不进行学习的尝试是不可能的。如果我们接着去训练深度神经网络，我们需要弄清楚如何解决消失的梯度问题。</p>"
+ },
+ {
+  "id": "chapter-5-0eea372431ec",
+  "kind": "section",
+  "text": "什么导致了消失的梯度问题？深度神经网络中的梯度不稳定性",
+  "html": "<h3 id=\"什么导致了消失的梯度问题深度神经网络中的梯度不稳定性\">什么导致了消失的梯度问题？深度神经网络中的梯度不稳定性</h3>"
+ },
+ {
+  "id": "chapter-5-f3cc226dadac",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-05443cef91ec\"></span></p>"
+ },
+ {
+  "id": "chapter-5-79dfbac9e4e3",
+  "kind": "p",
+  "text": "为了弄清楚为何会出现消失的梯度，来看看一个极简单的深度神经网络：每一层都只有一个单一的神经元。下图就是有三层隐藏层的神经网络：",
+  "html": "<p>为了弄清楚为何会出现消失的梯度，来看看一个极简单的深度神经网络：每一层都只有一个单一的神经元。下图就是有三层隐藏层的神经网络：</p>"
+ },
+ {
+  "id": "chapter-5-427d786fe789",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 9\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/tikz37.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-a92ee6675b72",
+  "kind": "p",
+  "text": "这里，w1,w2,… 是权重，而 b1,b2,… 是偏置，C 则是某个代价函数。回顾一下，从第 j 个神经元的输出 aj=σ(zj)，其中 σ 是通常的 S 型激活函数，而 zj=wj*aj−1+bj 是神经元的带权输入。我已经在最后表示出了代价函数 C 来强调代价是网络输出 a4 的函数：如果实际输出越接近目标输出，那么代价会变低；相反则会变高。",
+  "html": "<p>这里，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>w</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow></math> 是权重，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>,</mo><msub><mi>b</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow></math> 是偏置，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 则是某个代价函数。回顾一下，从第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>j</mi></math> 个神经元的输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>a</mi><mi>j</mi></msub><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math> 是通常的 <a href=\"/chapters/1/study#anchor-ch1-sigmoid\">S 型激活函数</a>，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>=</mo><msub><mi>w</mi><mi>j</mi></msub><mo>*</mo><msub><mi>a</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub></mrow></math> 是神经元的带权输入。我已经在最后表示出了代价函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 来强调代价是网络输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>a</mi><mn>4</mn></msub></math> 的函数：如果实际输出越接近目标输出，那么代价会变低；相反则会变高。</p>"
+ },
+ {
+  "id": "chapter-5-f265a10820cd",
+  "kind": "p",
+  "text": "现在我们要来研究一下关联于第一个隐藏神经元梯度 ∂C/∂b1。我们将会计算出 ∂C/∂b1 的表达式，通过研究表达式来理解消失的梯度发生的原因。",
+  "html": "<p>现在我们要来研究一下关联于第一个隐藏神经元梯度 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math>。我们将会计算出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 的表达式，通过研究表达式来理解消失的梯度发生的原因。</p>"
+ },
+ {
+  "id": "chapter-5-6fb728aa72a8",
+  "kind": "p",
+  "text": "开始就简单地给出 ∂C/∂b1 的表达式。初看起来有点复杂，但是其结构是相当简单的，我一会儿会解释。下图给出了具体的表达式：",
+  "html": "<p>开始就简单地给出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 的表达式。初看起来有点复杂，但是其结构是相当简单的，我一会儿会解释。下图给出了具体的表达式：</p>"
+ },
+ {
+  "id": "chapter-5-bdb5049b4292",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 10\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/tikz38.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-5ff138baf8f7",
+  "kind": "p",
+  "text": "表达式结构如下：对每个神经元有一个 σ′(zj) 项；对每个权重有一个 wj 项；还有一个 ∂C/∂a4 项，表示最后的代价函数。注意，我已经将表达式中的每个项置于了对应的位置。所以网络本身就是表达式的解读。",
+  "html": "<p>表达式结构如下：对每个神经元有一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 项；对每个权重有一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mi>j</mi></msub></math> 项；还有一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>a</mi><mn>4</mn></msub></mrow></math> 项，表示最后的代价函数。注意，我已经将表达式中的每个项置于了对应的位置。所以网络本身就是表达式的解读。</p>"
+ },
+ {
+  "id": "chapter-5-5c087b965018",
+  "kind": "p",
+  "text": "你可以直接认可这个表达式，直接跳到该表达式如何关联于小时的梯度问题的。这对理解没有影响，因为实际上上面的表达式只是前面对于反向传播的讨论的特例。但是也包含了一个表达式正确的解释，所以去看看那个解释也是很有趣的（也可能更有启发性吧）。",
+  "html": "<p>你可以直接认可这个表达式，直接跳到该表达式如何关联于小时的梯度问题的。这对理解没有影响，因为实际上上面的表达式只是前面对于反向传播的讨论的特例。但是也包含了一个表达式正确的解释，所以去看看那个解释也是很有趣的（也可能更有启发性吧）。</p>"
+ },
+ {
+  "id": "chapter-5-490a4f87614a",
+  "kind": "p",
+  "text": "假设我们对偏置 b1 进行了微小的调整 Δb1。这会导致网络中剩下的元素一系列的变化。首先会对第一个隐藏元输出产生一个 Δa1 的变化。这样就会导致第二个神经元的带权输入产生 Δz2 的变化。从第二个神经元输出随之发生 Δa2 的变化。以此类推，最终会对代价函数产生 ΔC 的变化。这里我们有：",
+  "html": "<p>假设我们对偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>b</mi><mn>1</mn></msub></math> 进行了微小的调整 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math>。这会导致网络中剩下的元素一系列的变化。首先会对第一个隐藏元输出产生一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>a</mi><mn>1</mn></msub></mrow></math> 的变化。这样就会导致第二个神经元的带权输入产生 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>z</mi><mn>2</mn></msub></mrow></math> 的变化。从第二个神经元输出随之发生 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>a</mi><mn>2</mn></msub></mrow></math> 的变化。以此类推，最终会对代价函数产生 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><mi>C</mi></mrow></math> 的变化。这里我们有：</p>"
+ },
+ {
+  "id": "chapter-5-41bfcd96ff7e",
+  "kind": "p",
+  "text": "∂C∂b1≈ΔCΔb1(114)",
+  "html": "<p><span id=\"ref-327cac60258d\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></mfrac><mo>≈</mo><mfrac><mrow><mi mathvariant=\"normal\">Δ</mi><mi>C</mi></mrow><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(114)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-f30a2a30b465",
+  "kind": "p",
+  "text": "这表示我们可以通过仔细追踪每一步的影响来搞清楚 ∂C/∂b1 的表达式。",
+  "html": "<p>这表示我们可以通过仔细追踪每一步的影响来搞清楚 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 的表达式。</p>"
+ },
+ {
+  "id": "chapter-5-d867008ba840",
+  "kind": "p",
+  "text": "现在我们看看 Δb1 如何影响第一个神经元的输出 a1 的。我们有 a1=σ(z1)=σ(w1a0+b1)，所以有",
+  "html": "<p>现在我们看看 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 如何影响第一个神经元的输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>a</mi><mn>1</mn></msub></math> 的。我们有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，所以有</p>"
+ },
+ {
+  "id": "chapter-5-bdbff0891642",
+  "kind": "p",
+  "text": "Δa1≈∂σ(w1a0+b1)∂b1Δb1(115)",
+  "html": "<p><span id=\"ref-2af40a6bac7b\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>a</mi><mn>1</mn></msub><mo>≈</mo><mfrac><mrow><mi>∂</mi><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow><mrow><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(115)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-20bc1575138a",
+  "kind": "p",
+  "text": "=σ′(z1)Δb1(116)",
+  "html": "<p><span id=\"ref-f75bb46dad13\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(116)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-d82191bf33b7",
+  "kind": "p",
+  "text": "σ′(z1) 这项看起很熟悉：其实是我们上面关于 ∂C/∂b1 的表达式的第一项。直觉上看，这项将偏置的改变 Δb1 转化成了输出的变化 Δa1。Δa1 随之又影响了带权输入 z2=w2*a1+b2:",
+  "html": "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 这项看起很熟悉：其实是我们上面关于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 的表达式的第一项。直觉上看，这项将偏置的改变 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 转化成了输出的变化 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>a</mi><mn>1</mn></msub></mrow></math>。<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>a</mi><mn>1</mn></msub></mrow></math> 随之又影响了带权输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><mo>*</mo><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow></math>:</p>"
+ },
+ {
+  "id": "chapter-5-83650741ff5d",
+  "kind": "p",
+  "text": "Δz2≈∂z2∂a1Δa1(117)",
+  "html": "<p><span id=\"ref-74d71c59bdbd\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>z</mi><mn>2</mn></msub><mo>≈</mo><mfrac><mrow><mi>∂</mi><msub><mi>z</mi><mn>2</mn></msub></mrow><mrow><mi>∂</mi><msub><mi>a</mi><mn>1</mn></msub></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msub><mi>a</mi><mn>1</mn></msub><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(117)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-74a49275b25f",
+  "kind": "p",
+  "text": "=w2Δa1(118)",
+  "html": "<p><span id=\"ref-a856901f174d\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><mi mathvariant=\"normal\">Δ</mi><msub><mi>a</mi><mn>1</mn></msub><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(118)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-6df0b322bfcb",
+  "kind": "p",
+  "text": "将 Δz2 和 Δa1 的表达式组合起来，我们可以看到偏置 b1 中的改变如何通过网络传输影响到 z2的：",
+  "html": "<p>将 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>z</mi><mn>2</mn></msub></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>a</mi><mn>1</mn></msub></mrow></math> 的表达式组合起来，我们可以看到偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>b</mi><mn>1</mn></msub></math> 中的改变如何通过网络传输影响到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>z</mi><mn>2</mn></msub></math>的：</p>"
+ },
+ {
+  "id": "chapter-5-b31a08fb7674",
+  "kind": "p",
+  "text": "Δz2≈σ′(z1)w2Δb1(119)",
+  "html": "<p><span id=\"ref-dcf6a30fa20e\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>z</mi><mn>2</mn></msub><mo>≈</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><msub><mi>w</mi><mn>2</mn></msub><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(119)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-bb1ed4b110bd",
+  "kind": "p",
+  "text": "现在，又能看到类似的结果了：我们得到了在表达式 ∂C/∂b1 的前面两项。",
+  "html": "<p>现在，又能看到类似的结果了：我们得到了在表达式 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 的前面两项。</p>"
+ },
+ {
+  "id": "chapter-5-6acb18de9e2b",
+  "kind": "p",
+  "text": "以此类推下去，跟踪传播改变的路径就可以完成。在每个神经元，我们都会选择一个 σ′(zj) 的项，然后在每个权重我们选择出一个 wj 项。最终的结果就是代价函数中变化 ΔC 的相关于偏置 Δb1 的表达式：",
+  "html": "<p>以此类推下去，跟踪传播改变的路径就可以完成。在每个神经元，我们都会选择一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 的项，然后在每个权重我们选择出一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mi>j</mi></msub></math> 项。最终的结果就是代价函数中变化 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><mi>C</mi></mrow></math> 的相关于偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 的表达式：</p>"
+ },
+ {
+  "id": "chapter-5-df728192a12f",
+  "kind": "p",
+  "text": "ΔC≈σ′(z1)w2σ′(z2)…σ′(z4)∂C∂a4Δb1(120)",
+  "html": "<p><span id=\"ref-2c6d9cc3aa69\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><mi>C</mi><mo>≈</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>…</mi><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>4</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msub><mi>a</mi><mn>4</mn></msub></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(120)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-4c491f427a07",
+  "kind": "p",
+  "text": "除以 Δb1，我们的确得到了梯度的表达式：",
+  "html": "<p>除以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math>，我们的确得到了梯度的表达式：</p>"
+ },
+ {
+  "id": "chapter-5-9ac980ff25c0",
+  "kind": "p",
+  "text": "∂C∂b1=σ′(z1)w2σ′(z2)…σ′(z4)∂C∂a4(121)",
+  "html": "<p><span id=\"ref-da2d0f7ce526\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>…</mi><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>4</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msub><mi>a</mi><mn>4</mn></msub></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(121)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-88e1a8caec85",
+  "kind": "p",
+  "text": "为何出现梯度消失： 现在把梯度的整个表达式写下来：",
+  "html": "<p><strong>为何出现梯度消失：</strong> 现在把梯度的整个表达式写下来：</p>"
+ },
+ {
+  "id": "chapter-5-bf1bfac8bd98",
+  "kind": "p",
+  "text": "∂C∂b1=σ′(z1)w2σ′(z2)w3σ′(z3)w4σ′(z4)∂C∂a4(122)",
+  "html": "<p><span id=\"ref-8f9da23e7938\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"0.167em\"></mspace><msub><mi>w</mi><mn>2</mn></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>2</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"0.167em\"></mspace><msub><mi>w</mi><mn>3</mn></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>3</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"0.167em\"></mspace><msub><mi>w</mi><mn>4</mn></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mn>4</mn></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"0.167em\"></mspace><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msub><mi>a</mi><mn>4</mn></msub></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(122)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-db93e171e086",
+  "kind": "p",
+  "text": "除了最后一项，该表达式是一系列形如 wjσ′(zj) 的乘积。为了理解每个项的行为，先看看下面的sigmoid 函数导数的图像：",
+  "html": "<p>除了最后一项，该表达式是一系列形如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mi>j</mi></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 的乘积。为了理解每个项的行为，先看看下面的sigmoid 函数导数的图像：</p>"
+ },
+ {
+  "id": "chapter-5-fd57bf2e436d",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 11\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/sigmoid_prime_graph.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-e0d26acce4f7",
+  "kind": "p",
+  "text": "该导数在 σ′(0)=1/4 时达到最高。现在，如果我们使用标准方法来初始化网络中的权重，那么会使用一个均值为 0 标准差为 1 的高斯分布。因此所有的权重通常会满足 |wj|<1。有了这些信息，我们发现会有 wjσ′(zj)<1/4。并且在我们进行了所有这些项的乘积时，最终结果肯定会指数级下降：项越多，乘积的下降的越快。**这里我们敏锐地嗅到了消失的梯度问题的合理解释。",
+  "html": "<p>该导数在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>0</mn><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math> 时达到最高。现在，如果我们使用标准方法来初始化网络中的权重，那么会使用一个均值为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math> 标准差为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1</mn></math> 的高斯分布。因此所有的权重通常会满足 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><msub><mi>w</mi><mi>j</mi></msub><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>&lt;</mo><mn>1</mn></mrow></math>。有了这些信息，我们发现会有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mi>j</mi></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>。并且在我们进行了所有这些项的乘积时，最终结果肯定会指数级下降：项越多，乘积的下降的越快。**这里我们敏锐地嗅到了消失的梯度问题的合理解释。</p>"
+ },
+ {
+  "id": "chapter-5-b56fd1df681b",
+  "kind": "p",
+  "text": "更明白一点，我们比较一下 ∂C/∂b1 和一个更后面一些的偏置的梯度，不妨设为 ∂C/∂b3。当然，我们还没有显式地给出这个表达式，但是计算的方式是一样的。",
+  "html": "<p>更明白一点，我们比较一下 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 和一个更后面一些的偏置的梯度，不妨设为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>3</mn></msub></mrow></math>。当然，我们还没有显式地给出这个表达式，但是计算的方式是一样的。</p>"
+ },
+ {
+  "id": "chapter-5-4bd2ed286878",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 12\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/tikz39.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-352b8c269ba3",
+  "kind": "p",
+  "text": "两个表示式有很多相同的项。但是 ∂C/∂b1 还多包含了两个项。由于这些项都是 <1/4 的。所以 ∂C/∂b1 会是 ∂C/∂b3 的 1/16 或者更小。这其实就是消失的梯度出现的本质原因了。",
+  "html": "<p>两个表示式有很多相同的项。但是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 还多包含了两个项。由于这些项都是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math> 的。所以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>1</mn></msub></mrow></math> 会是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>b</mi><mn>3</mn></msub></mrow></math> 的 1/16 或者更小。这其实就是消失的梯度出现的本质原因了。</p>"
+ },
+ {
+  "id": "chapter-5-12b90448fb7a",
+  "kind": "p",
+  "text": "当然，这里并非严格的关于消失的梯度微调的证明而是一个不太正式的论断。还有一些可能的产生原因了。特别地，我们想要知道权重 wj 在训练中是否会增长。如果会，项 wjσ′(zj) 会不会不在满足之前 wjσ′(zj)<1/4 的约束。事实上，如果项变得很大——超过 1，那么我们将不再遇到消失的梯度问题。实际上，这时候梯度会在我们反向传播 的时候发生指数级地增长。也就是说，我们遇到了梯度激增的问题。\n梯度激增问题： 现在看看梯度激增如何出现的把。这里的例子可能不是那么自然：固定网络中的参数，来确保产生激增的梯度。但是即使是不自然，也是包含了确定会产生爆炸梯度（而非假设的可能）的特质的。",
+  "html": "<p>当然，这里并非严格的关于消失的梯度微调的证明而是一个不太正式的论断。还有一些可能的产生原因了。特别地，我们想要知道权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mi>j</mi></msub></math> 在训练中是否会增长。如果会，项 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mi>j</mi></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 会不会不在满足之前 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mi>j</mi></msub><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math> 的约束。事实上，如果项变得很大——超过 1，那么我们将不再遇到消失的梯度问题。实际上，这时候梯度会在我们反向传播 的时候发生指数级地增长。也就是说，我们遇到了梯度激增的问题。<br/>\n<strong>梯度激增问题：</strong> 现在看看梯度激增如何出现的把。这里的例子可能不是那么自然：固定网络中的参数，来确保产生激增的梯度。但是即使是不自然，也是包含了确定会产生爆炸梯度（而非假设的可能）的特质的。</p>"
+ },
+ {
+  "id": "chapter-5-af2c872ba8ac",
+  "kind": "p",
+  "text": "共两个步骤：首先，我们将网络的权重设置得很大，比如 w1=w2=w3=w4=100。然后，我们选择偏置使得 σ′(zj) 项不会太小。这是很容易实现的：方法就是选择偏置来保证每个神经元的带权输入是 zj=0（这样 sigma′(zj)=1/4）。比如说，我们希望 z1=w1*a0+b1。我们只要把 b1=−100*a0 即可。我们使用同样的方法来获得其他的偏置。这样我们可以发现所有的项 wj*σ′(zj) 都等于 100*1/4=25。最终，我们就获得了激增的梯度。\n不稳定的梯度问题： 根本的问题其实并非是消失的梯度问题或者激增的梯度问题，而是在前面的层上的梯度是来自后面的层上项的乘积。当存在过多的层次时，就出现了内在本质上的不稳定场景。唯一让所有层都接近相同的学习速度的方式是所有这些项的乘积都能得到一种平衡。如果没有某种机制或者更加本质的保证来达成平衡，那网络就很容易不稳定了。简而言之，真实的问题就是神经网络受限于不稳定梯度的问题。所以，如果我们使用标准的基于梯度的学习算法，在网络中的不同层会出现按照不同学习速度学习的情况。",
+  "html": "<p>共两个步骤：首先，我们将网络的权重设置得很大，比如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><msub><mi>w</mi><mn>3</mn></msub><mo>=</mo><msub><mi>w</mi><mn>4</mn></msub><mo>=</mo><mn>100</mn></mrow></math>。然后，我们选择偏置使得 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 项不会太小。这是很容易实现的：方法就是选择偏置来保证每个神经元的带权输入是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow></math>（这样 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mi>i</mi><mi>g</mi><mi>m</mi><msup><mi>a</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>）。比如说，我们希望 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mo>*</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub></mrow></math>。我们只要把 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mi>−</mi><mn>100</mn><mo>*</mo><msub><mi>a</mi><mn>0</mn></msub></mrow></math> 即可。我们使用同样的方法来获得其他的偏置。这样我们可以发现所有的项 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>*</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>z</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 都等于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>100</mn><mo>*</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>=</mo><mn>25</mn></mrow></math>。最终，我们就获得了激增的梯度。<br/>\n<strong>不稳定的梯度问题：</strong> 根本的问题其实并非是消失的梯度问题或者激增的梯度问题，而是在前面的层上的梯度是来自后面的层上项的乘积。当存在过多的层次时，就出现了内在本质上的不稳定场景。唯一让所有层都接近相同的学习速度的方式是所有这些项的乘积都能得到一种平衡。如果没有某种机制或者更加本质的保证来达成平衡，那网络就很容易不稳定了。简而言之，真实的问题就是神经网络受限于<strong>不稳定梯度的问题</strong>。所以，如果我们使用标准的基于梯度的学习算法，在网络中的不同层会出现按照不同学习速度学习的情况。</p>"
+ },
+ {
+  "id": "chapter-5-eace690efe9b",
+  "kind": "h3",
+  "text": "练习",
+  "html": "<h4 class=\"unnumbered\" id=\"练习\">练习</h4>"
+ },
+ {
+  "id": "chapter-5-7dbfa8fab151",
+  "kind": "ul",
+  "text": "\n在我们对于消失的梯度问题讨论中，使用了 |σ′(z)|<1/4 这个结论。假设我们使用一个不同的激活函数，其导数值是非常大的。这会帮助我们避免不稳定梯度的问题么？\n",
+  "html": "<ul>\n<li><p>在我们对于消失的梯度问题讨论中，使用了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math> 这个结论。假设我们使用一个不同的激活函数，其导数值是非常大的。这会帮助我们避免不稳定梯度的问题么？</p></li>\n</ul>"
+ },
+ {
+  "id": "chapter-5-1563627e9f60",
+  "kind": "p",
+  "text": "消失的梯度问题普遍存在： 我们已经看到了在神经网络的前面的层中梯度可能会消失也可能会爆炸。实际上，在使用 sigmoid 神经元时，梯度通常会消失。为什么？再看看表达式 |wσ′(z)|。为了避免消失的梯度问题，我们需要 |wσ′(z)|>=1。你可能会认为如果 w 很大的时候很容易达成。但是这比看起来还是困难很多。原因在于，σ′(z) 项同样依赖于 w：σ′(z)=σ′(w*a+b)，其中 a 是输入的激活函数。所以我们在让 w 变大时，需要同时不让 σ′(wa+b) 变小。这将是很大的限制了。原因在于我们让 w 变大，也会使得 wa+b 变得非常大。看看 σ′ 的图，这会让我们走到 σ′ 的两翼，这里会去到很小的值。唯一避免发生这个情况的方式是，如果输入激活函数掉入相当狭窄的范围内（这个量化的解释在下面第一个问题中进行）。有时候，有可能会出现。但是一般不大会发生。所以一般情况下，会遇到消失的梯度。",
+  "html": "<p><strong>消失的梯度问题普遍存在：</strong> 我们已经看到了在神经网络的前面的层中梯度可能会消失也可能会爆炸。实际上，在使用 sigmoid 神经元时，梯度通常会消失。为什么？再看看表达式 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">|</mo></mrow></math>。为了避免消失的梯度问题，我们需要 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>&gt;</mo><mo>=</mo><mn>1</mn></mrow></math>。你可能会认为如果 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 很大的时候很容易达成。但是这比看起来还是困难很多。原因在于，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 项同样依赖于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math>：<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mo>*</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi></math> 是输入的激活函数。所以我们在让 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 变大时，需要同时不让 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mi>a</mi><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 变小。这将是很大的限制了。原因在于我们让 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 变大，也会使得 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>w</mi><mi>a</mi><mo>+</mo><mi>b</mi></mrow></math> 变得非常大。看看 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>σ</mi><mo>′</mo></msup></math> 的图，这会让我们走到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>σ</mi><mo>′</mo></msup></math> 的两翼，这里会去到很小的值。唯一避免发生这个情况的方式是，如果输入激活函数掉入相当狭窄的范围内（这个量化的解释在下面第一个问题中进行）。有时候，有可能会出现。但是一般不大会发生。所以一般情况下，会遇到消失的梯度。</p>"
+ },
+ {
+  "id": "chapter-5-0a95d53e2311",
+  "kind": "h3",
+  "text": "问题",
+  "html": "<h4 class=\"unnumbered\" id=\"问题\">问题</h4>"
+ },
+ {
+  "id": "chapter-5-24808a0d8bb5",
+  "kind": "ul",
+  "text": "\n考虑乘积 |wσ′(wa+b)|。假设有 |wσ′(wa+b)|>=1。（1）这种情况只有在 |w|>=4 的时候才会出现。（2）假设 |w|>=4，考虑那些满足 |wσ′(wa+b)|>=1 的输入激活 a 集合。证明：满足上述条件的该集合能够充满一个不超过 2|w|ln⁡(|w|(1+1−4/|w|)2−1) 宽度的区间。（3）数值上说明上述表达式在 |w|=6.9 时候取得最高值约 0.45。所以即使每个条件都满足，我们仍然有一个狭窄的输入激活区间，这样来避免消失的梯度问题。\n幺神经元： 考虑一个单一输入的神经元，x，对应的权重 w1，偏差 b，输出上的权重 w2。证明，通过合理选择权重和偏差，我们可以确保 w2σ(w1*x+b)=x 其中x∈[0,1]。这样的神经元可用来作为幺元使用，输出和输入相同（成比例）。提示：可以重写 x=1/2+Δ，可以假设 w1 很小，和在 w1*Δ 使用泰勒级数展开。\n",
+  "html": "<ul>\n<li><p>考虑乘积 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mi>a</mi><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">|</mo></mrow></math>。假设有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mi>a</mi><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>&gt;</mo><mo>=</mo><mn>1</mn></mrow></math>。（1）这种情况只有在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>&gt;</mo><mo>=</mo><mn>4</mn></mrow></math> 的时候才会出现。（2）假设 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>&gt;</mo><mo>=</mo><mn>4</mn></mrow></math>，考虑那些满足 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mi>a</mi><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><mo>&gt;</mo><mo>=</mo><mn>1</mn></mrow></math> 的输入激活 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi></math> 集合。证明：满足上述条件的该集合能够充满一个不超过 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mn>2</mn><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><mo form=\"prefix\" stretchy=\"false\">|</mo></mrow></mfrac><mrow><mi mathvariant=\"normal\">ln</mi><mo>⁡</mo></mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mfrac><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mn>4</mn><mi>/</mi><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><mo form=\"prefix\" stretchy=\"false\">|</mo></mrow></msqrt><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow><mn>2</mn></mfrac><mo>−</mo><mn>1</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 宽度的区间。（3）数值上说明上述表达式在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>w</mi><mo form=\"prefix\" stretchy=\"false\">|</mo><mspace width=\"0.222em\"></mspace><mo>=</mo><mn>6.9</mn></mrow></math> 时候取得最高值约 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0.45</mn></math>。所以即使每个条件都满足，我们仍然有一个狭窄的输入激活区间，这样来避免消失的梯度问题。</p></li>\n<li><p><strong>幺神经元：</strong><span id=\"ref-b9ff4c60e21c\"></span> 考虑一个单一输入的神经元，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>，对应的权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>1</mn></msub></math>，偏差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math>，输出上的权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>2</mn></msub></math>。证明，通过合理选择权重和偏差，我们可以确保 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>2</mn></msub><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>w</mi><mn>1</mn></msub><mo>*</mo><mi>x</mi><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"0.222em\"></mspace><mo>=</mo><mi>x</mi></mrow></math> 其中<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>∈</mo><mo form=\"prefix\" stretchy=\"false\">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>。这样的神经元可用来作为幺元使用，输出和输入相同（成比例）。<strong>提示：可以重写 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi mathvariant=\"normal\">Δ</mi></mrow></math>，可以假设 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mn>1</mn></msub></math> 很小，和在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>*</mo><mi mathvariant=\"normal\">Δ</mi></mrow></math> 使用泰勒级数展开</strong>。</p></li>\n</ul>"
+ },
+ {
+  "id": "chapter-5-6bda9b8103c4",
+  "kind": "section",
+  "text": "在更加复杂网络中的不稳定梯度",
+  "html": "<h3 id=\"在更加复杂网络中的不稳定梯度\">在更加复杂网络中的不稳定梯度</h3>"
+ },
+ {
+  "id": "chapter-5-32e907ff32c5",
+  "kind": "p",
+  "text": "现在已经研究了简单的网络，每一层只包含一个神经元。那么那些每层包含很多神经元的更加复杂的深度网络呢？",
+  "html": "<p>现在已经研究了简单的网络，每一层只包含一个神经元。那么那些每层包含很多神经元的更加复杂的深度网络呢？</p>"
+ },
+ {
+  "id": "chapter-5-31e01843f0ad",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 5 章插图 13\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch5/tikz40.png\"/></p>"
+ },
+ {
+  "id": "chapter-5-93415806efce",
+  "kind": "p",
+  "text": "实际上，在这样的神经网络中，同样的情况也会发生。在前面关于反向传播的章节中，我们看到了在一个共 L 层的第 l 层的梯度：",
+  "html": "<p>实际上，在这样的神经网络中，同样的情况也会发生。在前面关于反向传播的章节中，我们看到了在一个共 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>L</mi></math> 层的第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层的梯度：</p>"
+ },
+ {
+  "id": "chapter-5-2ff4ecfe98cd",
+  "kind": "p",
+  "text": "δl=Σ′(zl)(wl+1)TΣ′(zl+1)(wl+2)T…Σ′(zL)∇aC(124)",
+  "html": "<p><span id=\"ref-93bc5597c196\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>l</mi></msup><mo>=</mo><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>2</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><mi>…</mi><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>L</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(124)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-5-0403d2e1253c",
+  "kind": "p",
+  "text": "这里 Σ′(zl) 是一个对角矩阵，每个元素是对第 l 层的带权输入 σ′(z)。而 wl 是对不同层的权值矩阵。∇aC 是对每个输出激活的偏导数向量。",
+  "html": "<p>这里 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 是一个对角矩阵，每个元素是对第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层的带权输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mi>l</mi></msup></math> 是对不同层的权值矩阵。<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi></mrow></math> 是对每个输出激活的偏导数向量。</p>"
+ },
+ {
+  "id": "chapter-5-13cb087355a9",
+  "kind": "p",
+  "text": "这是更加复杂的表达式。不过，你仔细看，本质上的形式还是很相似的。主要是包含了更多的形如 (wj)TΣ′(zj) 的对 (pair)。而且，矩阵 Σ′(zj) 在对角线上的值挺小，不会超过 1/4。由于权值矩阵 wj 不是太大，每个额外的项 (wj)Tσ′(zl) 会让梯度向量更小，导致梯度消失。更加一般地看，在乘积中大量的项会导致不稳定的梯度，和前面的例子一样。实践中，一般会发现在 sigmoid网络中前面的层的梯度指数级地消失。所以在这些层上的学习速度就会变得很慢了。这种减速不是偶然现象：也是我们采用的训练的方法决定的。",
+  "html": "<p>这是更加复杂的表达式。不过，你仔细看，本质上的形式还是很相似的。主要是包含了更多的形如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mi>j</mi></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>j</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 的对 (pair)。而且，矩阵 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>j</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 在对角线上的值挺小，不会超过 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>。由于权值矩阵 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mi>j</mi></msup></math> 不是太大，每个额外的项 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mi>j</mi></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 会让梯度向量更小，导致梯度消失。更加一般地看，在乘积中大量的项会导致不稳定的梯度，和前面的例子一样。实践中，一般会发现在 sigmoid网络中前面的层的梯度指数级地消失。所以在这些层上的学习速度就会变得很慢了。这种减速不是偶然现象：也是我们采用的训练的方法决定的。</p>"
+ },
+ {
+  "id": "chapter-5-51d19b85ce5f",
+  "kind": "section",
+  "text": "其它深度学习的障碍",
+  "html": "<h3 id=\"其它深度学习的障碍\">其它深度学习的障碍</h3>"
+ },
+ {
+  "id": "chapter-5-ed6a7b593e36",
+  "kind": "p",
+  "text": "本章我们已经聚焦在消失的梯度上，并且更加一般地，不稳定梯度 —— 深度学习的一大障碍。实际上，不稳定梯度仅仅是深度学习的众多障碍之一，尽管这一点是相当根本的。当前的研究集中在更好地理解在训练深度神经网络时遇到的挑战。这里我不会给出一个详尽的总结，仅仅想要给出一些论文，告诉你人们正在寻觅探究的问题。",
+  "html": "<p>本章我们已经聚焦在消失的梯度上，并且更加一般地，不稳定梯度 —— 深度学习的一大障碍。实际上，不稳定梯度仅仅是深度学习的众多障碍之一，尽管这一点是相当根本的。当前的研究集中在更好地理解在训练深度神经网络时遇到的挑战。这里我不会给出一个详尽的总结，仅仅想要给出一些论文，告诉你人们正在寻觅探究的问题。</p>"
+ },
+ {
+  "id": "chapter-5-00b484fc20c4",
+  "kind": "p",
+  "text": "首先，在 2010 年 Glorot 和 Bengio8 发现证据表明 sigmoid 函数的选择会导致训练网络的问题。特别地，他们发现 sigmoid 函数会导致最终层上的激活函数在训练中会聚集在 0，这也导致了学习的缓慢。他们的工作中提出了一些取代 sigmoid 函数的激活函数选择，使得不会被这种聚集性影响性能。",
+  "html": "<p>首先，在 2010 年 Glorot 和 Bengio<a class=\"footnote-ref\" href=\"#fn8\" id=\"fnref8\" role=\"doc-noteref\"><sup>8</sup></a> 发现证据表明 sigmoid 函数的选择会导致训练网络的问题。特别地，他们发现 sigmoid 函数会导致最终层上的激活函数在训练中会聚集在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>，这也导致了学习的缓慢。他们的工作中提出了一些取代 sigmoid 函数的激活函数选择，使得不会被这种聚集性影响性能。</p>"
+ },
+ {
+  "id": "chapter-5-e565db92521a",
+  "kind": "p",
+  "text": "第二个例子，在 2013 年 Sutskever, Martens, Dahl 和 Hinton9 研究了深度学习使用随机权重初始化和基于 momentum 的 SGD 方法。两种情形下，好的选择可以获得较大的差异的训练效果。",
+  "html": "<p>第二个例子，在 2013 年 Sutskever, Martens, Dahl 和 Hinton<a class=\"footnote-ref\" href=\"#fn9\" id=\"fnref9\" role=\"doc-noteref\"><sup>9</sup></a> 研究了深度学习使用随机权重初始化和基于 momentum 的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>S</mi><mi>G</mi><mi>D</mi></mrow></math> 方法。两种情形下，好的选择可以获得较大的差异的训练效果。</p>"
+ },
+ {
+  "id": "chapter-5-e62ad9407385",
+  "kind": "p",
+  "text": "这些例子告诉我们，“什么让训练深度网络非常困难”这个问题相当复杂。本章，我们已经集中于深度神经网络中基于梯度的学习方法的不稳定性。结果表明了激活函数的选择，权重的初始化，甚至是学习算法的实现方式也扮演了重要的角色。当然，网络结构和其他超参数本身也是很重要的。因此，太多因子影响了训练神经网络的难度，理解所有这些因子仍然是当前研究的重点。尽管这看起来有点悲观，但是在下一章中我们会介绍一些好的消息，给出一些方法来一定程度上解决和迂回所有这些困难。",
+  "html": "<p>这些例子告诉我们，“什么让训练深度网络非常困难”这个问题相当复杂。本章，我们已经集中于深度神经网络中基于梯度的学习方法的不稳定性。结果表明了激活函数的选择，权重的初始化，甚至是学习算法的实现方式也扮演了重要的角色。当然，网络结构和其他超参数本身也是很重要的。因此，太多因子影响了训练神经网络的难度，理解所有这些因子仍然是当前研究的重点。尽管这看起来有点悲观，但是在下一章中我们会介绍一些好的消息，给出一些方法来一定程度上解决和迂回所有这些困难。</p>"
+ },
+ {
+  "id": "chapter-5-7bb6aa407b29",
+  "kind": "endnotes",
+  "text": "\n\n\n其历史有点复杂，所以我不会给出详细的参考。看看 Johan Håstad 的 2012 论文 On the correlation of parity and small-depth circuits 来了解一些早期的历史和参考。↩︎\n对某些问题和网络结构，Razvan Pascanu, Guido Montúfar, and Yoshua Bengio 在2014年的这篇文章 On the number of response regions of deep feed forward networks with piece-wise linear activations 给出了证明。更加详细的讨论在 Yoshua Bengio 2009 年的著作 Learning deep architectures for AI 的第二部分。↩︎\nMNIST 问题和数据在 这里和 这里。↩︎\n注意网络可能需要花费几分钟来训练，要看你机器的速度。所以如果你正在运行代码，你可能愿意继续阅读并稍后回来，而不是等待代码完成执行。↩︎\n参见这个后面的问题来了解如何构建一个什么也不干的隐藏层。↩︎\n绘制的数据图形由程序 generate_gradient.py 生成。同样的程序也用来生成本节后面引用的结果。↩︎\n参见 Gradient flow in recurrent nets: the difficulty of learning long-term dependencies，作者为 Sepp Hochreiter，Yoshua Bengio， Paolo Frasconi， 和 Jürgen Schmidhuber （2001）。这篇论文研究了循环神经网络，但是其本质现象和我们正在研究的前馈网络中的是一样的。还可看看 Sepp Hochreiter的早期的学位论文， Untersuchungen zu dynamischen neuronalen Netzen （1991，德语）。↩︎\nUnderstanding the difficulty of training deep feedforward neural networks，作者为 Xavier Glorot 和 Yoshua Bengio（2010）。还可看看 Efficient BackProp 论文中前面的关于 S 型函数的讨论，作者为 Yann LeCun， Léon Bottou， Genevieve Orr 和 Klaus-Robert Müller（1998）。↩︎\nOn the importance of initialization and momentum in deep learning，作者为 Ilya Sutskever，James Martens， George Dahl 和 Geoffrey Hinton （2013）。↩︎\n\n",
+  "html": "<section class=\"footnotes footnotes-end-of-document\" id=\"footnotes\" role=\"doc-endnotes\">\n<hr/>\n<ol>\n<li id=\"fn1\"><p>其历史有点复杂，所以我不会给出详细的参考。看看 Johan Håstad 的 2012 论文 <a href=\"http://eccc.hpi-web.de/report/2012/137/\">On the correlation of parity and small-depth circuits</a> 来了解一些早期的历史和参考。<a class=\"footnote-back\" href=\"#fnref1\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn2\"><p>对某些问题和网络结构，Razvan Pascanu, Guido Montúfar, and Yoshua Bengio 在2014年的这篇文章 <a href=\"http://arxiv.org/pdf/1312.6098.pdf\">On the number of response regions of deep feed forward networks with piece-wise linear activations</a> 给出了证明。更加详细的讨论在 Yoshua Bengio 2009 年的著作 <a href=\"http://www.iro.umontreal.ca/~bengioy/papers/ftml_book.pdf\">Learning deep architectures for AI</a> 的第二部分。<a class=\"footnote-back\" href=\"#fnref2\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn3\"><p>MNIST 问题和数据在 <a href=\"/chapters/1/study#anchor-ch1-gradient-descent\">这里</a>和 <a href=\"/chapters/1/study#anchor-ch1-implementation\">这里</a>。<a class=\"footnote-back\" href=\"#fnref3\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn4\"><p>注意网络可能需要花费几分钟来训练，要看你机器的速度。所以如果你正在运行代码，你可能愿意继续阅读并稍后回来，而不是等待代码完成执行。<a class=\"footnote-back\" href=\"#fnref4\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn5\"><p>参见<a href=\"#ref-b9ff4c60e21c\">这个后面的问题</a>来了解如何构建一个什么也不干的隐藏层。<a class=\"footnote-back\" href=\"#fnref5\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn6\"><p>绘制的数据图形由程序 <a href=\"https://github.com/mnielsen/neural-networks-and-deep-learning/blob/master/fig/generate_gradient.py\"><code>generate_gradient.py</code></a> 生成。同样的程序也用来生成本节后面引用的结果。<a class=\"footnote-back\" href=\"#fnref6\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn7\"><p>参见 <a href=\"http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.24.7321\">Gradient flow in recurrent nets: the difficulty of learning long-term dependencies</a>，作者为 Sepp Hochreiter，Yoshua Bengio， Paolo Frasconi， 和 Jürgen Schmidhuber （2001）。这篇论文研究了循环神经网络，但是其本质现象和我们正在研究的前馈网络中的是一样的。还可看看 Sepp Hochreiter的早期的学位论文， <a href=\"http://www.idsia.ch/~juergen/SeppHochreiter1991ThesisAdvisorSchmidhuber.pdf\">Untersuchungen zu dynamischen neuronalen Netzen</a> （1991，德语）。<a class=\"footnote-back\" href=\"#fnref7\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn8\"><p><a href=\"http://jmlr.org/proceedings/papers/v9/glorot10a/glorot10a.pdf\">Understanding the difficulty of training deep feedforward neural networks</a>，作者为 Xavier Glorot 和 Yoshua Bengio（2010）。还可看看 <a href=\"http://yann.lecun.com/exdb/publis/pdf/lecun-98b.pdf\">Efficient BackProp</a> 论文中前面的关于 S 型函数的讨论，作者为 Yann LeCun， Léon Bottou， Genevieve Orr 和 Klaus-Robert Müller（1998）。<a class=\"footnote-back\" href=\"#fnref8\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn9\"><p><a href=\"http://www.cs.toronto.edu/~hinton/absps/momentum.pdf\">On the importance of initialization and momentum in deep learning</a>，作者为 Ilya Sutskever，James Martens， George Dahl 和 Geoffrey Hinton （2013）。<a class=\"footnote-back\" href=\"#fnref9\" role=\"doc-backlink\">↩︎</a></p></li>\n</ol>\n</section>"
+ }
+]

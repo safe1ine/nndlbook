@@ -1,0 +1,1022 @@
+[
+ {
+  "id": "chapter-2-0d6cae9bb415",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-71f3e99d8adc\"></span></p>"
+ },
+ {
+  "id": "chapter-2-eec547c5ba40",
+  "kind": "p",
+  "text": "在上一章，我们看到了神经网络如何使用梯度下降算法来学习他们自身的权重和偏置。但是，这里还留下了一个问题：我们并没有讨论如何计算代价函数的梯度。这是很大的缺失！在本章，我们会解释计算这些梯度的快速算法，也就是反向传播。",
+  "html": "<p>在<a href=\"/chapters/1/study\">上一章</a>，我们看到了神经网络如何使用梯度下降算法来学习他们自身的权重和偏置。但是，这里还留下了一个问题：我们并没有讨论如何计算代价函数的梯度。这是很大的缺失！在本章，我们会解释计算这些梯度的快速算法，也就是<strong>反向传播</strong>。</p>"
+ },
+ {
+  "id": "chapter-2-11e1fd0770c5",
+  "kind": "p",
+  "text": "反向传播算法最初在 1970 年代被提及，但是人们直到 David Rumelhart、 Geoffrey Hinton 和 Ronald Williams 的著名的 1986年的论文中才认识到这个算法的重要性。这篇论文描述了对一些神经网络反向传播要比传统的方法更快，这使得使用神经网络来解决之前无法完成的问题变得可行。现在，反向传播算法已经是神经网络学习的重要组成部分了。",
+  "html": "<p>反向传播算法最初在 1970 年代被提及，但是人们直到 <a href=\"http://en.wikipedia.org/wiki/David_Rumelhart\">David Rumelhart</a>、 <a href=\"http://www.cs.toronto.edu/~hinton/\">Geoffrey Hinton</a> 和 <a href=\"http://en.wikipedia.org/wiki/Ronald_J._Williams\">Ronald Williams</a> 的著名的 <a href=\"http://www.nature.com/nature/journal/v323/n6088/pdf/323533a0.pdf\">1986年的论文</a>中才认识到这个算法的重要性。这篇论文描述了对一些神经网络反向传播要比传统的方法更快，这使得使用神经网络来解决之前无法完成的问题变得可行。现在，反向传播算法已经是神经网络学习的重要组成部分了。</p>"
+ },
+ {
+  "id": "chapter-2-b3f9dbd4fb04",
+  "kind": "p",
+  "text": "本章在全书的范围内要比其他章节包含更多的数学内容。如果你不是对数学特别感兴趣，那么可以跳过本章，将反向传播当成一个黑盒，忽略其中的细节。那么为何要研究这些细节呢？",
+  "html": "<p>本章在全书的范围内要比其他章节包含更多的数学内容。如果你不是对数学特别感兴趣，那么可以跳过本章，将反向传播当成一个黑盒，忽略其中的细节。那么为何要研究这些细节呢？</p>"
+ },
+ {
+  "id": "chapter-2-95bf1a9d939e",
+  "kind": "p",
+  "text": "答案当然是理解。反向传播的核心是一个对代价函数 C 关于任何权重 w （或者偏置 b ）的偏导数 ∂C/∂w 的表达式。这个表达式告诉我们在改变权重和偏置时，代价函数变化的快慢。尽管表达式会有点复杂，不过里面也包含一种美感，就是每个元素其实是拥有一种自然的直觉上的解释。所以反向传播不仅仅是一种学习的快速算法。实际上它让我们细致领悟如何通过改变权重和偏置来改变整个网络的行为。因此，这也是学习反向传播细节的重要价值所在。",
+  "html": "<p>答案当然是理解。反向传播的核心是一个对代价函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 关于任何权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> （或者偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> ）的偏导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><mi>w</mi></mrow></math> 的表达式。这个表达式告诉我们在改变权重和偏置时，代价函数变化的快慢。尽管表达式会有点复杂，不过里面也包含一种美感，就是每个元素其实是拥有一种自然的直觉上的解释。所以反向传播不仅仅是一种学习的快速算法。实际上它让我们细致领悟如何通过改变权重和偏置来改变整个网络的行为。因此，这也是学习反向传播细节的重要价值所在。</p>"
+ },
+ {
+  "id": "chapter-2-697dd4f38a67",
+  "kind": "p",
+  "text": "如上面所说，如果你想要粗览本章，或者直接跳到下一章，都是可以的。剩下的内容即使你是把反向传播看做黑盒也是可以掌握的。当然，后面章节中也会有部分内容涉及本章的结论，所以会常常给出本章的参考。不过对这些知识点，就算你对推导的细节不太清楚你还是应该要理解主要结论。",
+  "html": "<p>如上面所说，如果你想要粗览本章，或者直接跳到下一章，都是可以的。剩下的内容即使你是把反向传播看做黑盒也是可以掌握的。当然，后面章节中也会有部分内容涉及本章的结论，所以会常常给出本章的参考。不过对这些知识点，就算你对推导的细节不太清楚你还是应该要理解主要结论。</p>"
+ },
+ {
+  "id": "chapter-2-02e2bab369c7",
+  "kind": "section",
+  "text": "热身：神经网络中使用矩阵快速计算输出的方法",
+  "html": "<h3 id=\"热身神经网络中使用矩阵快速计算输出的方法\">热身：神经网络中使用矩阵快速计算输出的方法</h3>"
+ },
+ {
+  "id": "chapter-2-508ae4b1911d",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-427a738cd296\"></span></p>"
+ },
+ {
+  "id": "chapter-2-56f20ad2d3d3",
+  "kind": "p",
+  "text": "在讨论反向传播前，我们先熟悉一下基于矩阵的算法来计算网络的输出。事实上，我们在上一章的最后已经能够看到这个算法了，但是我在那里很快地略过了，所以现在让我们仔细讨论一下。特别地，这样能够用相似的场景帮助我们熟悉在反向传播中使用的矩阵表示。",
+  "html": "<p>在讨论反向传播前，我们先熟悉一下基于矩阵的算法来计算网络的输出。事实上，我们在<a href=\"/chapters/1/study#anchor-ch1-implementation\">上一章的最后</a>已经能够看到这个算法了，但是我在那里很快地略过了，所以现在让我们仔细讨论一下。特别地，这样能够用相似的场景帮助我们熟悉在反向传播中使用的矩阵表示。</p>"
+ },
+ {
+  "id": "chapter-2-1f27a62af75e",
+  "kind": "p",
+  "text": "我们首先给出网络中权重的清晰定义。我们使用 wjkl 表示从 (l−1)th 层的 kth 个神经元到 lth 层的 jth 个神经元的链接上的权重。例如，下图给出了网络中第二层的第四个神经元到第三层的第二个神经元的链接上的权重：",
+  "html": "<p>我们首先给出网络中权重的清晰定义。我们使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></math> 表示从 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></mrow></math> 层的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>k</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 个神经元到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 层的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 个神经元的链接上的权重。例如，下图给出了网络中第二层的第四个神经元到第三层的第二个神经元的链接上的权重：</p>"
+ },
+ {
+  "id": "chapter-2-397882b9e74b",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 1\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz16.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-8a7df31b76d6",
+  "kind": "p",
+  "text": "这样的表示粗看比较奇怪，需要花一点时间消化。但是，后面你会发现这样的表示会比较方便也很自然。奇怪的一点其实是下标 j 和 k 的顺序。你可能觉得反过来更加合理。但我接下来会告诉你为什么要这样做。",
+  "html": "<p>这样的表示粗看比较奇怪，需要花一点时间消化。但是，后面你会发现这样的表示会比较方便也很自然。奇怪的一点其实是下标 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>j</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>k</mi></math> 的顺序。你可能觉得反过来更加合理。但我接下来会告诉你为什么要这样做。</p>"
+ },
+ {
+  "id": "chapter-2-040568108947",
+  "kind": "p",
+  "text": "我们对网络的偏置和激活值也会使用类似的表示。显式地，我们使用 bjl 表示在 lth 层第 jth 个神经元的偏置，使用 ajl 表示 lth 层第 jth 个神经元的激活值。下面的图清楚地解释了这样表示的含义：",
+  "html": "<p>我们对网络的偏置和激活值也会使用类似的表示。显式地，我们使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></math> 表示在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 层第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 个神经元的偏置，使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></math> 表示 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 层第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 个神经元的激活值。下面的图清楚地解释了这样表示的含义：</p>"
+ },
+ {
+  "id": "chapter-2-c8a2b3392570",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 2\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz17.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-395d34022d2b",
+  "kind": "p",
+  "text": "有了这些表示，lth 层的第 jth 个神经元的激活值 ajl 就和 (l−1)th 层的激活值通过方程关联起来了（对比公式 (4) 和上一章的讨论）：",
+  "html": "<p>有了这些表示，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 层的第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 个神经元的激活值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></math> 就和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></mrow></math> 层的激活值通过方程关联起来了（对比公式 <a href=\"/chapters/1/study#eq-4\">(4)</a> 和上一章的讨论）：</p>"
+ },
+ {
+  "id": "chapter-2-b6e1405fc4f9",
+  "kind": "p",
+  "text": "ajl=σ(∑kwjklakl−1+bjl)(23)",
+  "html": "<p><span id=\"ref-44a9799991c1\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup><mo>=</mo><mi>σ</mi><mrow><mo form=\"prefix\" stretchy=\"true\">(</mo><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup><msubsup><mi>a</mi><mi>k</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mo>+</mo><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup><mo form=\"postfix\" stretchy=\"true\">)</mo></mrow><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(23)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-3d140be94c2e",
+  "kind": "p",
+  "text": "其中求和是在 (l−1)th 层的所有 k 个神经元上进行的。为了用矩阵的形式重写这个表达式，我们对每一层 l 都定义一个权重矩阵 wl。权重矩阵 wl 的元素正是连接到 lth 层神经元的权重，更确切地说，在第jth 行第 kth 列的元素是 wjkl。类似的，对每一层 l，定义一个偏置向量，bl。你已经猜到这些如何工作了 —— 偏置向量的每个元素其实就是前面给出的 bjl，每个元素对应于 lth 层的每个神经元。最后，我们定义激活向量 al，其元素是那些激活值 ajl。",
+  "html": "<p>其中求和是在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>l</mi><mo>−</mo><mn>1</mn><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></mrow></math> 层的所有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>k</mi></math> 个神经元上进行的。为了用矩阵的形式重写这个表达式，我们对每一层 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 都定义一个<strong>权重矩阵</strong> <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mi>l</mi></msup></math>。权重矩阵 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mi>l</mi></msup></math> 的元素正是连接到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 层神经元的权重，更确切地说，在第<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 行第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>k</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 列的元素是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></math>。类似的，对每一层 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math>，定义一个<strong>偏置向量</strong>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>b</mi><mi>l</mi></msup></math>。你已经猜到这些如何工作了 —— 偏置向量的每个元素其实就是前面给出的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></math>，每个元素对应于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 层的每个神经元。最后，我们定义激活向量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>a</mi><mi>l</mi></msup></math>，其元素是那些激活值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></math>。</p>"
+ },
+ {
+  "id": "chapter-2-1b7113ee9969",
+  "kind": "p",
+  "text": "最后我们需要引入向量化函数（如 σ）来按照矩阵形式重写公式 (23)。在上一章，我们其实已经碰到向量化了，其含义就是作用函数（如 σ）到向量 v 中的每个元素。我们使用 σ(v) 表示这种按元素进行的函数作用。所以， σ(v) 的每个元素其实满足 σ(v)j=σ(vj)。给个例子，如果我们的作用函数是 f(x)=x2，那么向量化的 f 的函数作用就起到下面的效果：",
+  "html": "<p>最后我们需要引入向量化函数（如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math>）来按照矩阵形式重写公式 <a href=\"#ref-44a9799991c1\">(23)</a>。在上一章，我们其实已经碰到向量化了，其含义就是作用函数（如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math>）到向量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>v</mi></math> 中的每个元素。我们使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>v</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 表示这种按元素进行的函数作用。所以， <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>v</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 的每个元素其实满足 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>v</mi><msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>j</mi></msub><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>v</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。给个例子，如果我们的作用函数是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>，那么向量化的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math> 的函数作用就起到下面的效果：</p>"
+ },
+ {
+  "id": "chapter-2-87071ac03104",
+  "kind": "p",
+  "text": "f([23])=[f(2)f(3)]=[49](24)",
+  "html": "<p><span id=\"ref-01946acb67db\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mrow><mo form=\"prefix\" stretchy=\"true\">(</mo><mrow><mo form=\"prefix\" stretchy=\"true\">[</mo><mtable><mtr><mtd columnalign=\"center\"><mn>2</mn></mtd></mtr><mtr><mtd columnalign=\"center\"><mn>3</mn></mtd></mtr></mtable><mo form=\"postfix\" stretchy=\"true\">]</mo></mrow><mo form=\"postfix\" stretchy=\"true\">)</mo></mrow><mo>=</mo><mrow><mo form=\"prefix\" stretchy=\"true\">[</mo><mtable><mtr><mtd columnalign=\"center\"><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>2</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mtd></mtr><mtr><mtd columnalign=\"center\"><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mn>3</mn><mo form=\"postfix\" stretchy=\"false\">)</mo></mtd></mtr></mtable><mo form=\"postfix\" stretchy=\"true\">]</mo></mrow><mo>=</mo><mrow><mo form=\"prefix\" stretchy=\"true\">[</mo><mtable><mtr><mtd columnalign=\"center\"><mn>4</mn></mtd></mtr><mtr><mtd columnalign=\"center\"><mn>9</mn></mtd></mtr></mtable><mo form=\"postfix\" stretchy=\"true\">]</mo></mrow><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(24)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-09ed084191b5",
+  "kind": "p",
+  "text": "也就是说，向量化的 f 仅仅是对向量的每个元素进行了平方运算。",
+  "html": "<p>也就是说，向量化的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math> 仅仅是对向量的每个元素进行了平方运算。</p>"
+ },
+ {
+  "id": "chapter-2-04a31755047f",
+  "kind": "p",
+  "text": "了解了这些表示，方程 (23) 就可以写成下面这种美妙而简洁的向量形式了：",
+  "html": "<p>了解了这些表示，方程 <a href=\"#ref-44a9799991c1\">(23)</a> 就可以写成下面这种美妙而简洁的向量形式了：</p>"
+ },
+ {
+  "id": "chapter-2-658d4be005a6",
+  "kind": "p",
+  "text": "al=σ(wlal−1+bl)(25)",
+  "html": "<p><span id=\"ref-847074291843\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mi>l</mi></msup><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mi>l</mi></msup><msup><mi>a</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>b</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(25)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-1b1911087051",
+  "kind": "p",
+  "text": "这个表达式给出了一种更加全局的思考每层的激活值和前一层激活值的关联方式：我们仅仅用权重矩阵作用在激活值上，然后加上一个偏置向量，最后作用 σ 函数 1。这种全局的观点相比神经元层面的观点常常更加简明（没有更多的索引下标了！）。把它看做是在保留清晰认识的前提下逃离下标困境的方法。在实践中，表达式同样很有用，因为大多数矩阵库提供了实现矩阵乘法、向量加法和向量化的快速方法。实际上，上一章的代码其实已经隐式使用了这种表达式来计算网络行为。",
+  "html": "<p>这个表达式给出了一种更加全局的思考每层的激活值和前一层激活值的关联方式：我们仅仅用权重矩阵作用在激活值上，然后加上一个偏置向量，最后作用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math> 函数 <a class=\"footnote-ref\" href=\"#fn1\" id=\"fnref1\" role=\"doc-noteref\"><sup>1</sup></a>。这种全局的观点相比神经元层面的观点常常更加简明（没有更多的索引下标了！）。把它看做是在保留清晰认识的前提下逃离下标困境的方法。在实践中，表达式同样很有用，因为大多数矩阵库提供了实现矩阵乘法、向量加法和向量化的快速方法。实际上，上一章的<a href=\"/chapters/1/study#anchor-ch1-implementation\">代码</a>其实已经隐式使用了这种表达式来计算网络行为。</p>"
+ },
+ {
+  "id": "chapter-2-f82290d75350",
+  "kind": "p",
+  "text": "在使用方程 (25) 计算 al 的过程中，我们计算了中间量 zl≡wlal−1+bl。这个量其实是非常有用的：我们称 zl 为 l 层神经元的带权输入。在本章后面，我们会充分利用带权输入 zl。方程 (25) 有时候会以带权输入的形式写作 al=σ(zl)。同样要指出的是 zl 的每个元素是 zjl=∑kwjklakl−1+bjl，其实 zjl 就是第 l 层第 j 个神经元的激活函数的带权输入。",
+  "html": "<p>在使用方程 <a href=\"#ref-847074291843\">(25)</a> 计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>a</mi><mi>l</mi></msup></math> 的过程中，我们计算了中间量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>z</mi><mi>l</mi></msup><mo>≡</mo><msup><mi>w</mi><mi>l</mi></msup><msup><mi>a</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>b</mi><mi>l</mi></msup></mrow></math>。这个量其实是非常有用的：我们称 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>z</mi><mi>l</mi></msup></math> 为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层神经元的<strong>带权输入</strong>。在本章后面，我们会充分利用带权输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>z</mi><mi>l</mi></msup></math>。方程 <a href=\"#ref-847074291843\">(25)</a> 有时候会以带权输入的形式写作 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mi>l</mi></msup><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。同样要指出的是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>z</mi><mi>l</mi></msup></math> 的每个元素是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup><mo>=</mo><msub><mo>∑</mo><mi>k</mi></msub><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup><msubsup><mi>a</mi><mi>k</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mo>+</mo><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math>，其实 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></math> 就是第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>j</mi></math> 个神经元的激活函数的带权输入。</p>"
+ },
+ {
+  "id": "chapter-2-4ca747674d16",
+  "kind": "section",
+  "text": "关于代价函数的两个假设",
+  "html": "<h3 id=\"关于代价函数的两个假设\">关于代价函数的两个假设</h3>"
+ },
+ {
+  "id": "chapter-2-a4322cc189df",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-c3f5664b1b95\"></span></p>"
+ },
+ {
+  "id": "chapter-2-0ab242720824",
+  "kind": "p",
+  "text": "反向传播的目标是计算代价函数 C 分别关于 w 和 b 的偏导数 ∂C/∂w 和 ∂C/∂b。为了让反向传播可行，我们需要做出关于代价函数的两个主要假设。在给出这两个假设之前，我们先看看具体的一个代价函数。我们会使用上一章使用的二次代价函数（参见方程 (6)）。按照上一节给出的表示，二次代价函数有下列形式：",
+  "html": "<p>反向传播的目标是计算代价函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 分别关于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 的偏导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><mi>w</mi></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><mi>b</mi></mrow></math>。为了让反向传播可行，我们需要做出关于代价函数的两个主要假设。在给出这两个假设之前，我们先看看具体的一个代价函数。我们会使用上一章使用的二次代价函数（参见方程 <a href=\"/chapters/1/study#eq-6\">(6)</a>）。按照上一节给出的表示，二次代价函数有下列形式：</p>"
+ },
+ {
+  "id": "chapter-2-ff837478213f",
+  "kind": "p",
+  "text": "C=12n∑x∥y(x)−aL(x)∥2(26)",
+  "html": "<p><span id=\"ref-affe9b44b67b\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><munder><mo>∑</mo><mi>x</mi></munder><mo form=\"postfix\" stretchy=\"false\">∥</mo><mi>y</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>−</mo><msup><mi>a</mi><mi>L</mi></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><msup><mo form=\"postfix\" stretchy=\"false\">∥</mo><mn>2</mn></msup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(26)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-fa64f693f278",
+  "kind": "p",
+  "text": "其中 n 是训练样本的总数；求和运算遍历了每个训练样本 x；y=y(x) 是对应的目标输出；L 表示网络的层数；aL=aL(x) 是当输入是 x 时的网络输出的激活值向量。",
+  "html": "<p>其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi></math> 是训练样本的总数；求和运算遍历了每个训练样本 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>；<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mi>y</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 是对应的目标输出；<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>L</mi></math> 表示网络的层数；<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mi>L</mi></msup><mo>=</mo><msup><mi>a</mi><mi>L</mi></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>x</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 是当输入是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 时的网络输出的激活值向量。</p>"
+ },
+ {
+  "id": "chapter-2-9f6447decadc",
+  "kind": "p",
+  "text": "好了，为了应用反向传播，我们需要对代价函数 C 做出什么样的前提假设呢？第一个假设就是代价函数可以被写成一个在每个训练样本 x 上的代价函数 Cx 的均值 C=1n∑xCx。这是关于二次代价函数的例子，其中对每个独立的训练样本其代价是 Cx=12||y−aL||2。这个假设对书中提到的其他任何一个代价函数也都是必须满足的。",
+  "html": "<p>好了，为了应用反向传播，我们需要对代价函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 做出什么样的前提假设呢？第一个假设就是代价函数可以被写成一个在每个训练样本 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 上的代价函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>C</mi><mi>x</mi></msub></math> 的均值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msub><mo>∑</mo><mi>x</mi></msub><msub><mi>C</mi><mi>x</mi></msub></mrow></math>。这是关于二次代价函数的例子，其中对每个独立的训练样本其代价是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>C</mi><mi>x</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo form=\"prefix\" stretchy=\"false\">|</mo><mo form=\"prefix\" stretchy=\"false\">|</mo><mi>y</mi><mo>−</mo><msup><mi>a</mi><mi>L</mi></msup><mo form=\"prefix\" stretchy=\"false\">|</mo><msup><mo form=\"prefix\" stretchy=\"false\">|</mo><mn>2</mn></msup></mrow></math>。这个假设对书中提到的其他任何一个代价函数也都是必须满足的。</p>"
+ },
+ {
+  "id": "chapter-2-3c41dd28125d",
+  "kind": "p",
+  "text": "需要这个假设的原因是反向传播实际上是对一个独立的训练样本计算了 ∂Cx/∂w 和 ∂Cx/∂b。然后我们通过在所有训练样本上进行平均化获得 ∂C/∂w 和 ∂C/∂b。实际上，有了这个假设，我们会认为训练样本 x 已经被固定住了，丢掉了其下标，将代价函数 Cx 看做 C。最终我们会把下标加上，现在为了简化表示其实没有这个必要。",
+  "html": "<p>需要这个假设的原因是反向传播实际上是对一个独立的训练样本计算了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><msub><mi>C</mi><mi>x</mi></msub><mi>/</mi><mi>∂</mi><mi>w</mi></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><msub><mi>C</mi><mi>x</mi></msub><mi>/</mi><mi>∂</mi><mi>b</mi></mrow></math>。然后我们通过在所有训练样本上进行平均化获得 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><mi>w</mi></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><mi>b</mi></mrow></math>。实际上，有了这个假设，我们会认为训练样本 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 已经被固定住了，丢掉了其下标，将代价函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>C</mi><mi>x</mi></msub></math> 看做 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math>。最终我们会把下标加上，现在为了简化表示其实没有这个必要。</p>"
+ },
+ {
+  "id": "chapter-2-bd4aa07ab3c7",
+  "kind": "p",
+  "text": "第二个假设就是代价可以写成神经网络输出的函数：",
+  "html": "<p>第二个假设就是代价可以写成神经网络输出的函数：</p>"
+ },
+ {
+  "id": "chapter-2-0e798dfdbb02",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 3\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz18.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-0c97533fd239",
+  "kind": "p",
+  "text": "例如，二次代价函数满足这个要求，因为对于一个单独的训练样本 x 其二次代价函数可以写作：",
+  "html": "<p>例如，二次代价函数满足这个要求，因为对于一个单独的训练样本 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 其二次代价函数可以写作：</p>"
+ },
+ {
+  "id": "chapter-2-e55a097b84e5",
+  "kind": "p",
+  "text": "C=12∥y−aL∥2=12∑j(yj−ajL)2(27)",
+  "html": "<p><span id=\"ref-54330a1cd0ec\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo form=\"postfix\" stretchy=\"false\">∥</mo><mi>y</mi><mo>−</mo><msup><mi>a</mi><mi>L</mi></msup><msup><mo form=\"postfix\" stretchy=\"false\">∥</mo><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>j</mi></munder><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>y</mi><mi>j</mi></msub><mo>−</mo><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mn>2</mn></msup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(27)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-960c5131d2ef",
+  "kind": "p",
+  "text": "这是输出的激活值的函数。当然，这个代价函数同样还依赖于目标输出 y，你可能奇怪为什么我们不把代价也看作一个 y 的函数。记住，输入的训练样本 x 是固定的，所以输出 y 同样是一个固定的参数。尤其是它并不是可以随意通过改变权重和偏置来改变的，也就是说，这不是神经网络学习的对象。所以，将 C 看成仅有输出激活值 aL 的函数才是合理的，而 y 仅仅是帮助定义函数的参数而已。",
+  "html": "<p>这是输出的激活值的函数。当然，这个代价函数同样还依赖于目标输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math>，你可能奇怪为什么我们不把代价也看作一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 的函数。记住，输入的训练样本 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math> 是固定的，所以输出 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 同样是一个固定的参数。尤其是它并不是可以随意通过改变权重和偏置来改变的，也就是说，这不是神经网络学习的对象。所以，将 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 看成仅有输出激活值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>a</mi><mi>L</mi></msup></math> 的函数才是合理的，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>y</mi></math> 仅仅是帮助定义函数的参数而已。</p>"
+ },
+ {
+  "id": "chapter-2-ed8d27d02cc9",
+  "kind": "section",
+  "text": "Hadamard 乘积，s⊙t",
+  "html": "<h3 id=\"hadamard-乘积s-odot-t\">Hadamard 乘积，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo>⊙</mo><mi>t</mi></mrow></math></h3>"
+ },
+ {
+  "id": "chapter-2-e59988875cfb",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-512b9e341ce4\"></span></p>"
+ },
+ {
+  "id": "chapter-2-e040cef08262",
+  "kind": "p",
+  "text": "反向传播算法基于常规的线性代数运算 —— 诸如向量加法，向量矩阵乘法等。但是有一个运算不大常见。特别地，假设 s 和 t 是两个同样维度的向量。那么我们使用 s⊙t 来表示按元素的乘积。所以 s⊙t 的元素就是 (s⊙t)j=sjtj。给个例子，",
+  "html": "<p>反向传播算法基于常规的线性代数运算 —— 诸如向量加法，向量矩阵乘法等。但是有一个运算不大常见。特别地，假设 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>s</mi></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>t</mi></math> 是两个同样维度的向量。那么我们使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo>⊙</mo><mi>t</mi></mrow></math> 来表示<strong>按元素</strong>的乘积。所以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>s</mi><mo>⊙</mo><mi>t</mi></mrow></math> 的元素就是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>s</mi><mo>⊙</mo><mi>t</mi><msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>j</mi></msub><mo>=</mo><msub><mi>s</mi><mi>j</mi></msub><msub><mi>t</mi><mi>j</mi></msub></mrow></math>。给个例子，</p>"
+ },
+ {
+  "id": "chapter-2-f88a58ef832c",
+  "kind": "p",
+  "text": "[12]⊙[34]=[1*32*4]=[38](28)",
+  "html": "<p><span id=\"ref-6c98bbcb530f\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mrow><mo form=\"prefix\" stretchy=\"true\">[</mo><mtable><mtr><mtd columnalign=\"center\"><mn>1</mn></mtd></mtr><mtr><mtd columnalign=\"center\"><mn>2</mn></mtd></mtr></mtable><mo form=\"postfix\" stretchy=\"true\">]</mo></mrow><mo>⊙</mo><mrow><mo form=\"prefix\" stretchy=\"true\">[</mo><mtable><mtr><mtd columnalign=\"center\"><mn>3</mn></mtd></mtr><mtr><mtd columnalign=\"center\"><mn>4</mn></mtd></mtr></mtable><mo form=\"postfix\" stretchy=\"true\">]</mo></mrow><mo>=</mo><mrow><mo form=\"prefix\" stretchy=\"true\">[</mo><mtable><mtr><mtd columnalign=\"center\"><mn>1</mn><mo>*</mo><mn>3</mn></mtd></mtr><mtr><mtd columnalign=\"center\"><mn>2</mn><mo>*</mo><mn>4</mn></mtd></mtr></mtable><mo form=\"postfix\" stretchy=\"true\">]</mo></mrow><mo>=</mo><mrow><mo form=\"prefix\" stretchy=\"true\">[</mo><mtable><mtr><mtd columnalign=\"center\"><mn>3</mn></mtd></mtr><mtr><mtd columnalign=\"center\"><mn>8</mn></mtd></mtr></mtable><mo form=\"postfix\" stretchy=\"true\">]</mo></mrow><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(28)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-57465891d48d",
+  "kind": "p",
+  "text": "这种类型的按元素乘法有时候被称为Hadamard 乘积，或者Schur 乘积。我们这里取前者。好的矩阵库通常会提供 Hadamard 乘积的快速实现，在实现反向传播的时候用起来很方便。",
+  "html": "<p>这种类型的按元素乘法有时候被称为<strong>Hadamard 乘积</strong>，或者<strong>Schur 乘积</strong>。我们这里取前者。好的矩阵库通常会提供 Hadamard 乘积的快速实现，在实现反向传播的时候用起来很方便。</p>"
+ },
+ {
+  "id": "chapter-2-f3b1a1ba33aa",
+  "kind": "section",
+  "text": "反向传播的四个基本方程",
+  "html": "<h3 id=\"反向传播的四个基本方程\">反向传播的四个基本方程</h3>"
+ },
+ {
+  "id": "chapter-2-50cdf87d994c",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-36e3a35fde3d\"></span></p>"
+ },
+ {
+  "id": "chapter-2-fb46583bcb34",
+  "kind": "p",
+  "text": "反向传播其实是对权重和偏置变化影响代价函数过程的理解。最终极的含义其实就是计算偏导数 ∂C/∂wjkl 和 ∂C/∂bjl。但是为了计算这些值，我们首先引入一个中间量，δjl，这个我们称为在 lth 层第 jth 个神经元上的误差。",
+  "html": "<p>反向传播其实是对权重和偏置变化影响代价函数过程的理解。最终极的含义其实就是计算偏导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math>。但是为了计算这些值，我们首先引入一个中间量，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></math>，这个我们称为在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi>t</mi><mi>h</mi></mrow></msup></math> 层第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi>t</mi><mi>h</mi></mrow></msup></math> 个神经元上的<strong>误差</strong>。</p>"
+ },
+ {
+  "id": "chapter-2-4470c9747ee0",
+  "kind": "p",
+  "text": "反向传播将给出计算误差 δjl 的流程，然后将其关联到计算 ∂C/∂wjkl 和 ∂C/∂bjl 上。",
+  "html": "<p>反向传播将给出计算误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></math> 的流程，然后将其关联到计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 上。</p>"
+ },
+ {
+  "id": "chapter-2-17bcee25ba07",
+  "kind": "p",
+  "text": "为了理解误差是如何定义的，假设在神经网络上有一个调皮鬼：",
+  "html": "<p>为了理解误差是如何定义的，假设在神经网络上有一个调皮鬼：</p>"
+ },
+ {
+  "id": "chapter-2-1058f202158a",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 4\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz19.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-3f660b61a0a8",
+  "kind": "p",
+  "text": "这个调皮鬼在 l 层的第 jth 个神经元上。当输入进来时，调皮鬼对神经元的操作进行搅局。他会增加很小的变化 Δzjl 在神经元的带权输入上，使得神经元输出由 σ(zjl) 变成 σ(zjl+Δzjl)。这个变化会向网络后面的层进行传播，最终导致整个代价产生 ∂C∂zjlΔzjl 的改变。",
+  "html": "<p>这个调皮鬼在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层的第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi>t</mi><mi>h</mi></mrow></msup></math> 个神经元上。当输入进来时，调皮鬼对神经元的操作进行搅局。他会增加很小的变化 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 在神经元的带权输入上，使得神经元输出由 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 变成 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup><mo>+</mo><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。这个变化会向网络后面的层进行传播，最终导致整个代价产生 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 的改变。</p>"
+ },
+ {
+  "id": "chapter-2-4fea903ecaf5",
+  "kind": "p",
+  "text": "现在，这个调皮鬼变好了，试着帮助你来优化代价，它试着找到可以让代价更小的Δzjl。假设 ∂C∂zjl 有一个很大的值（或正或负）。那么这个调皮鬼可以通过选择与 ∂C∂zjl 相反符号的Δzjl 来降低代价。相反，如果 ∂C∂zjl接近0，那么调皮鬼并不能通过扰动带权输入 zjl 来改善太多代价。在调皮鬼看来，这时候神经元已经很接近最优了2。所以这里有一种启发式的认识， ∂C∂zjl 是神经元的误差的度量。",
+  "html": "<p>现在，这个调皮鬼变好了，试着帮助你来优化代价，它试着找到可以让代价更小的<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math>。假设 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac></math> 有一个很大的值（或正或负）。那么这个调皮鬼可以通过选择与 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac></math> 相反符号的<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 来降低代价。相反，如果 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac></math>接近<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>，那么调皮鬼并不能通过扰动带权输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></math> 来改善太多代价。在调皮鬼看来，这时候神经元已经很接近最优了<a class=\"footnote-ref\" href=\"#fn2\" id=\"fnref2\" role=\"doc-noteref\"><sup>2</sup></a>。所以这里有一种启发式的认识， <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac></math> 是神经元的误差的度量。</p>"
+ },
+ {
+  "id": "chapter-2-121e3c47025e",
+  "kind": "p",
+  "text": "按照上面的描述，我们定义 l 层的第 jth 个神经元上的误差 δjl 为：",
+  "html": "<p>按照上面的描述，我们定义 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层的第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi>t</mi><mi>h</mi></mrow></msup></math> 个神经元上的误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></math> 为：</p>"
+ },
+ {
+  "id": "chapter-2-25e772afb6a8",
+  "kind": "p",
+  "text": "δjl≡∂C∂zjl(29)",
+  "html": "<p><span id=\"ref-a9402033628d\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup><mo>≡</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(29)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-9ac6dae9947c",
+  "kind": "p",
+  "text": "按照我们通常的惯例，我们使用 δl 表示关联于 l 层的误差向量。反向传播会提供给我们一种计算每层的 δl 的方法，然后将这些误差和最终我们需要的量 ∂C/∂wjkl 和 ∂C/∂bjl 联系起来。",
+  "html": "<p>按照我们通常的惯例，我们使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>l</mi></msup></math> 表示关联于 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层的误差向量。反向传播会提供给我们一种计算每层的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>l</mi></msup></math> 的方法，然后将这些误差和最终我们需要的量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 联系起来。</p>"
+ },
+ {
+  "id": "chapter-2-cdab80589b4f",
+  "kind": "p",
+  "text": "你可能会想知道为何这个调皮鬼在改变带权输入 zjl。把它想象成改变输出激活值 ajl 肯定会更加自然，然后就使用 ∂C∂ajl 作为度量误差的方法了。实际上，如果你这样做的话，其实和下面要讨论的差不多。但是看起来，前面的方法会让反向传播在代数运算上变得比较复杂。所以我们坚持使用 δjl=∂C/∂zjl 作为误差的度量3。\n解决方案： 反向传播基于四个基本方程。这些方程给我们一种计算误差 δl 和代价函数梯度的方法。我列出这四个方程。但是需要注意：你不需要一下子能够同时理解这些公式。希望越大失望越大。实际上，反向传播方程内容很多，完全理解这些需要花费充分的时间和耐心，需要一步一步地深入理解。而好的消息是，这样的付出回报巨大。所以本节对这些内容的讨论仅仅是一个帮助你正确掌握这些方程的起步。",
+  "html": "<p>你可能会想知道为何这个调皮鬼在改变带权输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></math>。把它想象成改变输出激活值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></math> 肯定会更加自然，然后就使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac></math> 作为度量误差的方法了。实际上，如果你这样做的话，其实和下面要讨论的差不多。但是看起来，前面的方法会让反向传播在代数运算上变得比较复杂。所以我们坚持使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup><mo>=</mo><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 作为误差的度量<a class=\"footnote-ref\" href=\"#fn3\" id=\"fnref3\" role=\"doc-noteref\"><sup>3</sup></a>。<br/>\n<strong>解决方案：</strong> 反向传播基于四个基本方程。这些方程给我们一种计算误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>l</mi></msup></math> 和代价函数梯度的方法。我列出这四个方程。但是需要注意：你不需要一下子能够同时理解这些公式。希望越大失望越大。实际上，反向传播方程内容很多，完全理解这些需要花费充分的时间和耐心，需要一步一步地深入理解。而好的消息是，这样的付出回报巨大。所以本节对这些内容的讨论仅仅是一个帮助你正确掌握这些方程的起步。</p>"
+ },
+ {
+  "id": "chapter-2-e3465892cd5b",
+  "kind": "p",
+  "text": "下面简要介绍我们的探讨这些公式的计划：首先给出这些公式的简短证明以解释他们的正确性；然后以伪代码的方式给出这些公式的算法形式，并展示这些伪代码如何转化成真实的可执行的 Python 代码；在本章的最后，我们会发展出一个关于反向传播方程含义的直觉画面，以及人们如何能够从零开始发现这个规律。按照此法，我们会不断地提及这四个基本方程，随着你对这些方程理解的加深，他们会看起来更加舒服，甚至是美妙和自然的。\n输出层误差的方程，δL： 每个元素定义如下：",
+  "html": "<p>下面简要介绍我们的探讨这些公式的计划：首先<a href=\"#ref-c822d7055276\">给出这些公式的简短证明</a>以解释他们的正确性；然后以伪代码的方式<a href=\"#ref-2a826aee25cd\">给出这些公式的算法形式</a>，并<a href=\"#ref-b3dd975e333a\">展示</a>这些伪代码如何转化成真实的可执行的 Python 代码；在<a href=\"#ref-199946096592\">本章的最后</a>，我们会发展出一个关于反向传播方程含义的直觉画面，以及人们如何能够从零开始发现这个规律。按照此法，我们会不断地提及这四个基本方程，随着你对这些方程理解的加深，他们会看起来更加舒服，甚至是美妙和自然的。<br/>\n<strong>输出层误差的方程，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>L</mi></msup></math>：</strong> 每个元素定义如下：</p>"
+ },
+ {
+  "id": "chapter-2-e1c74b3107b6",
+  "kind": "p",
+  "text": "δjL=∂C∂ajLσ′(zjL)(BP1)",
+  "html": "<p><span id=\"ref-4056c0d5175e\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>L</mi></msubsup><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup></mrow></mfrac><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(BP1)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-04455c8d16dc",
+  "kind": "p",
+  "text": "这是一个非常自然的表达式。右式第一个项 ∂C/∂ajL 表示代价随着 jth 输出激活值的变化而变化的速度。假如 C 不太依赖一个特定的输出神经元 j，那么 δjL 就会很小，这也是我们想要的效果。右式第二项 σ′(zjL) 刻画了在 zjL 处激活函数 σ 变化的速度。",
+  "html": "<p>这是一个非常自然的表达式。右式第一个项 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup></mrow></math> 表示代价随着 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi>t</mi><mi>h</mi></mrow></msup></math> 输出激活值的变化而变化的速度。假如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 不太依赖一个特定的输出神经元 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>j</mi></math>，那么 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>δ</mi><mi>j</mi><mi>L</mi></msubsup></math> 就会很小，这也是我们想要的效果。右式第二项 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 刻画了在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup></math> 处激活函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math> 变化的速度。</p>"
+ },
+ {
+  "id": "chapter-2-ab2723ffef80",
+  "kind": "p",
+  "text": "注意到在 (BP1) 中的每个部分都是很好计算的。特别地，我们在计算网络行为时计算 zjL，这仅仅需要一点点额外工作就可以计算 σ′(zjL)。当然 ∂C/∂ajL 依赖于代价函数的形式。然而，给定了代价函数，计算 ∂C/∂ajL 就没有什么大问题了。例如，如果我们使用二次函数，那么 C=12∑j(yj−aj)2，所以 ∂C/∂ajL=(aj−yj)，这其实很容易计算。",
+  "html": "<p>注意到在 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 中的每个部分都是很好计算的。特别地，我们在计算网络行为时计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup></math>，这仅仅需要一点点额外工作就可以计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。当然 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup></mrow></math> 依赖于代价函数的形式。然而，给定了代价函数，计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup></mrow></math> 就没有什么大问题了。例如，如果我们使用二次函数，那么 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mo>∑</mo><mi>j</mi></msub><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>a</mi><mi>j</mi></msub><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mn>2</mn></msup></mrow></math>，所以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mi>a</mi><mi>j</mi></msub><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，这其实很容易计算。</p>"
+ },
+ {
+  "id": "chapter-2-a2864243d820",
+  "kind": "p",
+  "text": "方程 (BP1) 对 δL 来说是个按分量构成的表达式。这是一个非常好的表达式，但不是我们期望的用矩阵表示的形式。但是，以矩阵形式重写方程其实很简单，",
+  "html": "<p>方程 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 对 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>L</mi></msup></math> 来说是个按分量构成的表达式。这是一个非常好的表达式，但不是我们期望的用矩阵表示的形式。但是，以矩阵形式重写方程其实很简单，</p>"
+ },
+ {
+  "id": "chapter-2-e23786f6a28c",
+  "kind": "p",
+  "text": "δL=∇aC⊙σ′(zL)(BP1a)",
+  "html": "<p><span id=\"ref-fa8c3c509290\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>L</mi></msup><mo>=</mo><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>L</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(BP1a)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-d654bc585667",
+  "kind": "p",
+  "text": "这里 ∇aC 被定义成一个向量，其元素是偏导数 ∂C/∂ajL。你可以将 ∇aC 看成是 C 关于输出激活值的改变速度。方程 (BP1)和方程 (BP1a) 的等价也是显而易见的，所以现在开始，我们会用(BP1) 表示这两个方程。举个例子，在二次代价函数时，我们有 ∇aC=(aL−y)，所以 (BP1) 的整个矩阵形式就变成",
+  "html": "<p>这里 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi></mrow></math> 被定义成一个向量，其元素是偏导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup></mrow></math>。你可以将 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi></mrow></math> 看成是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 关于输出激活值的改变速度。方程 <a href=\"#ref-4056c0d5175e\">(BP1)</a>和方程 <a href=\"#ref-fa8c3c509290\">(BP1a)</a> 的等价也是显而易见的，所以现在开始，我们会用<a href=\"#ref-4056c0d5175e\">(BP1)</a> 表示这两个方程。举个例子，在二次代价函数时，我们有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>a</mi><mi>L</mi></msup><mo>−</mo><mi>y</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，所以 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 的整个矩阵形式就变成</p>"
+ },
+ {
+  "id": "chapter-2-9b0f06371763",
+  "kind": "p",
+  "text": "δL=(aL−y)⊙σ′(zL)(30)",
+  "html": "<p><span id=\"ref-9eaa1e8031ac\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>L</mi></msup><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>a</mi><mi>L</mi></msup><mo>−</mo><mi>y</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>L</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(30)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-f8cfe050d31a",
+  "kind": "p",
+  "text": "如你所见，这个方程中的每个项都有一个很好的向量形式，所以也可以很方便地使用像 Numpy 这样的矩阵库进行计算了。\n使用下一层的误差 δl+1 来表示当前层的误差 δl： 特别地，",
+  "html": "<p>如你所见，这个方程中的每个项都有一个很好的向量形式，所以也可以很方便地使用像 Numpy 这样的矩阵库进行计算了。<br/>\n<strong>使用下一层的误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup></math> 来表示当前层的误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>l</mi></msup></math>：</strong> 特别地，</p>"
+ },
+ {
+  "id": "chapter-2-6f88fdde1373",
+  "kind": "p",
+  "text": "δl=((wl+1)Tδl+1)⊙σ′(zl)(BP2)",
+  "html": "<p><span id=\"ref-072c05ceae57\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>l</mi></msup><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi>δ</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(BP2)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-dc9ead709d64",
+  "kind": "p",
+  "text": "其中 (wl+1)T 是 (l+1)th 层权重矩阵 wl+1 的转置。这个公式看上去有些复杂，但每一个元素有很好的解释。假设我们知道 l+1th 层的误差 δl+1。当我们应用转置的权重矩阵 (wl+1)T，我们可以凭直觉地把它看作是在沿着网络反向移动误差，给了我们度量在 lth 层输出的误差方法。然后，我们进行 Hadamard 乘积运算 ⊙σ′(zl)。这会让误差通过 l 层的激活函数反向传递回来并给出在第 l 层的带权输入的误差 δ。",
+  "html": "<p>其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup></mrow></math> 是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></mrow></math> 层权重矩阵 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup></math> 的转置。这个公式看上去有些复杂，但每一个元素有很好的解释。假设我们知道 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>l</mi><mo>+</mo><msup><mn>1</mn><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></mrow></math> 层的误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup></math>。当我们应用转置的权重矩阵 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup></mrow></math>，我们可以凭直觉地把它看作是在沿着网络<strong>反向</strong>移动误差，给了我们度量在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 层输出的误差方法。然后，我们进行 Hadamard 乘积运算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>⊙</mi><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。这会让误差通过 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层的激活函数反向传递回来并给出在第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>l</mi></math> 层的带权输入的误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>δ</mi></math>。</p>"
+ },
+ {
+  "id": "chapter-2-3368a26d34b2",
+  "kind": "p",
+  "text": "通过组合 (BP1) 和 (BP2)，我们可以计算任何层的误差 δl。首先使用 (BP1) 计算 δL，然后应用方程 (BP2) 来计算 δL−1，然后再次用方程 (BP2) 来计算 δL−2，如此一步一步地反向传播完整个网络。\n代价函数关于网络中任意偏置的改变率： 就是",
+  "html": "<p>通过组合 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 和 <a href=\"#ref-072c05ceae57\">(BP2)</a>，我们可以计算任何层的误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>l</mi></msup></math>。首先使用 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>L</mi></msup></math>，然后应用方程 <a href=\"#ref-072c05ceae57\">(BP2)</a> 来计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msup></math>，然后再次用方程 <a href=\"#ref-072c05ceae57\">(BP2)</a> 来计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mrow><mi>L</mi><mo>−</mo><mn>2</mn></mrow></msup></math>，如此一步一步地反向传播完整个网络。<br/>\n<strong>代价函数关于网络中任意偏置的改变率：</strong> 就是</p>"
+ },
+ {
+  "id": "chapter-2-a8394d383c11",
+  "kind": "p",
+  "text": "∂C∂bjl=δjl(BP3)",
+  "html": "<p><span id=\"ref-1e24b03d46a3\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mo>=</mo><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(BP3)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-77f5e848fb2a",
+  "kind": "p",
+  "text": "这其实是，误差 δjl 和偏导数值 ∂C/∂bjl 完全一致。这是很好的性质，因为 (BP1) 和 (BP2) 已经告诉我们如何计算 δjl。所以就可以将 (BP3) 简记为",
+  "html": "<p>这其实是，误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></math> 和偏导数值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> <strong>完全一致</strong>。这是很好的性质，因为 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 和 <a href=\"#ref-072c05ceae57\">(BP2)</a> 已经告诉我们如何计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></math>。所以就可以将 <a href=\"#ref-1e24b03d46a3\">(BP3)</a> 简记为</p>"
+ },
+ {
+  "id": "chapter-2-af5b9be992e2",
+  "kind": "p",
+  "text": "∂C∂b=δ(31)",
+  "html": "<p><span id=\"ref-5169e1505710\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mi>δ</mi><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(31)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-46b51021df36",
+  "kind": "p",
+  "text": "其中 δ 和偏置 b 都是针对同一个神经元。\n代价函数关于任何一个权重的改变率： 特别地，",
+  "html": "<p>其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>δ</mi></math> 和偏置 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>b</mi></math> 都是针对同一个神经元。<br/>\n<strong>代价函数关于任何一个权重的改变率：</strong> 特别地，</p>"
+ },
+ {
+  "id": "chapter-2-57ce4402b4d0",
+  "kind": "p",
+  "text": "∂C∂wjkl=akl−1δjl(BP4)",
+  "html": "<p><span id=\"ref-f216177edfca\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mo>=</mo><msubsup><mi>a</mi><mi>k</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msubsup><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(BP4)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-f83f0cc102e3",
+  "kind": "p",
+  "text": "这告诉我们如何计算偏导数 ∂C/∂wjkl，其中 δl 和 al−1 这些量我们都已经知道如何计算了。方程也可以写成下面用更少下标的表示：",
+  "html": "<p>这告诉我们如何计算偏导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>l</mi></msup></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>a</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msup></math> 这些量我们都已经知道如何计算了。方程也可以写成下面用更少下标的表示：</p>"
+ },
+ {
+  "id": "chapter-2-09b3f7d3addf",
+  "kind": "p",
+  "text": "∂C∂w=ainδout(32)",
+  "html": "<p><span id=\"ref-e3ecdfcbc2e2\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac><mo>=</mo><msub><mi>a</mi><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><msub><mi>δ</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">t</mi></mrow></msub><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(32)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-1cb49e201455",
+  "kind": "p",
+  "text": "其中 ain 是输入给权重 w 的神经元的激活值，δout 是输出自权重 w 的神经元的误差。放大看看权重 w，还有两个由这个权重相连的神经元，我们给出一幅图如下：",
+  "html": "<p>其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>a</mi><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msub></math> 是输入给权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 的神经元的激活值，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>δ</mi><mrow><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">t</mi></mrow></msub></math> 是输出自权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math> 的神经元的误差。放大看看权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>w</mi></math>，还有两个由这个权重相连的神经元，我们给出一幅图如下：</p>"
+ },
+ {
+  "id": "chapter-2-39cce6b34779",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 5\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz20.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-2b0edf5961c7",
+  "kind": "p",
+  "text": "方程 (32) 的一个好的结果就是当激活值 ain 很小，ain≈0，梯度 ∂C/∂w 也会趋向很小。这样，我们就说权重缓慢学习，表示在梯度下降的时候，这个权重不会改变太多。换言之，(BP4) 的一个结果就是来自低激活值神经元的权重学习会非常缓慢。",
+  "html": "<p>方程 <a href=\"#ref-e3ecdfcbc2e2\">(32)</a> 的一个好的结果就是当激活值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>a</mi><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msub></math> 很小，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>a</mi><mrow><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">n</mi></mrow></msub><mo>≈</mo><mn>0</mn></mrow></math>，梯度 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><mi>w</mi></mrow></math> 也会趋向很小。这样，我们就说权重<strong>缓慢学习</strong>，表示在梯度下降的时候，这个权重不会改变太多。换言之，<a href=\"#ref-f216177edfca\">(BP4)</a> 的一个结果就是来自低激活值神经元的权重学习会非常缓慢。</p>"
+ },
+ {
+  "id": "chapter-2-4e2d4fcc1619",
+  "kind": "p",
+  "text": "这四个公式 (BP1)–(BP4) 同样还有其它可以理解的方面。让我们从输出层开始，先看看 (BP1) 中的项σ′(zkl)。回忆一下上一章中S型函数的图形，当 σ(zjL) 近似为0 或者 1 的时候 σ 函数变得非常平。这时 σ′(zjL)≈0。所以如果输出神经元处于或者低激活值（≈0）或者高激活值（≈1）时，最终层的权重学习缓慢。这样的情形，我们常常称输出神经元已经饱和了，并且，权重学习也会终止（或者学习非常缓慢）。类似的结果对于输出神经元的偏置也是成立的。",
+  "html": "<p>这四个公式 <a href=\"#ref-4056c0d5175e\">(BP1)</a>–<a href=\"#ref-f216177edfca\">(BP4)</a> 同样还有其它可以理解的方面。让我们从输出层开始，先看看 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 中的项<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>k</mi><mi>l</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。回忆一下<a href=\"/chapters/1/study\">上一章中S型函数的图形</a>，当 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 近似为<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math> 或者 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>1</mn></math> 的时候 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math> 函数变得非常平。这时 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>≈</mo><mn>0</mn></mrow></math>。所以如果输出神经元处于或者低激活值（<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>≈</mo><mn>0</mn></mrow></math>）或者高激活值（<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>≈</mo><mn>1</mn></mrow></math>）时，最终层的权重学习缓慢。这样的情形，我们常常称输出神经元已经<strong>饱和</strong>了，并且，权重学习也会终止（或者学习非常缓慢）。类似的结果对于输出神经元的偏置也是成立的。</p>"
+ },
+ {
+  "id": "chapter-2-cc531d271a86",
+  "kind": "p",
+  "text": "针对前面的层，我们也有类似的观点。特别地，注意在 (BP2) 中的项 σ′(zl)。这表示如果神经元已经接近饱和，δjl 很可能变小。这就导致任何输入进一个饱和的神经元的权重学习缓慢4。",
+  "html": "<p>针对前面的层，我们也有类似的观点。特别地，注意在 <a href=\"#ref-072c05ceae57\">(BP2)</a> 中的项 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。这表示如果神经元已经接近饱和，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></math> 很可能变小。这就导致任何输入进一个饱和的神经元的权重学习缓慢<a class=\"footnote-ref\" href=\"#fn4\" id=\"fnref4\" role=\"doc-noteref\"><sup>4</sup></a>。</p>"
+ },
+ {
+  "id": "chapter-2-d5ab73939e80",
+  "kind": "p",
+  "text": "总结一下，我们已经学习到，如果输入神经元激活值很低，或者输出神经元已经饱和了（过高或者过低的激活值），权重会学习缓慢。",
+  "html": "<p>总结一下，我们已经学习到，如果输入神经元激活值很低，或者输出神经元已经饱和了（过高或者过低的激活值），权重会学习缓慢。</p>"
+ },
+ {
+  "id": "chapter-2-c1d078b23a9e",
+  "kind": "p",
+  "text": "这些观测其实也不是非常出于意料的。不过，他们帮助我们完善了关于神经网络学习的背后的思维模型。而且，我们可以将这种推断方式进行推广。四个基本方程也其实对任何的激活函数都是成立的（证明中也可以看到，其实推断本身不依赖于任何具体的代价函数）所以，我们可以使用这些方程来设计有特定学习属性的激活函数。我们这里给个例子，假设我们准备选择一个（非S型）激活函数 σ 使得 σ′ 总是正数，并且不会趋近 0。这会防止在原始的S型神经元饱和时学习速度下降的情况出现。在本书的后面，我们会见到这种类型的对激活函数的改变。时时回顾这四个方程 (BP1)–(BP4) 可以帮助解释为何需要有这些尝试，以及尝试带来的影响。",
+  "html": "<p>这些观测其实也不是非常出于意料的。不过，他们帮助我们完善了关于神经网络学习的背后的思维模型。而且，我们可以将这种推断方式进行推广。四个基本方程也其实对任何的激活函数都是成立的（证明中也可以看到，其实推断本身不依赖于任何具体的代价函数）所以，我们可以使用这些方程来<strong>设计</strong>有特定学习属性的激活函数。我们这里给个例子，假设我们准备选择一个（非S型）激活函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math> 使得 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>σ</mi><mo>′</mo></msup></math> 总是正数，并且不会趋近 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>。这会防止在原始的S型神经元饱和时学习速度下降的情况出现。在本书的后面，我们会见到这种类型的对激活函数的改变。时时回顾这四个方程 <a href=\"#ref-4056c0d5175e\">(BP1)</a>–<a href=\"#ref-f216177edfca\">(BP4)</a> 可以帮助解释为何需要有这些尝试，以及尝试带来的影响。</p>"
+ },
+ {
+  "id": "chapter-2-852baa777a94",
+  "kind": "p",
+  "text": "总结：反向传播的四个方程式\n",
+  "html": "<p><strong>总结：反向传播的四个方程式</strong><span id=\"ref-720f0050271b\"></span><br/>\n</p>"
+ },
+ {
+  "id": "chapter-2-9690c6e1c33a",
+  "kind": "table",
+  "text": "\n\n\nδL=∇aC⊙σ′(zL)\n(BP1)\n\n\nδl=((wl+1)Tδl+1)⊙σ′(zl)\n(BP2)\n\n\n∂C∂bjl=δjl\n(BP3)\n\n\n∂C∂wjkl=akl−1δjl\n(BP4)\n\n\n",
+  "html": "<table>\n<tbody>\n<tr>\n<td><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>L</mi></msup><mo>=</mo><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>L</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math></td>\n<td><a href=\"#ref-4056c0d5175e\">(BP1)</a></td>\n</tr>\n<tr>\n<td><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>l</mi></msup><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi>δ</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math></td>\n<td><a href=\"#ref-072c05ceae57\">(BP2)</a></td>\n</tr>\n<tr>\n<td><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mo>=</mo><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math></td>\n<td><a href=\"#ref-1e24b03d46a3\">(BP3)</a></td>\n</tr>\n<tr>\n<td><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mo>=</mo><msubsup><mi>a</mi><mi>k</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msubsup><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math></td>\n<td><a href=\"#ref-f216177edfca\">(BP4)</a></td>\n</tr>\n</tbody>\n</table>"
+ },
+ {
+  "id": "chapter-2-0a95d53e2311",
+  "kind": "h3",
+  "text": "问题",
+  "html": "<h4 class=\"unnumbered\" id=\"问题\">问题</h4>"
+ },
+ {
+  "id": "chapter-2-083e24020da1",
+  "kind": "ul",
+  "text": "\n另一种反向传播方程的表示方式： 我已经给出了使用 Hadamard 乘积的反向传播的公式（尤其是 (BP1) 和 (BP2)）。如果你对这种特殊的乘积不熟悉，可能会有一些困惑。下面还有一种表示方式，那就是基于传统的矩阵乘法，某些读者可能会觉得很有启发。（1）证明 (BP1) 可以写成\nδL=Σ′(zL)∇aC(33)\n其中 Σ′(zL) 是一个方阵，其对角线的元素是 σ′(zjL)，其他的元素均是 0。注意，这个矩阵通过一般的矩阵乘法作用在 ∇aC 上。（2）证明 (BP2) 可以写成\nδl=Σ′(zl)(wl+1)Tδl+1(34)\n（3）结合（1）和（2）证明\nδl=Σ′(zl)(wl+1)T…Σ′(zL−1)(wL)TΣ′(zL)∇aC(35)\n对那些习惯于这种形式的矩阵乘法的读者，(BP1) (BP2) 应该更加容易理解。而我们坚持使用 Hadamard 乘积的原因在于其更快的数值实现。\n",
+  "html": "<ul>\n<li><p><strong>另一种反向传播方程的表示方式：</strong> 我已经给出了使用 Hadamard 乘积的反向传播的公式（尤其是 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 和 <a href=\"#ref-072c05ceae57\">(BP2)</a>）。如果你对这种特殊的乘积不熟悉，可能会有一些困惑。下面还有一种表示方式，那就是基于传统的矩阵乘法，某些读者可能会觉得很有启发。（1）证明 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 可以写成</p>\n<p><span id=\"ref-221bc2189635\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>L</mi></msup><mo>=</mo><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>L</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(33)</mtext></mrow></math></p>\n<p>其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>L</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 是一个方阵，其对角线的元素是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，其他的元素均是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>0</mn></math>。注意，这个矩阵通过一般的矩阵乘法作用在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi></mrow></math> 上。（2）证明 <a href=\"#ref-072c05ceae57\">(BP2)</a> 可以写成</p>\n<p><span id=\"ref-08e4d5827ae0\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>l</mi></msup><mo>=</mo><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi>δ</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(34)</mtext></mrow></math></p>\n<p>（3）结合（1）和（2）证明</p>\n<p><span id=\"ref-17f83b82fc01\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>l</mi></msup><mo>=</mo><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><mi>…</mi><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mi>L</mi></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi mathvariant=\"normal\">Σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>L</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(35)</mtext></mrow></math></p>\n<p>对那些习惯于这种形式的矩阵乘法的读者，<a href=\"#ref-4056c0d5175e\">(BP1)</a> <a href=\"#ref-072c05ceae57\">(BP2)</a> 应该更加容易理解。而我们坚持使用 Hadamard 乘积的原因在于其更快的数值实现。</p></li>\n</ul>"
+ },
+ {
+  "id": "chapter-2-0f5feef37140",
+  "kind": "section",
+  "text": "四个基本方程的证明（可选）",
+  "html": "<h3 id=\"四个基本方程的证明可选\">四个基本方程的证明（可选）</h3>"
+ },
+ {
+  "id": "chapter-2-334b79135061",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-c822d7055276\"></span></p>"
+ },
+ {
+  "id": "chapter-2-a51b3363058e",
+  "kind": "p",
+  "text": "我们现在证明这四个基本的方程 (BP1)–(BP4)。所有这些都是多元微积分的链式法则的推论。如果你熟悉链式法则，那么我鼓励你在读之前尝试自己推导。",
+  "html": "<p>我们现在证明这四个基本的方程 <a href=\"#ref-4056c0d5175e\">(BP1)</a>–<a href=\"#ref-f216177edfca\">(BP4)</a>。所有这些都是多元微积分的<a href=\"https://en.wikipedia.org/wiki/Chain_rule\">链式法则</a>的推论。如果你熟悉链式法则，那么我鼓励你在读之前尝试自己推导。</p>"
+ },
+ {
+  "id": "chapter-2-04728329a556",
+  "kind": "p",
+  "text": "让我们从方程 (BP1) 开始，它给出了输出误差 δL 的表达式。为了证明这个方程，回忆下定义：",
+  "html": "<p>让我们从方程 <a href=\"#ref-4056c0d5175e\">(BP1)</a> 开始，它给出了输出误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>L</mi></msup></math> 的表达式。为了证明这个方程，回忆下定义：</p>"
+ },
+ {
+  "id": "chapter-2-7e2f46a5eed1",
+  "kind": "p",
+  "text": "δjL=∂C∂zjL(36)",
+  "html": "<p><span id=\"ref-33a4904a9d89\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>L</mi></msubsup><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(36)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-9dc5e5550134",
+  "kind": "p",
+  "text": "应用链式法则，我们可以就输出激活值的偏导数的形式重新表示上面的偏导数：",
+  "html": "<p>应用链式法则，我们可以就输出激活值的偏导数的形式重新表示上面的偏导数：</p>"
+ },
+ {
+  "id": "chapter-2-e0feb1a0d11a",
+  "kind": "p",
+  "text": "δjL=∑k∂C∂akL∂akL∂zjL(37)",
+  "html": "<p><span id=\"ref-26511e98c435\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>L</mi></msubsup><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>k</mi><mi>L</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>k</mi><mi>L</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(37)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-ba3cebd50dbf",
+  "kind": "p",
+  "text": "这里求和是在输出层的所有神经元 k 上运行的。当然，第 kth 个神经元的输出激活值 akL 只依赖于当 k=j 时第 jth 个神经元的输入权重 zjL。所以当 k≠j 时 ∂akL/∂zjL 消失了。结果我们可以简化上一个方程为：",
+  "html": "<p>这里求和是在输出层的所有神经元 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>k</mi></math> 上运行的。当然，第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>k</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 个神经元的输出激活值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>a</mi><mi>k</mi><mi>L</mi></msubsup></math> 只依赖于当 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>=</mo><mi>j</mi></mrow></math> 时第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></math> 个神经元的输入权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup></math>。所以当 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>k</mi><mo>≠</mo><mi>j</mi></mrow></math> 时 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>k</mi><mi>L</mi></msubsup><mi>/</mi><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup></mrow></math> 消失了。结果我们可以简化上一个方程为：</p>"
+ },
+ {
+  "id": "chapter-2-7211c37e9a87",
+  "kind": "p",
+  "text": "δjL=∂C∂ajL∂ajL∂zjL(38)",
+  "html": "<p><span id=\"ref-d90dbdc7b736\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>L</mi></msubsup><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(38)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-327e2ad9adb5",
+  "kind": "p",
+  "text": "回想下 ajL=σ(zjL)，右边的第二项可以写为 σ′(zjL)，方程变成：",
+  "html": "<p>回想下 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，右边的第二项可以写为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，方程变成：</p>"
+ },
+ {
+  "id": "chapter-2-57505007a461",
+  "kind": "p",
+  "text": "δjL=∂C∂ajLσ′(zjL)(39)",
+  "html": "<p><span id=\"ref-abcfa11b45e3\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>L</mi></msubsup><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>L</mi></msubsup></mrow></mfrac><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>L</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(39)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-2d2dc210bebf",
+  "kind": "p",
+  "text": "这正是分量形式的 (BP1)。",
+  "html": "<p>这正是分量形式的 <a href=\"#ref-4056c0d5175e\">(BP1)</a>。</p>"
+ },
+ {
+  "id": "chapter-2-44f29823cc63",
+  "kind": "p",
+  "text": "下一步，我们将证明 (BP2)，它给出了以下一层误差 δl+1 的形式表示误差 δl。为此，我们想要以 δkl+1=∂C/∂zkl+1 的形式重写 δjl=∂C/∂zjl。我们可以用链式法则：",
+  "html": "<p>下一步，我们将证明 <a href=\"#ref-072c05ceae57\">(BP2)</a>，它给出了以下一层误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup></math> 的形式表示误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>l</mi></msup></math>。为此，我们想要以 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>=</mo><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>z</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow></math> 的形式重写 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup><mo>=</mo><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math>。我们可以用链式法则：</p>"
+ },
+ {
+  "id": "chapter-2-a0f113682f5a",
+  "kind": "p",
+  "text": "δjl=∂C∂zjl(40)",
+  "html": "<p><span id=\"ref-8d4c785c2b70\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(40)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-9dea1495cab7",
+  "kind": "p",
+  "text": "=∑k∂C∂zkl+1∂zkl+1∂zjl(41)",
+  "html": "<p><span id=\"ref-ee44c58be23a\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(41)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-f3d14346ffc7",
+  "kind": "p",
+  "text": "=∑k∂zkl+1∂zjlδkl+1(42)",
+  "html": "<p><span id=\"ref-a198949fa1b2\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mfrac><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><msubsup><mi>δ</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(42)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-e9f598cb16c5",
+  "kind": "p",
+  "text": "这里最后一行我们交换了右边的两项，并用 δkl+1 的定义代入。为了对最后一行的第一项求值，注意：",
+  "html": "<p>这里最后一行我们交换了右边的两项，并用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>δ</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></math> 的定义代入。为了对最后一行的第一项求值，注意：</p>"
+ },
+ {
+  "id": "chapter-2-5ef5638150b5",
+  "kind": "p",
+  "text": "zkl+1=∑jwkjl+1ajl+bkl+1=∑jwkjl+1σ(zjl)+bkl+1(43)",
+  "html": "<p><span id=\"ref-4732f103280e\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>z</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi>w</mi><mrow><mi>k</mi><mi>j</mi></mrow><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup><mo>+</mo><msubsup><mi>b</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi>w</mi><mrow><mi>k</mi><mi>j</mi></mrow><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>+</mo><msubsup><mi>b</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(43)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-8f768e087a22",
+  "kind": "p",
+  "text": "做微分，我们得到",
+  "html": "<p>做微分，我们得到</p>"
+ },
+ {
+  "id": "chapter-2-be37c793d302",
+  "kind": "p",
+  "text": "∂zkl+1∂zjl=wkjl+1σ′(zjl)(44)",
+  "html": "<p><span id=\"ref-7b488dbb4438\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mo>=</mo><msubsup><mi>w</mi><mrow><mi>k</mi><mi>j</mi></mrow><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(44)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-dcb8dc127bde",
+  "kind": "p",
+  "text": "把它代入 (42) 我们得到",
+  "html": "<p>把它代入 <a href=\"#ref-a198949fa1b2\">(42)</a> 我们得到</p>"
+ },
+ {
+  "id": "chapter-2-17d687f3e258",
+  "kind": "p",
+  "text": "δjl=∑kwkjl+1δkl+1σ′(zjl)(45)",
+  "html": "<p><span id=\"ref-9a7ed3475155\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>w</mi><mrow><mi>k</mi><mi>j</mi></mrow><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><msubsup><mi>δ</mi><mi>k</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(45)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-b81cb72f8a25",
+  "kind": "p",
+  "text": "这正是以分量形式写的 (BP2)。",
+  "html": "<p>这正是以分量形式写的 <a href=\"#ref-072c05ceae57\">(BP2)</a>。</p>"
+ },
+ {
+  "id": "chapter-2-4d5d46290398",
+  "kind": "p",
+  "text": "我们想证明的最后两个方程是 (BP3) 和 (BP4)。它们同样遵循链式法则，和前面两个方程的证明相似。我把它们留给你做为练习。",
+  "html": "<p>我们想证明的最后两个方程是 <a href=\"#ref-1e24b03d46a3\">(BP3)</a> 和 <a href=\"#ref-f216177edfca\">(BP4)</a>。它们同样遵循链式法则，和前面两个方程的证明相似。我把它们留给你做为练习。</p>"
+ },
+ {
+  "id": "chapter-2-eace690efe9b",
+  "kind": "h3",
+  "text": "练习",
+  "html": "<h4 class=\"unnumbered\" id=\"练习\">练习</h4>"
+ },
+ {
+  "id": "chapter-2-3212572bd1ff",
+  "kind": "ul",
+  "text": "\n证明方程 (BP3) 和 (BP4)。\n",
+  "html": "<ul>\n<li><p>证明方程 <a href=\"#ref-1e24b03d46a3\">(BP3)</a> 和 <a href=\"#ref-f216177edfca\">(BP4)</a>。</p></li>\n</ul>"
+ },
+ {
+  "id": "chapter-2-e8c9f64a1b8a",
+  "kind": "p",
+  "text": "这样我们就完成了反向传播四个基本公式的证明。证明本身看起来复杂。但是实际上就是细心地应用链式法则。我们可以将反向传播看成是一种系统性地应用多元微积分中的链式法则来计算代价函数的梯度的方式。这些就是反向传播理论上的内容 —— 剩下的是实现细节。",
+  "html": "<p>这样我们就完成了反向传播四个基本公式的证明。证明本身看起来复杂。但是实际上就是细心地应用链式法则。我们可以将反向传播看成是一种系统性地应用多元微积分中的链式法则来计算代价函数的梯度的方式。这些就是反向传播理论上的内容 —— 剩下的是实现细节。</p>"
+ },
+ {
+  "id": "chapter-2-f3bd85249ad3",
+  "kind": "section",
+  "text": "反向传播算法",
+  "html": "<h3 id=\"反向传播算法\">反向传播算法</h3>"
+ },
+ {
+  "id": "chapter-2-e5854e075efb",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-2a826aee25cd\"></span></p>"
+ },
+ {
+  "id": "chapter-2-e7da28887d6a",
+  "kind": "p",
+  "text": "反向传播方程给出了一种计算代价函数梯度的方法。让我们显式地用算法描述出来：",
+  "html": "<p>反向传播方程给出了一种计算代价函数梯度的方法。让我们显式地用算法描述出来：</p>"
+ },
+ {
+  "id": "chapter-2-d148a65c19a0",
+  "kind": "ol",
+  "text": "\n输入 x： 为输入层设置对应的激活值 a1 。\n前向传播： 对每个 l=2,3,...,L 计算相应的 zl=wlal−1+bl 和 al=σ(zl)\n输出层误差 δL： 计算向量 δL=∇aC⊙σ′(zL)\n反向误差传播： 对每个 l=L−1,L−2,...,2，计算 δl=((wl+1)Tδl+1)⊙σ′(zl)\n输出： 代价函数的梯度由 ∂C∂wjkl=akl−1δjl 和 ∂C∂bjl=δjl 得出\n",
+  "html": "<ol>\n<li><p><strong>输入 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>：</strong> 为输入层设置对应的激活值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>a</mi><mn>1</mn></msup></math> 。</p></li>\n<li><p><strong>前向传播：</strong> 对每个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>l</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mi>.</mi><mi>.</mi><mi>.</mi><mo>,</mo><mi>L</mi></mrow></math> 计算相应的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>z</mi><mi>l</mi></msup><mo>=</mo><msup><mi>w</mi><mi>l</mi></msup><msup><mi>a</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>b</mi><mi>l</mi></msup></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mi>l</mi></msup><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math></p></li>\n<li><p><strong>输出层误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>L</mi></msup></math>：</strong> 计算向量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>L</mi></msup><mo>=</mo><msub><mi>∇</mi><mi>a</mi></msub><mi>C</mi><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>L</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math></p></li>\n<li><p><strong>反向误差传播：</strong> 对每个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>l</mi><mo>=</mo><mi>L</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>L</mi><mo>−</mo><mn>2</mn><mo>,</mo><mi>.</mi><mi>.</mi><mi>.</mi><mo>,</mo><mn>2</mn></mrow></math>，计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mi>l</mi></msup><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi>δ</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mi>l</mi></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math></p></li>\n<li><p><strong>输出：</strong> 代价函数的梯度由 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mo>=</mo><msubsup><mi>a</mi><mi>k</mi><mrow><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msubsup><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mo>=</mo><msubsup><mi>δ</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 得出</p></li>\n</ol>"
+ },
+ {
+  "id": "chapter-2-9e9611c58bd3",
+  "kind": "p",
+  "text": "检视这个算法，你可以看到为何它被称作反向传播。我们从最后一层开始向后计算误差向量 δl。这看起来有点奇怪，为何要从后面开始。但是如果你认真思考反向传播的证明，这种反向移动其实是代价函数是网络输出的函数的结果。为了理解代价随前面层的权重和偏置变化的规律，我们需要重复作用链式法则，反向地获得需要的表达式。",
+  "html": "<p>检视这个算法，你可以看到为何它被称作<strong>反向</strong>传播。我们从最后一层开始向后计算误差向量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mi>l</mi></msup></math>。这看起来有点奇怪，为何要从后面开始。但是如果你认真思考反向传播的证明，这种反向移动其实是代价函数是网络输出的函数的结果。为了理解代价随前面层的权重和偏置变化的规律，我们需要重复作用链式法则，反向地获得需要的表达式。</p>"
+ },
+ {
+  "id": "chapter-2-9acaf08bed98",
+  "kind": "h3",
+  "text": "练习",
+  "html": "<h4 class=\"unnumbered\" id=\"练习-1\">练习</h4>"
+ },
+ {
+  "id": "chapter-2-a524557dd294",
+  "kind": "ul",
+  "text": "\n使用单个修正的神经元的反向传播假设我们改变一个前馈网络中的单个神经元，使得那个神经元的输出是 f(∑jwjxj+b)，其中 f 是和 S 型函数不同的某一函数。我们如何调整反向传播算法？\n线性神经元上的反向传播假设我们将非线性神经元的 σ 函数替换为 σ(z)=z。重写反向传播算法。\n",
+  "html": "<ul>\n<li><p><strong>使用单个修正的神经元的反向传播</strong>假设我们改变一个前馈网络中的单个神经元，使得那个神经元的输出是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>f</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>w</mi><mi>j</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><mi>b</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math> 是和 S 型函数不同的某一函数。我们如何调整反向传播算法？</p></li>\n<li><p><strong>线性神经元上的反向传播</strong>假设我们将非线性神经元的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math> 函数替换为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>z</mi><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>=</mo><mi>z</mi></mrow></math>。重写反向传播算法。</p></li>\n</ul>"
+ },
+ {
+  "id": "chapter-2-b672d2058e10",
+  "kind": "p",
+  "text": "正如我们上面所讲的，反向传播算法对一个训练样本计算代价函数的梯度，C=Cx。在实践中，通常将反向传播算法和诸如随机梯度下降这样的学习算法进行组合使用，我们会对许多训练样本计算对应的梯度。特别地，给定一个大小为 m 的小批量数据，下面的算法在这个小批量数据的基础上应用一步梯度下降学习算法：",
+  "html": "<p>正如我们上面所讲的，反向传播算法对一个训练样本计算代价函数的梯度，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>=</mo><msub><mi>C</mi><mi>x</mi></msub></mrow></math>。在实践中，通常将反向传播算法和诸如随机梯度下降这样的学习算法进行组合使用，我们会对许多训练样本计算对应的梯度。特别地，给定一个大小为 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>m</mi></math> 的小批量数据，下面的算法在这个小批量数据的基础上应用一步梯度下降学习算法：</p>"
+ },
+ {
+  "id": "chapter-2-53743a4d9b70",
+  "kind": "ol",
+  "text": "\n输入训练样本的集合\n对每个训练样本 x： 设置对应的输入激活 ax,1，并执行下面的步骤：\n\n前向传播： 对每个 l=2,3,...,L 计算 zx,l=wlax,l−1+bl 和 ax,l=σ(zx,l)。\n输出误差 δx,L： 计算向量 δx,L=∇aCx⊙σ′(zx,L)。\n反向传播误差： 对每个 l=L−1,L−2,...,2 计算 δx,l=((wl+1)Tδx,l+1)⊙σ′(zx,l)。\n\n梯度下降： 对每个 l=L−1,L−2,...,2 根据 wl→wl−ηm∑xδx,l(ax,l−1)T 和 bl→bl−ηm∑xδx,l 更新权重和偏置。\n",
+  "html": "<ol>\n<li><p><strong>输入训练样本的集合</strong></p></li>\n<li><p><strong>对每个训练样本 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>：</strong> 设置对应的输入激活 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>a</mi><mrow><mi>x</mi><mo>,</mo><mn>1</mn></mrow></msup></math>，并执行下面的步骤：</p>\n<ul>\n<li><p><strong>前向传播：</strong> 对每个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>l</mi><mo>=</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mi>.</mi><mi>.</mi><mi>.</mi><mo>,</mo><mi>L</mi></mrow></math> 计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>z</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi></mrow></msup><mo>=</mo><msup><mi>w</mi><mi>l</mi></msup><msup><mi>a</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>b</mi><mi>l</mi></msup></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>a</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi></mrow></msup><mo>=</mo><mi>σ</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。</p></li>\n<li><p><strong>输出误差 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>δ</mi><mrow><mi>x</mi><mo>,</mo><mi>L</mi></mrow></msup></math>：</strong> 计算向量 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mrow><mi>x</mi><mo>,</mo><mi>L</mi></mrow></msup><mo>=</mo><msub><mi>∇</mi><mi>a</mi></msub><msub><mi>C</mi><mi>x</mi></msub><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mrow><mi>x</mi><mo>,</mo><mi>L</mi></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。</p></li>\n<li><p><strong>反向传播误差：</strong> 对每个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>l</mi><mo>=</mo><mi>L</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>L</mi><mo>−</mo><mn>2</mn><mo>,</mo><mi>.</mi><mi>.</mi><mi>.</mi><mo>,</mo><mn>2</mn></mrow></math> 计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>δ</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi></mrow></msup><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup><msup><mi>δ</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>⊙</mo><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>z</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi></mrow></msup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>。</p></li>\n</ul></li>\n<li><p><strong>梯度下降：</strong> 对每个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>l</mi><mo>=</mo><mi>L</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>L</mi><mo>−</mo><mn>2</mn><mo>,</mo><mi>.</mi><mi>.</mi><mi>.</mi><mo>,</mo><mn>2</mn></mrow></math> 根据 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>w</mi><mi>l</mi></msup><mo>→</mo><msup><mi>w</mi><mi>l</mi></msup><mo>−</mo><mfrac><mi>η</mi><mi>m</mi></mfrac><msub><mo>∑</mo><mi>x</mi></msub><msup><mi>δ</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi></mrow></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msup><mi>a</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mi>T</mi></msup></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>b</mi><mi>l</mi></msup><mo>→</mo><msup><mi>b</mi><mi>l</mi></msup><mo>−</mo><mfrac><mi>η</mi><mi>m</mi></mfrac><msub><mo>∑</mo><mi>x</mi></msub><msup><mi>δ</mi><mrow><mi>x</mi><mo>,</mo><mi>l</mi></mrow></msup></mrow></math> 更新权重和偏置。</p></li>\n</ol>"
+ },
+ {
+  "id": "chapter-2-a0f164bec4ec",
+  "kind": "p",
+  "text": "当然，在实践中实现随机梯度下降，我们还需要一个产生训练样本的小批量数据的循环，还有就是多重迭代期的循环。这里我们先省略了。",
+  "html": "<p>当然，在实践中实现随机梯度下降，我们还需要一个产生训练样本的小批量数据的循环，还有就是多重迭代期的循环。这里我们先省略了。</p>"
+ },
+ {
+  "id": "chapter-2-d75edab5fcd8",
+  "kind": "section",
+  "text": "代码",
+  "html": "<h3 id=\"代码\">代码</h3>"
+ },
+ {
+  "id": "chapter-2-0a67a07375b6",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-b3dd975e333a\"></span></p>"
+ },
+ {
+  "id": "chapter-2-dc920f7c6072",
+  "kind": "p",
+  "text": "理解了抽象的反向传播的理论知识，我们现在就可以学习上一章中使用的实现反向传播的代码了。回想上一章的代码，需要研究的是在 Network 类中的 update_mini_batch 和 backprop 方法。这些方法的代码其实是我们上面的算法描述的直接翻版。特别地，update_mini_batch 方法通过计算当前 mini_batch 中的训练样本对 Network 的权重和偏置进行了更新：",
+  "html": "<p>理解了抽象的反向传播的理论知识，我们现在就可以学习上一章中使用的实现反向传播的代码了。回想<a href=\"/chapters/1/study#anchor-ch1-implementation\">上一章</a>的代码，需要研究的是在 <code>Network</code> 类中的 <code>update_mini_batch</code> 和 <code>backprop</code> 方法。这些方法的代码其实是我们上面的算法描述的直接翻版。特别地，<code>update_mini_batch</code> 方法通过计算当前 <code>mini_batch</code> 中的训练样本对 <code>Network</code> 的权重和偏置进行了更新：</p>"
+ },
+ {
+  "id": "chapter-2-f528ed070aa7",
+  "kind": "pre",
+  "text": "class Network(object):\n...\n    def update_mini_batch(self, mini_batch, eta):\n        \"\"\"Update the network's weights and biases by applying\n        gradient descent using backpropagation to a single mini batch.\n        The \"mini_batch\" is a list of tuples \"(x, y)\", and \"eta\"\n        is the learning rate.\"\"\"\n        nabla_b = [np.zeros(b.shape) for b in self.biases]\n        nabla_w = [np.zeros(w.shape) for w in self.weights]\n        for x, y in mini_batch:\n            delta_nabla_b, delta_nabla_w = self.backprop(x, y)\n            nabla_b = [nb+dnb for nb, dnb in zip(nabla_b, delta_nabla_b)]\n            nabla_w = [nw+dnw for nw, dnw in zip(nabla_w, delta_nabla_w)]\n        self.weights = [w-(eta/len(mini_batch))*nw\n                        for w, nw in zip(self.weights, nabla_w)]\n        self.biases = [b-(eta/len(mini_batch))*nb\n                       for b, nb in zip(self.biases, nabla_b)]",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>class Network(object):\n...\n    def update_mini_batch(self, mini_batch, eta):\n        \"\"\"Update the network's weights and biases by applying\n        gradient descent using backpropagation to a single mini batch.\n        The \"mini_batch\" is a list of tuples \"(x, y)\", and \"eta\"\n        is the learning rate.\"\"\"\n        nabla_b = [np.zeros(b.shape) for b in self.biases]\n        nabla_w = [np.zeros(w.shape) for w in self.weights]\n        for x, y in mini_batch:\n            delta_nabla_b, delta_nabla_w = self.backprop(x, y)\n            nabla_b = [nb+dnb for nb, dnb in zip(nabla_b, delta_nabla_b)]\n            nabla_w = [nw+dnw for nw, dnw in zip(nabla_w, delta_nabla_w)]\n        self.weights = [w-(eta/len(mini_batch))*nw\n                        for w, nw in zip(self.weights, nabla_w)]\n        self.biases = [b-(eta/len(mini_batch))*nb\n                       for b, nb in zip(self.biases, nabla_b)]</code></pre>"
+ },
+ {
+  "id": "chapter-2-e02cc9937b2b",
+  "kind": "p",
+  "text": "主要工作其实是在 delta_nabla_b，delta_nabla_w = self.backprop(x, y) 这里完成的，调用了 backprop 方法计算出了偏导数， ∂Cx/∂bjl 和 ∂Cx/∂wjkl。 backprop 方法跟上一节的算法基本一致。这里只有个小小的差异 —— 我们使用一个略微不同的方式来索引神经网络的层。这个改变其实是为了 Python 的特性 —— 负值索引的使用能够让我们从列表的最后往前遍历，如 l[-3] 其实是列表中的倒数第三个元素。下面 backprop 的代码，和一些帮助函数一起，被用于计算 σ、导数 σ′ 及代价函数的导数。所以理解了这些，我们就完全可以掌握所有的代码了。如果某些东西让你困惑，你可能需要参考代码的原始描述（以及完整清单）。",
+  "html": "<p>主要工作其实是在 <code>delta_nabla_b</code>，<code>delta_nabla_w = self.backprop(x, y)</code> 这里完成的，调用了 <code>backprop</code> 方法计算出了偏导数， <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><msub><mi>C</mi><mi>x</mi></msub><mi>/</mi><mi>∂</mi><msubsup><mi>b</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><msub><mi>C</mi><mi>x</mi></msub><mi>/</mi><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math>。 <code>backprop</code> 方法跟上一节的算法基本一致。这里只有个小小的差异 —— 我们使用一个略微不同的方式来索引神经网络的层。这个改变其实是为了 Python 的特性 —— 负值索引的使用能够让我们从列表的最后往前遍历，如 <code>l[-3]</code> 其实是列表中的倒数第三个元素。下面 <code>backprop</code> 的代码，和一些帮助函数一起，被用于计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>σ</mi></math>、导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>σ</mi><mo>′</mo></msup></math> 及代价函数的导数。所以理解了这些，我们就完全可以掌握所有的代码了。如果某些东西让你困惑，你可能需要参考<a href=\"/chapters/1/study#anchor-ch1-implementation\">代码的原始描述（以及完整清单）</a>。</p>"
+ },
+ {
+  "id": "chapter-2-8c70f0d5a9fb",
+  "kind": "pre",
+  "text": "class Network(object):\n...\n   def backprop(self, x, y):\n        \"\"\"Return a tuple \"(nabla_b, nabla_w)\" representing the\n        gradient for the cost function C_x.  \"nabla_b\" and\n        \"nabla_w\" are layer-by-layer lists of numpy arrays, similar\n        to \"self.biases\" and \"self.weights\".\"\"\"\n        nabla_b = [np.zeros(b.shape) for b in self.biases]\n        nabla_w = [np.zeros(w.shape) for w in self.weights]\n        # feedforward\n        activation = x\n        activations = [x] # list to store all the activations, layer by layer\n        zs = [] # list to store all the z vectors, layer by layer\n        for b, w in zip(self.biases, self.weights):\n            z = np.dot(w, activation)+b\n            zs.append(z)\n            activation = sigmoid(z)\n            activations.append(activation)\n        # backward pass\n        delta = self.cost_derivative(activations[-1], y) * \\\n            sigmoid_prime(zs[-1])\n        nabla_b[-1] = delta\n        nabla_w[-1] = np.dot(delta, activations[-2].transpose())\n        # Note that the variable l in the loop below is used a little\n        # differently to the notation in Chapter 2 of the book.  Here,\n        # l = 1 means the last layer of neurons, l = 2 is the\n        # second-last layer, and so on.  It's a renumbering of the\n        # scheme in the book, used here to take advantage of the fact\n        # that Python can use negative indices in lists.\n        for l in xrange(2, self.num_layers):\n            z = zs[-l]\n            sp = sigmoid_prime(z)\n            delta = np.dot(self.weights[-l+1].transpose(), delta) * sp\n            nabla_b[-l] = delta\n            nabla_w[-l] = np.dot(delta, activations[-l-1].transpose())\n        return (nabla_b, nabla_w)\n\n...\n\n    def cost_derivative(self, output_activations, y):\n        \"\"\"Return the vector of partial derivatives \\partial C_x /\n        \\partial a for the output activations.\"\"\"\n        return (output_activations-y)\n\ndef sigmoid(z):\n    \"\"\"The sigmoid function.\"\"\"\n    return 1.0/(1.0+np.exp(-z))\n\ndef sigmoid_prime(z):\n    \"\"\"Derivative of the sigmoid function.\"\"\"\n    return sigmoid(z)*(1-sigmoid(z))",
+  "html": "<pre class=\"python\" data-language=\"Python\"><code>class Network(object):\n...\n   def backprop(self, x, y):\n        \"\"\"Return a tuple \"(nabla_b, nabla_w)\" representing the\n        gradient for the cost function C_x.  \"nabla_b\" and\n        \"nabla_w\" are layer-by-layer lists of numpy arrays, similar\n        to \"self.biases\" and \"self.weights\".\"\"\"\n        nabla_b = [np.zeros(b.shape) for b in self.biases]\n        nabla_w = [np.zeros(w.shape) for w in self.weights]\n        # feedforward\n        activation = x\n        activations = [x] # list to store all the activations, layer by layer\n        zs = [] # list to store all the z vectors, layer by layer\n        for b, w in zip(self.biases, self.weights):\n            z = np.dot(w, activation)+b\n            zs.append(z)\n            activation = sigmoid(z)\n            activations.append(activation)\n        # backward pass\n        delta = self.cost_derivative(activations[-1], y) * \\\n            sigmoid_prime(zs[-1])\n        nabla_b[-1] = delta\n        nabla_w[-1] = np.dot(delta, activations[-2].transpose())\n        # Note that the variable l in the loop below is used a little\n        # differently to the notation in Chapter 2 of the book.  Here,\n        # l = 1 means the last layer of neurons, l = 2 is the\n        # second-last layer, and so on.  It's a renumbering of the\n        # scheme in the book, used here to take advantage of the fact\n        # that Python can use negative indices in lists.\n        for l in xrange(2, self.num_layers):\n            z = zs[-l]\n            sp = sigmoid_prime(z)\n            delta = np.dot(self.weights[-l+1].transpose(), delta) * sp\n            nabla_b[-l] = delta\n            nabla_w[-l] = np.dot(delta, activations[-l-1].transpose())\n        return (nabla_b, nabla_w)\n\n...\n\n    def cost_derivative(self, output_activations, y):\n        \"\"\"Return the vector of partial derivatives \\partial C_x /\n        \\partial a for the output activations.\"\"\"\n        return (output_activations-y)\n\ndef sigmoid(z):\n    \"\"\"The sigmoid function.\"\"\"\n    return 1.0/(1.0+np.exp(-z))\n\ndef sigmoid_prime(z):\n    \"\"\"Derivative of the sigmoid function.\"\"\"\n    return sigmoid(z)*(1-sigmoid(z))</code></pre>"
+ },
+ {
+  "id": "chapter-2-2ea7397d1805",
+  "kind": "h3",
+  "text": "问题",
+  "html": "<h4 class=\"unnumbered\" id=\"问题-1\">问题</h4>"
+ },
+ {
+  "id": "chapter-2-04a6a24e96d3",
+  "kind": "ul",
+  "text": "\n在一个小批量数据上的反向传播的全矩阵方法我们对于随机梯度下降的实现是对一个小批量数据中的训练样本进行遍历。所以也可以更改 反向传播算法使得它同时对一个小批量数据中的所有样本进行梯度计算。这个想法其实就是我们可以用一个矩阵 X=[x1,x2,...,xm]，其中每列就是在 小批量数据中的向量，而不是单个的输入向量，x。我们通过乘权重矩阵，加上对应的偏置进行前向传播，在所有地方应用S型函数。然后按照类似的过程进行反向传播。请显式写出这种方法下的伪代码。更改 network.py 来实现这个方案。这样做的好处其实利用到了现代的线性代数库。所以，这会比在 小批量数据上进行遍历要运行得更快（在我的笔记本电脑上，在MNIST 分类问题上，我相较于上一章的实现获得了 2 倍的速度提升）。在实际应用中，所有靠谱的 反向传播的库都是用了类似的基于矩阵或者其变化形式来实现的。\n",
+  "html": "<ul>\n<li><p><strong>在一个小批量数据上的反向传播的全矩阵方法</strong>我们对于随机梯度下降的实现是对一个小批量数据中的训练样本进行遍历。所以也可以更改 反向传播算法使得它同时对一个小批量数据中的所有样本进行梯度计算。这个想法其实就是我们可以用一个矩阵 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>X</mi><mo>=</mo><mo form=\"prefix\" stretchy=\"false\">[</mo><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mi>.</mi><mi>.</mi><mi>.</mi><mo>,</mo><msub><mi>x</mi><mi>m</mi></msub><mo form=\"postfix\" stretchy=\"false\">]</mo></mrow></math>，其中每列就是在 小批量数据中的向量，而不是单个的输入向量，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>。我们通过乘权重矩阵，加上对应的偏置进行前向传播，在所有地方应用S型函数。然后按照类似的过程进行反向传播。请显式写出这种方法下的伪代码。更改 <code>network.py</code> 来实现这个方案。这样做的好处其实利用到了现代的线性代数库。所以，这会比在 小批量数据上进行遍历要运行得更快（在我的笔记本电脑上，在MNIST 分类问题上，我相较于上一章的实现获得了 2 倍的速度提升）。在实际应用中，所有靠谱的 反向传播的库都是用了类似的基于矩阵或者其变化形式来实现的。</p></li>\n</ul>"
+ },
+ {
+  "id": "chapter-2-def080610ac7",
+  "kind": "section",
+  "text": "在哪种层面上，反向传播是快速的算法？",
+  "html": "<h3 id=\"在哪种层面上反向传播是快速的算法\">在哪种层面上，反向传播是快速的算法？</h3>"
+ },
+ {
+  "id": "chapter-2-37cf003ef8a9",
+  "kind": "p",
+  "text": "在哪种层面上，反向传播是快速的算法？为了回答这个问题，首先考虑另一个计算梯度的方法。就当我们回到上世界50、60年代的神经网络研究。假设你是世界上首个考虑使用梯度下降方法学习的那位！为了让自己的想法可行，就必须找出计算代价函数梯度的方法。想想自己学到的微积分，决定试试看链式法则来计算梯度。但玩了一会后，就发现代数式看起来非常复杂，然后就退缩了。所以就试着找另外的方式。你决定仅仅把代价看做权重的函数 C=C(w)（我们马上会回到偏置）。你给这些权重 w1,w2,… 进行编号，期望计算某些权重 wj 的偏导数 ∂C/∂wj。而一种近似的方法就是下面这种：",
+  "html": "<p>在哪种层面上，反向传播是快速的算法？为了回答这个问题，首先考虑另一个计算梯度的方法。就当我们回到上世界50、60年代的神经网络研究。假设你是世界上首个考虑使用梯度下降方法学习的那位！为了让自己的想法可行，就必须找出计算代价函数梯度的方法。想想自己学到的微积分，决定试试看链式法则来计算梯度。但玩了一会后，就发现代数式看起来非常复杂，然后就退缩了。所以就试着找另外的方式。你决定仅仅把代价看做权重的函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo>=</mo><mi>C</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>（我们马上会回到偏置）。你给这些权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>w</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi></mrow></math> 进行编号，期望计算某些权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mi>j</mi></msub></math> 的偏导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></math>。而一种近似的方法就是下面这种：</p>"
+ },
+ {
+  "id": "chapter-2-018dbaeaca00",
+  "kind": "p",
+  "text": "∂C∂wj≈C(w+ϵej)−C(w)ϵ(46)",
+  "html": "<p><span id=\"ref-bc699627260d\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>≈</mo><mfrac><mrow><mi>C</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mo>+</mo><mi>ϵ</mi><msub><mi>e</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo><mo>−</mo><mi>C</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow><mi>ϵ</mi></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(46)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-768df985001e",
+  "kind": "p",
+  "text": "其中 ϵ>0 是一个很小的正数，而 ej 是在第 j 个方向上的单位向量。换句话说，我们可以通过计算两个接近相同的 wj 值的代价 C 来估计 ∂C/∂wj，然后应用公式 (46)。同样方法也可以用来计算 ∂C/∂b。",
+  "html": "<p>其中 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 是一个很小的正数，而 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>e</mi><mi>j</mi></msub></math> 是在第 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>j</mi></math> 个方向上的单位向量。换句话说，我们可以通过计算两个接近相同的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mi>j</mi></msub></math> 值的代价 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 来估计 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></math>，然后应用公式 <a href=\"#ref-bc699627260d\">(46)</a>。同样方法也可以用来计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><mi>b</mi></mrow></math>。</p>"
+ },
+ {
+  "id": "chapter-2-5d50b771281e",
+  "kind": "p",
+  "text": "这个方法看起来非常有希望。概念上易懂，容易实现，使用几行代码就可以搞定。看起来，这样的方法要比使用链式法则来计算梯度还要有效。",
+  "html": "<p>这个方法看起来非常有希望。概念上易懂，容易实现，使用几行代码就可以搞定。看起来，这样的方法要比使用链式法则来计算梯度还要有效。</p>"
+ },
+ {
+  "id": "chapter-2-e7eff8e466f9",
+  "kind": "p",
+  "text": "然后，遗憾的是，当你实现了之后，运行起来这样的方法非常缓慢。为了理解原因，想象我们的网络中有 1,000,000 权重。对每个不同的权重 wj 我们需要计算 C(w+ϵej) 来计算 ∂C/∂wj。这意味着为了计算梯度，我们需要计算代价函数 1,000,000 次，需要 1,000,000 前向传播（对每个样本）。我们同样需要计算 C(w)，总共是一次网络传播需要 1,000,001 次。",
+  "html": "<p>然后，遗憾的是，当你实现了之后，运行起来这样的方法非常缓慢。为了理解原因，想象我们的网络中有 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn></mrow></math> 权重。对每个不同的权重 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>w</mi><mi>j</mi></msub></math> 我们需要计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mo>+</mo><mi>ϵ</mi><msub><mi>e</mi><mi>j</mi></msub><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 来计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></math>。这意味着为了计算梯度，我们需要计算代价函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn></mrow></math> 次，需要 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>000</mn></mrow></math> 前向传播（对每个样本）。我们同样需要计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>C</mi><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>w</mi><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math>，总共是一次网络传播需要 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>,</mo><mn>000</mn><mo>,</mo><mn>001</mn></mrow></math> 次。</p>"
+ },
+ {
+  "id": "chapter-2-eca701aac6c1",
+  "kind": "p",
+  "text": "反向传播聪明的地方就是它确保我们可以同时计算所有的偏导数 ∂C/∂wj，仅仅使用一次前向传播，加上一次后向传播。粗略地说，后向传播的计算代价和前向的一样5。所以反向传播总的计算代价大概是两倍的前向传播。比起直接计算导数，显然反向传播有着更大的优势。所以即使反向传播看起来要比 (46) 更加复杂，但实际上要更快。",
+  "html": "<p>反向传播聪明的地方就是它确保我们可以同时计算<strong>所有的</strong>偏导数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></math>，仅仅使用一次前向传播，加上一次后向传播。粗略地说，后向传播的计算代价和前向的一样<a class=\"footnote-ref\" href=\"#fn5\" id=\"fnref5\" role=\"doc-noteref\"><sup>5</sup></a>。所以反向传播总的计算代价大概是两倍的前向传播。比起直接计算导数，显然反向传播有着更大的优势。所以即使反向传播看起来要比 <a href=\"#ref-bc699627260d\">(46)</a> 更加复杂，但实际上要更快。</p>"
+ },
+ {
+  "id": "chapter-2-f39ef5a9cc1f",
+  "kind": "p",
+  "text": "这个加速算法在 1986 年首次被众人接受，并直接导致神经网络可以处理的问题的扩展。这也导致了大量的研究者涌向了神经网络方向。当然，反向传播并不是万能钥匙。在 1980 年代后期，人们尝试挑战极限，尤其是尝试使用反向传播来训练深度神经网络。本书后面，我们将看到现代计算机和一些聪明的新想法已经让反向传播成功地训练这样的深度神经网络。",
+  "html": "<p>这个加速算法在 1986 年首次被众人接受，并直接导致神经网络可以处理的问题的扩展。这也导致了大量的研究者涌向了神经网络方向。当然，反向传播并不是万能钥匙。在 1980 年代后期，人们尝试挑战极限，尤其是尝试使用反向传播来训练深度神经网络。本书后面，我们将看到现代计算机和一些聪明的新想法已经让反向传播成功地训练这样的深度神经网络。</p>"
+ },
+ {
+  "id": "chapter-2-e5c7e82ca324",
+  "kind": "section",
+  "text": "反向传播：全局观",
+  "html": "<h3 id=\"反向传播全局观\">反向传播：全局观</h3>"
+ },
+ {
+  "id": "chapter-2-ae139ea42487",
+  "kind": "p",
+  "text": "",
+  "html": "<p><span id=\"ref-199946096592\"></span></p>"
+ },
+ {
+  "id": "chapter-2-5531fb4a5256",
+  "kind": "p",
+  "text": "正如我所讲解的，反向传播提出了两个神秘的问题。首先，这个算法真正在干什么？我们已经建立起从输出处的误差被反向传回的画面。但是我们能够更深入一些，构造出一种更加深刻的直觉来解释所有这些矩阵和向量乘法么？第二神秘点就是，某人为什么能发现这个反向传播？跟着一个算法跑一遍甚至能够理解证明算法可以运行这是一回事。这并不真的意味着你理解了这个问题到一定程度，能够发现这个算法。是否有一个推理的思路可以指引你发现反向传播算法？本节，我们来探讨一下这两个谜题。",
+  "html": "<p>正如我所讲解的，反向传播提出了两个神秘的问题。首先，这个算法真正在干什么？我们已经建立起从输出处的误差被反向传回的画面。但是我们能够更深入一些，构造出一种更加深刻的直觉来解释所有这些矩阵和向量乘法么？第二神秘点就是，某人为什么能发现这个反向传播？跟着一个算法跑一遍甚至能够理解证明算法可以运行这是一回事。这并不真的意味着你理解了这个问题到一定程度，能够发现这个算法。是否有一个推理的思路可以指引你发现反向传播算法？本节，我们来探讨一下这两个谜题。</p>"
+ },
+ {
+  "id": "chapter-2-11f77b5df6d9",
+  "kind": "p",
+  "text": "为了提升我们关于算法究竟做了什么的直觉，假设我们已经对一些网络中的 wjkl 做一点小小的变动 Δwjkl：",
+  "html": "<p>为了提升我们关于算法究竟做了什么的直觉，假设我们已经对一些网络中的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></math> 做一点小小的变动 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math>：</p>"
+ },
+ {
+  "id": "chapter-2-1947b0f4b31a",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 6\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz22.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-5c28395c72b2",
+  "kind": "p",
+  "text": "这个改变会导致在输出激活值上的相应改变：",
+  "html": "<p>这个改变会导致在输出激活值上的相应改变：</p>"
+ },
+ {
+  "id": "chapter-2-2f2f0dded39b",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 7\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz23.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-5bb8919b2652",
+  "kind": "p",
+  "text": "然后，会产生对下一层所有激活值的改变：",
+  "html": "<p>然后，会产生对下一层<strong>所有</strong>激活值的改变：</p>"
+ },
+ {
+  "id": "chapter-2-77312c2d83ee",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 8\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz24.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-0a49c76d35bf",
+  "kind": "p",
+  "text": "接着，这些改变都将影响到一个个下一层，到达输出层，最终影响代价函数：",
+  "html": "<p>接着，这些改变都将影响到一个个下一层，到达输出层，最终影响代价函数：</p>"
+ },
+ {
+  "id": "chapter-2-3589fbe735ba",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 9\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz25.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-20f3c0f106cf",
+  "kind": "p",
+  "text": "所以代价函数 ΔC 改变和 Δwjkl 就按照下面的公式关联起来了：",
+  "html": "<p>所以代价函数 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><mi>C</mi></mrow></math> 改变和 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math> 就按照下面的公式关联起来了：</p>"
+ },
+ {
+  "id": "chapter-2-1e347043c1fd",
+  "kind": "p",
+  "text": "ΔC≈∂C∂wjklΔwjkl(47)",
+  "html": "<p><span id=\"ref-2d9098dc3914\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><mi>C</mi><mo>≈</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(47)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-2894eeede805",
+  "kind": "p",
+  "text": "这给出了一种可能的计算 ∂C∂wjkl 的方法其实是细致地追踪一个 wjkl 的微小变化如何导致 C 中的变化值。如果我们可以做到这点，能够精确地使用易于计算的量来表达每种关系，那么我们就能够计算 ∂C/∂wjkl 了。",
+  "html": "<p>这给出了一种可能的计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac></math> 的方法其实是细致地追踪一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></math> 的微小变化如何导致 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 中的变化值。如果我们可以做到这点，能够精确地使用易于计算的量来表达每种关系，那么我们就能够计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math> 了。</p>"
+ },
+ {
+  "id": "chapter-2-4ded08c61af4",
+  "kind": "p",
+  "text": "我们尝试一下这个方法。Δwjkl 导致了在 lth 层 jth 神经元的激活值的变化 Δajl。这个变化由下面的公式给出：",
+  "html": "<p>我们尝试一下这个方法。<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math> 导致了在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>l</mi><mrow><mi>t</mi><mi>h</mi></mrow></msup></math> 层 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msup><mi>j</mi><mrow><mi>t</mi><mi>h</mi></mrow></msup></math> 神经元的激活值的变化 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math>。这个变化由下面的公式给出：</p>"
+ },
+ {
+  "id": "chapter-2-8189102752d1",
+  "kind": "p",
+  "text": "Δajl≈∂ajl∂wjklΔwjkl(48)",
+  "html": "<p><span id=\"ref-7dd51649a586\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup><mo>≈</mo><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(48)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-32c1fb5e4ba7",
+  "kind": "p",
+  "text": "Δajl 的变化将会导致下一层 (l+1)th 的所有激活值的变化。我们聚焦到其中一个激活值上看看影响的情况，不妨设 aql+1，",
+  "html": "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 的变化将会导致下一层 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo form=\"prefix\" stretchy=\"false\">(</mo><mi>l</mi><mo>+</mo><mn>1</mn><msup><mo form=\"postfix\" stretchy=\"false\">)</mo><mrow><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">h</mi></mrow></msup></mrow></math> 的<strong>所有</strong>激活值的变化。我们聚焦到其中一个激活值上看看影响的情况，不妨设 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></math>，</p>"
+ },
+ {
+  "id": "chapter-2-415c2ab342a7",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 10\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz26.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-832c9b7ab74b",
+  "kind": "p",
+  "text": "实际上，这会导致下面的变化：",
+  "html": "<p>实际上，这会导致下面的变化：</p>"
+ },
+ {
+  "id": "chapter-2-b4ecd752c7f6",
+  "kind": "p",
+  "text": "Δaql+1≈∂aql+1∂ajlΔajl(49)",
+  "html": "<p><span id=\"ref-98783dd3e3f3\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>≈</mo><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(49)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-b63dc238a3d7",
+  "kind": "p",
+  "text": "将其代入方程 (48)，我们得到：",
+  "html": "<p>将其代入方程 <a href=\"#ref-7dd51649a586\">(48)</a>，我们得到：</p>"
+ },
+ {
+  "id": "chapter-2-48bc69bd3656",
+  "kind": "p",
+  "text": "Δaql+1≈∂aql+1∂ajl∂ajl∂wjklΔwjkl(50)",
+  "html": "<p><span id=\"ref-6628a8087d54\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>≈</mo><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(50)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-bd0ca783af33",
+  "kind": "p",
+  "text": "当然，这个变化 Δaql+1 又会去下一层的激活值。实际上，我们可以想象出一条从 wjkl 到 C 的路径，然后每个激活值的变化会导致下一层的激活值的变化，最终是输出层的代价的变化。假设激活值的序列如下 ajl,aql+1,...,anL−1,amL，那么结果的表达式就是",
+  "html": "<p>当然，这个变化 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow></math> 又会去下一层的激活值。实际上，我们可以想象出一条从 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></math> 到 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 的路径，然后每个激活值的变化会导致下一层的激活值的变化，最终是输出层的代价的变化。假设激活值的序列如下 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup><mo>,</mo><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup><mo>,</mo><mi>.</mi><mi>.</mi><mi>.</mi><mo>,</mo><msubsup><mi>a</mi><mi>n</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mo>,</mo><msubsup><mi>a</mi><mi>m</mi><mi>L</mi></msubsup></mrow></math>，那么结果的表达式就是</p>"
+ },
+ {
+  "id": "chapter-2-57cd868d88bd",
+  "kind": "p",
+  "text": "ΔC≈∂C∂amL∂amL∂anL−1∂anL−1∂apL−2…∂aql+1∂ajl∂ajl∂wjklΔwjkl(51)",
+  "html": "<p><span id=\"ref-27eddea80029\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><mi>C</mi><mo>≈</mo><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>m</mi><mi>L</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>m</mi><mi>L</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>n</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>n</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>p</mi><mrow><mi>L</mi><mo>−</mo><mn>2</mn></mrow></msubsup></mrow></mfrac><mi>…</mi><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(51)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-68b84eefa5d8",
+  "kind": "p",
+  "text": "我们已经对每个经过的神经元设置了一个 ∂a/∂a 这种形式的项，还有输出层的 ∂C/∂amL。这表示除了 C 的改变由于网络中这条路径上激活值的变化。当然，整个网络中存在很多 wjkl 可以传播而影响代价函数的路径，这里我们就看其中一条。为了计算 C 的全部改变，我们就需要对所有可能的路径进行求和，即，",
+  "html": "<p>我们已经对每个经过的神经元设置了一个 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>a</mi><mi>/</mi><mi>∂</mi><mi>a</mi></mrow></math> 这种形式的项，还有输出层的 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>a</mi><mi>m</mi><mi>L</mi></msubsup></mrow></math>。这表示除了 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 的改变由于网络中这条路径上激活值的变化。当然，整个网络中存在很多 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></math> 可以传播而影响代价函数的路径，这里我们就看其中一条。为了计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 的全部改变，我们就需要对所有可能的路径进行求和，即，</p>"
+ },
+ {
+  "id": "chapter-2-4676331638e7",
+  "kind": "p",
+  "text": "ΔC≈∑mnp…q∂C∂amL∂amL∂anL−1∂anL−1∂apL−2…∂aql+1∂ajl∂ajl∂wjklΔwjkl(52)",
+  "html": "<p><span id=\"ref-8b68f796ad8b\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><mi>C</mi><mo>≈</mo><munder><mo>∑</mo><mrow><mi>m</mi><mi>n</mi><mi>p</mi><mi>…</mi><mi>q</mi></mrow></munder><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>m</mi><mi>L</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>m</mi><mi>L</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>n</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>n</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>p</mi><mrow><mi>L</mi><mo>−</mo><mn>2</mn></mrow></msubsup></mrow></mfrac><mi>…</mi><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(52)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-e62f32761f4b",
+  "kind": "p",
+  "text": "这里我们对路径中所有可能的中间神经元选择进行求和。对比 (47) 我们有",
+  "html": "<p>这里我们对路径中所有可能的中间神经元选择进行求和。对比 <a href=\"#ref-2d9098dc3914\">(47)</a> 我们有</p>"
+ },
+ {
+  "id": "chapter-2-e4989ab94b23",
+  "kind": "p",
+  "text": "∂C∂wjkl=∑mnp…q∂C∂amL∂amL∂anL−1∂anL−1∂apL−2…∂aql+1∂ajl∂ajl∂wjkl(53)",
+  "html": "<p><span id=\"ref-89abb66990f0\"></span><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mo>=</mo><munder><mo>∑</mo><mrow><mi>m</mi><mi>n</mi><mi>p</mi><mi>…</mi><mi>q</mi></mrow></munder><mfrac><mrow><mi>∂</mi><mi>C</mi></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>m</mi><mi>L</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>m</mi><mi>L</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>n</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>n</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>p</mi><mrow><mi>L</mi><mo>−</mo><mn>2</mn></mrow></msubsup></mrow></mfrac><mi>…</mi><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow></mfrac><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup></mrow><mrow><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></mfrac><mspace width=\"2.0em\"></mspace><mtext mathvariant=\"normal\">(53)</mtext></mrow></math></p>"
+ },
+ {
+  "id": "chapter-2-822ec0d639fb",
+  "kind": "p",
+  "text": "现在公式 (53) 看起来相当复杂。但是，这里其实有一个相当好的直觉上的解释。我们用这个公式计算 C 关于网络中一个权重的变化率。而这个公式告诉我们的是：两个神经元之间的连接其实是关联与一个变化率因子，这仅仅是一个神经元的激活值相对于其他神经元的激活值的偏导数。从第一个权重到第一个神经元的变化率因子是 ∂ajl/∂wjkl。路径的变化率因子其实就是这条路径上的众多因子的乘积。而整个的变化率 ∂C/∂wjkl 就是对于所有可能的从初始权重到最终输出的代价函数的路径的变化率因子的和。针对某一个路径，这个过程解释如下，",
+  "html": "<p>现在公式 <a href=\"#ref-89abb66990f0\">(53)</a> 看起来相当复杂。但是，这里其实有一个相当好的直觉上的解释。我们用这个公式计算 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>C</mi></math> 关于网络中一个权重的变化率。而这个公式告诉我们的是：两个神经元之间的连接其实是关联与一个变化率因子，这仅仅是一个神经元的激活值相对于其他神经元的激活值的偏导数。从第一个权重到第一个神经元的变化率因子是 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>j</mi><mi>l</mi></msubsup><mi>/</mi><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math>。路径的变化率因子其实就是这条路径上的众多因子的乘积。而整个的变化率 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>∂</mi><mi>C</mi><mi>/</mi><mi>∂</mi><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></mrow></math> 就是对于所有可能的从初始权重到最终输出的代价函数的路径的变化率因子的和。针对某一个路径，这个过程解释如下，</p>"
+ },
+ {
+  "id": "chapter-2-3a5dcb6e3196",
+  "kind": "p",
+  "text": "",
+  "html": "<p><img alt=\"第 2 章插图 11\" decoding=\"async\" loading=\"lazy\" src=\"/book/ch2/tikz27.png\"/></p>"
+ },
+ {
+  "id": "chapter-2-7444955ea509",
+  "kind": "p",
+  "text": "我们到现在所给出的东西其实是一种启发式的观点，一种思考权重变化对网络行为影响的方式。让我们给出关于这个观点应用的一些流程建议。首先，你可以推导出公式 (53) 中所有单独的偏导数显式表达式。只是一些微积分的运算。完成这些后，你可以弄明白如何用矩阵运算写出对所有可能的情况的求和。这项工作会比较乏味，需要一些耐心，但不用太多的洞察。完成这些后，就可以尽可能地简化了，最后你发现，自己其实就是在做反向传播！所以你可以将反向传播想象成一种计算所有可能的路径变化率的求和的方式。或者，换句话说，反向传播就是一种巧妙地追踪权重（和偏置）微小变化的传播，抵达输出层影响代价函数的技术。",
+  "html": "<p>我们到现在所给出的东西其实是一种启发式的观点，一种思考权重变化对网络行为影响的方式。让我们给出关于这个观点应用的一些流程建议。首先，你可以推导出公式 <a href=\"#ref-89abb66990f0\">(53)</a> 中所有单独的偏导数显式表达式。只是一些微积分的运算。完成这些后，你可以弄明白如何用矩阵运算写出对所有可能的情况的求和。这项工作会比较乏味，需要一些耐心，但不用太多的洞察。完成这些后，就可以尽可能地简化了，最后你发现，自己其实就是在做反向传播！所以你可以将反向传播想象成一种计算所有可能的路径变化率的求和的方式。或者，换句话说，反向传播就是一种巧妙地追踪权重（和偏置）微小变化的传播，抵达输出层影响代价函数的技术。</p>"
+ },
+ {
+  "id": "chapter-2-31844240bb67",
+  "kind": "p",
+  "text": "现在我不会继续深入下去。因为这项工作比较无聊。如果你想挑战一下，可以尝试去做。即使你不去尝试，我也希望这种思维方式可以让你能够更好地理解反向传播。",
+  "html": "<p>现在我不会继续深入下去。因为这项工作比较无聊。如果你想挑战一下，可以尝试去做。即使你不去尝试，我也希望这种思维方式可以让你能够更好地理解反向传播。</p>"
+ },
+ {
+  "id": "chapter-2-6e8c320e1447",
+  "kind": "p",
+  "text": "那其他的一些神秘的特性呢 —— 反向传播如何在一开始被发现的？实际上，如果你跟随我刚刚给出的观点，你其实是可以发现反向传播的一种证明的。不幸的是，证明会比本章前面介绍的证明更长和更加的复杂。那么，前面那个简短（却更加神秘）的证明如何被发现的？当你写出来所有关于长证明的细节后，你会发现其实里面包含了一些明显的可以进行改进的地方。然后你进行一些简化，得到稍微简短的证明，写下来。然后又能发现一些更加明显的简化。经过几次迭代证明改进后，你会发现最终的简单却看起来奇特的证明6，因为你移除了很多构造的细节了！老实告诉你，其实最早的证明的出现也不是太过神秘的事情。因为那只是很多对简化证明的艰辛工作的积累。",
+  "html": "<p>那其他的一些神秘的特性呢 —— 反向传播如何在一开始被发现的？实际上，如果你跟随我刚刚给出的观点，你其实是可以发现反向传播的一种证明的。不幸的是，证明会比本章前面介绍的证明更长和更加的复杂。那么，前面那个简短（却更加神秘）的证明如何被发现的？当你写出来所有关于长证明的细节后，你会发现其实里面包含了一些明显的可以进行改进的地方。然后你进行一些简化，得到稍微简短的证明，写下来。然后又能发现一些更加明显的简化。经过几次迭代证明改进后，你会发现最终的简单却看起来奇特的证明<a class=\"footnote-ref\" href=\"#fn6\" id=\"fnref6\" role=\"doc-noteref\"><sup>6</sup></a>，因为你移除了很多构造的细节了！老实告诉你，其实最早的证明的出现也不是太过神秘的事情。因为那只是很多对简化证明的艰辛工作的积累。</p>"
+ },
+ {
+  "id": "chapter-2-3f12b1d1efbc",
+  "kind": "endnotes",
+  "text": "\n\n\n其实，这就是让我们使用之前的矩阵下标 wjkl 表示的初因。如果我们使用 j 来索引输入神经元，k 索引输出神经元，那么在方程 (25) 中我们需要将这里的矩阵换做其转置。这是一个小的改变，但是令人困惑，这会使得我们无法自然地讲出（思考）“应用权重矩阵到激活值上”这样的简单的表达。↩︎\n这里需要注意的是，只有在 Δzjl 很小的时候才能够满足。我们需要假设调皮鬼只能进行微小的调整。↩︎\n在分类问题中，误差有时候会用作分类的错误率。如果神经网络正确分类了 96.0% 的数字，那么其误差是 4.0%。很明显，这和我们上面提及的误差的差别非常大了。在实际应用中，区分这两种含义是非常容易的。↩︎\n如果 wl+1Tδl+1 拥有足够大的量能够补偿 σ′(zkl) 的话，这里的推导就不能成立了。但是我们上面是常见的情形。↩︎\n这个说法是合理的，但需要额外的说明来澄清这一事实。在前向传播过程中主要的计算代价消耗在权重矩阵的乘法上，而反向传播则是计算权重矩阵的转置矩阵。这些操作显然有着类似的计算代价。↩︎\n需要一个巧妙的步骤。在方程 (53) 中的中间变量是类似 aql+1 的激活值。巧妙之处是改用加权的输入，例如 zql+1，作为中间变量。如果你想不到这个主意，而是继续使用激活值 aql+1，你得到的证明最后会比本章前面给出的证明稍微复杂些。↩︎\n\n",
+  "html": "<section class=\"footnotes footnotes-end-of-document\" id=\"footnotes\" role=\"doc-endnotes\">\n<hr/>\n<ol>\n<li id=\"fn1\"><p>其实，这就是让我们使用之前的矩阵下标 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>w</mi><mrow><mi>j</mi><mi>k</mi></mrow><mi>l</mi></msubsup></math> 表示的初因。如果我们使用 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>j</mi></math> 来索引输入神经元，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>k</mi></math> 索引输出神经元，那么在方程 <a href=\"#ref-847074291843\">(25)</a> 中我们需要将这里的矩阵换做其转置。这是一个小的改变，但是令人困惑，这会使得我们无法自然地讲出（思考）“应用权重矩阵到激活值上”这样的简单的表达。<a class=\"footnote-back\" href=\"#fnref1\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn2\"><p>这里需要注意的是，只有在 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi mathvariant=\"normal\">Δ</mi><msubsup><mi>z</mi><mi>j</mi><mi>l</mi></msubsup></mrow></math> 很小的时候才能够满足。我们需要假设调皮鬼只能进行微小的调整。<a class=\"footnote-back\" href=\"#fnref2\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn3\"><p>在分类问题中，误差有时候会用作分类的错误率。如果神经网络正确分类了 96.0% 的数字，那么其误差是 4.0%。很明显，这和我们上面提及的误差的差别非常大了。在实际应用中，区分这两种含义是非常容易的。<a class=\"footnote-back\" href=\"#fnref3\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn4\"><p>如果 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><msup><mi>w</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup><mi>T</mi></msup><msup><mi>δ</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow></math> 拥有足够大的量能够补偿 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>σ</mi><mo>′</mo></msup><mo form=\"prefix\" stretchy=\"false\">(</mo><msubsup><mi>z</mi><mi>k</mi><mi>l</mi></msubsup><mo form=\"postfix\" stretchy=\"false\">)</mo></mrow></math> 的话，这里的推导就不能成立了。但是我们上面是常见的情形。<a class=\"footnote-back\" href=\"#fnref4\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn5\"><p>这个说法是合理的，但需要额外的说明来澄清这一事实。在前向传播过程中主要的计算代价消耗在权重矩阵的乘法上，而反向传播则是计算权重矩阵的转置矩阵。这些操作显然有着类似的计算代价。<a class=\"footnote-back\" href=\"#fnref5\" role=\"doc-backlink\">↩︎</a></p></li>\n<li id=\"fn6\"><p>需要一个巧妙的步骤。在方程 <a href=\"#ref-89abb66990f0\">(53)</a> 中的中间变量是类似 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></math> 的激活值。巧妙之处是改用加权的输入，例如 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>z</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></math>，作为中间变量。如果你想不到这个主意，而是继续使用激活值 <math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><msubsup><mi>a</mi><mi>q</mi><mrow><mi>l</mi><mo>+</mo><mn>1</mn></mrow></msubsup></math>，你得到的证明最后会比本章前面给出的证明稍微复杂些。<a class=\"footnote-back\" href=\"#fnref6\" role=\"doc-backlink\">↩︎</a></p></li>\n</ol>\n</section>"
+ }
+]

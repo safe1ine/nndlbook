@@ -1,0 +1,27 @@
+{
+  "name": "nndl-reading-room",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@mantine/core": "9.8.3",
+    "@mantine/hooks": "9.8.3",
+    "@mdit/plugin-katex": "^1.2.1",
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^15.0.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0"
+  }
+}
