@@ -34,6 +34,6 @@ test('章节对话：模拟 Messages 流、多轮上下文、密钥隔离与错�
  for(const key of ['home',...pages.map(p=>p.key)]){
    const response=await fetch(base+'/api/pages/'+key+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:'如何理解反向传播算法？'})});
    assert.equal(response.status,200,key);const events=(await response.text()).trim().split('\n').map(s=>JSON.parse(s));assert.deepEqual(events.map(e=>e.type),['text','done']);
-   const req=calls.at(-1).body,context=JSON.parse(req.messages.at(-1).content),allowed=key==='home'?all:new Set(material.get(key));assert.ok(req.max_tokens<=640);assert.ok(context.摘录.length&&context.摘录.every(s=>allowed.has(s.原文)));
+   const req=calls.at(-1).body,context=JSON.parse(req.messages.at(-1).content),allowed=key==='home'?all:new Set(material.get(key));assert.equal(req.max_tokens,8192);assert.ok(context.摘录.length&&context.摘录.every(s=>allowed.has(s.原文)));
  }
 });

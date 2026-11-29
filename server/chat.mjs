@@ -38,7 +38,7 @@ export async function handleChat(req,res,page,blocks,json){
     const sources=sourcesFor(blocks,question+' '+(reference?.quote||''),reference?.anchor,history);
     const context={篇目:page.title,小节:page.outline??blocks.filter(b=>b.kind==='section').map(b=>b.text),摘录:sources.map(b=>({小节:b.section,原文:b.text})),选中文字:reference?.quote,问题:question};
     const client=modelClient(c);
-    const stream=client.messages.stream({model:c.model,max_tokens:640,system:answerStyle,messages:[...history,{role:'user',content:JSON.stringify(context)}]},{signal:ctl.signal});
+    const stream=client.messages.stream({model:c.model,max_tokens:8192,system:answerStyle,messages:[...history,{role:'user',content:JSON.stringify(context)}]},{signal:ctl.signal});
     let hasText=false,stop=null,finished=false;
     for await(const e of stream){
       if(!res.headersSent)res.writeHead(200,{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store','X-Accel-Buffering':'no'});
